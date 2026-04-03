@@ -1,5 +1,3 @@
-import { FlowTrace } from '../core/types'
-
 /** Contract for ID generation strategies */
 export interface IdGenerator {
   generate(): string

@@ -22,7 +22,8 @@ function hasTraceProperty(
     typeof input === 'object' &&
     input !== null &&
     'trace' in input &&
-    typeof (input as any).trace === 'object'
+    typeof (input as Record<string, unknown>).trace === 'object' &&
+    (input as Record<string, unknown>).trace !== null
   )
 }
 

@@ -33,7 +33,7 @@
   "scripts": {
     "lint": "eslint src/ --fix",
     "test": "vitest run --coverage",
-    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "build": "tsup src/index.ts --format esm,cjs --dts --minify",
     "size": "cat dist/index.js | gzip | wc -c",
     "changeset": "node scripts/new-changeset.js",
     "release": "node scripts/release.js",

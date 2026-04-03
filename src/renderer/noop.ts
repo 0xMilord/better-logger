@@ -7,6 +7,6 @@ import { FlowRenderer } from './types'
  */
 export class NoOpRenderer implements FlowRenderer {
   render(_snapshot: Readonly<FlowTrace>): void {
-    // Intentionally empty — zero side effects
+    void _snapshot // intentional: zero side effects
   }
 }
