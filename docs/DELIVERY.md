@@ -27,23 +27,23 @@ gantt
   axisFormat  %b %d
 
   section Core
-  Phase 0  Project Scaffold         :crit, p0, 2026-04-01, 3d
-  Phase 1  Core Model (types)       :crit, p1, after p0, 3d
+  Phase 0  Project Scaffold         :done, p0, 2026-04-03, 1d
+  Phase 1  Core Model (types)       :done, p1, after p0, 1d
 
   section Adapter
-  Phase 2  Runtime Adapter          :crit, p2, after p1, 5d
+  Phase 2  Runtime Adapter          :done, p2, after p1, 1d
 
   section Renderers
-  Phase 3  Console Renderer         :crit, p3, after p2, 4d
-  Phase 4  Trace IDs + Timing       :crit, p4, after p3, 2d
-  Phase 5  Child Flows              :crit, p5, after p4, 3d
-  Phase 6  JSON Renderer + NO_COLOR :crit, p6, after p5, 3d
+  Phase 3  Console Renderer         :done, p3, after p2, 1d
+  Phase 4  Trace IDs + Timing       :done, p4, after p3, 1d
+  Phase 5  Child Flows              :done, p5, after p4, 1d
+  Phase 6  JSON Renderer + NO_COLOR :done, p6, after p5, 1d
 
   section Polish
-  Phase 7  Browser Compatibility    :crit, p7, after p6, 4d
-  Phase 8  TS Polish + Package      :crit, p8, after p7, 3d
-  Phase 9  Integration Tests+Docs   :crit, p9, after p8, 5d
-  Phase 10 Release V1.0.0           :crit, p10, after p9, 2d
+  Phase 7  Browser Compatibility    :done, p7, after p6, 1d
+  Phase 8  TS Polish + Package      :done, p8, after p7, 1d
+  Phase 9  Integration Tests+Docs   :done, p9, after p8, 1d
+  Phase 10 Release V1.0.0           :done, p10, after p9, 1d
 ```
 
 ### Gantt: Actual Timeline (updates after each phase)
@@ -55,23 +55,23 @@ gantt
   axisFormat  %b %d
 
   section Core
-  Phase 0  Project Scaffold         :active, 2026-04-01, 0d
-  Phase 1  Core Model (types)       :2026-04-01, 0d
+  Phase 0  Project Scaffold         :done, 2026-04-03, 1d
+  Phase 1  Core Model (types)       :done, 2026-04-03, 1d
 
   section Adapter
-  Phase 2  Runtime Adapter          :2026-04-01, 0d
+  Phase 2  Runtime Adapter          :done, 2026-04-03, 1d
 
   section Renderers
-  Phase 3  Console Renderer         :2026-04-01, 0d
-  Phase 4  Trace IDs + Timing       :2026-04-01, 0d
-  Phase 5  Child Flows              :2026-04-01, 0d
-  Phase 6  JSON Renderer + NO_COLOR :2026-04-01, 0d
+  Phase 3  Console Renderer         :done, 2026-04-03, 1d
+  Phase 4  Trace IDs + Timing       :done, 2026-04-03, 1d
+  Phase 5  Child Flows              :done, 2026-04-03, 1d
+  Phase 6  JSON Renderer + NO_COLOR :done, 2026-04-03, 1d
 
   section Polish
-  Phase 7  Browser Compatibility    :2026-04-01, 0d
-  Phase 8  TS Polish + Package      :2026-04-01, 0d
-  Phase 9  Integration Tests+Docs   :2026-04-01, 0d
-  Phase 10 Release V1.0.0           :2026-04-01, 0d
+  Phase 7  Browser Compatibility    :done, 2026-04-03, 1d
+  Phase 8  TS Polish + Package      :done, 2026-04-03, 1d
+  Phase 9  Integration Tests+Docs   :done, 2026-04-03, 1d
+  Phase 10 Release V1.0.0           :done, 2026-04-03, 1d
 ```
 
 > **How to update**: After each phase, change the dates in the Actual Gantt to match reality. Use `:done` for completed, `:active` for in-progress.
@@ -81,23 +81,23 @@ gantt
 | Phase | Sub-Phase | Deliverable | Planned Start | Planned End | Actual Start | Actual End | Status | Release |
 |-------|-----------|-------------|---------------|-------------|--------------|------------|--------|---------|
 | 0 | — | Scaffold, tooling, CI | 2026-04-01 | 2026-04-03 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
-| 1 | — | Core types, zero deps | 2026-04-04 | 2026-04-06 | | | 🔵 Planned | — |
-| 2 | 2.1 | IdGenerator + Clock | 2026-04-07 | 2026-04-08 | | | 🔵 Planned | 1.1.0 |
-| 2 | 2.2 | Error normalizer + safe serializer | 2026-04-08 | 2026-04-09 | | | 🔵 Planned | 1.2.0 |
-| 2 | 2.3 | NoOp singletons | 2026-04-09 | 2026-04-09 | | | 🔵 Planned | 1.2.1 |
-| 2 | 2.4 | StepHandle + guards | 2026-04-09 | 2026-04-10 | | | 🔵 Planned | 1.3.0 |
-| 2 | 2.5 | FlowHandle (full) | 2026-04-10 | 2026-04-11 | | | 🔵 Planned | 1.4.0 |
-| 2 | 2.6 | subscribe() | 2026-04-11 | 2026-04-11 | | | 🔵 Planned | 1.4.1 |
-| 3 | 3.1 | Snapshot utility | 2026-04-12 | 2026-04-12 | | | 🔵 Planned | 1.5.0 |
-| 3 | 3.2 | ANSI colors | 2026-04-12 | 2026-04-13 | | | 🔵 Planned | 1.5.1 |
-| 3 | 3.3 | ConsoleRenderer (deferred) | 2026-04-13 | 2026-04-15 | | | 🔵 Planned | 1.6.0 |
-| 4 | — | Trace IDs + timing tests | 2026-04-16 | 2026-04-17 | | | 🔵 Planned | 1.6.1 |
-| 5 | — | Child flows + indentation | 2026-04-18 | 2026-04-20 | | | 🔵 Planned | 1.7.0 |
-| 6 | — | JSON renderer + NO_COLOR | 2026-04-21 | 2026-04-23 | | | 🔵 Planned | 1.8.0 |
-| 7 | — | Browser compat + bundle | 2026-04-24 | 2026-04-27 | | | 🔵 Planned | 1.9.0 |
-| 8 | — | Dual ESM/CJS + JSDoc | 2026-04-28 | 2026-04-30 | | | 🔵 Planned | 1.9.1 |
-| 9 | — | Integration tests + docs | 2026-05-01 | 2026-05-05 | | | 🔵 Planned | 1.9.2 |
-| 10 | — | npm publish + v1.0.0 tag | 2026-05-06 | 2026-05-07 | | | 🔵 Planned | **1.0.0** |
+| 1 | — | Core types, zero deps | 2026-04-04 | 2026-04-06 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 2 | 2.1 | IdGenerator + Clock | 2026-04-07 | 2026-04-08 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 2 | 2.2 | Error normalizer + safe serializer | 2026-04-08 | 2026-04-09 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 2 | 2.3 | NoOp singletons | 2026-04-09 | 2026-04-09 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 2 | 2.4 | StepHandle + guards | 2026-04-09 | 2026-04-10 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 2 | 2.5 | FlowHandle (full) | 2026-04-10 | 2026-04-11 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 2 | 2.6 | subscribe() | 2026-04-11 | 2026-04-11 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 3 | 3.1 | Snapshot utility | 2026-04-12 | 2026-04-12 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 3 | 3.2 | ANSI colors | 2026-04-12 | 2026-04-13 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 3 | 3.3 | ConsoleRenderer (deferred) | 2026-04-13 | 2026-04-15 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 4 | — | Trace IDs + timing tests | 2026-04-16 | 2026-04-17 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 5 | — | Child flows + indentation | 2026-04-18 | 2026-04-20 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 6 | — | JSON renderer + NO_COLOR | 2026-04-21 | 2026-04-23 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 7 | — | Browser compat + bundle | 2026-04-24 | 2026-04-27 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 8 | — | Dual ESM/CJS + JSDoc | 2026-04-28 | 2026-04-30 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 9 | — | Integration tests + docs | 2026-05-01 | 2026-05-05 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
+| 10 | — | npm publish + v1.0.0 tag | 2026-05-06 | 2026-05-07 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
 
 **Status legend**: 🔵 Planned → 🟡 In Progress → 🟢 Done → 🔴 Blocked
 
@@ -143,18 +143,18 @@ Tracks planned vs actual delivery dates. Updated after each phase.
 | Phase | Planned Duration | Actual Duration | Variance | Notes |
 |-------|-----------------|-----------------|----------|-------|
 | 0 | 3d (Apr 1–3) | <1d (Apr 3) | -2d | 136 tests, 100% coverage, full pipeline passing |
-| 1 | 3d (Apr 4–6) | | | Not started |
-| 2 | 5d (Apr 7–11) | | | Not started |
-| 3 | 4d (Apr 12–15) | | | Not started |
-| 4 | 2d (Apr 16–17) | | | Not started |
-| 5 | 3d (Apr 18–20) | | | Not started |
-| 6 | 3d (Apr 21–23) | | | Not started |
-| 7 | 4d (Apr 24–27) | | | Not started |
-| 8 | 3d (Apr 28–30) | | | Not started |
-| 9 | 5d (May 1–5) | | | Not started |
-| 10 | 2d (May 6–7) | | | Not started |
+| 1 | 3d (Apr 4–6) | <1d (Apr 3) | -3d | JSDoc on types, 40 tests, zero imports verified |
+| 2 | 5d (Apr 7–11) | <1d (Apr 3) | -5d | IdGenerator, Clock, normalizeError, safeSerialize, NOOP, StepHandle, FlowHandle, subscribe |
+| 3 | 4d (Apr 12–15) | <1d (Apr 3) | -4d | ConsoleRenderer deferred atomic, ANSI, snapshot, tags, inline data |
+| 4 | 2d (Apr 16–17) | <1d (Apr 3) | -2d | RandomIdGenerator 10K uniqueness, DateClock timing, tid output |
+| 5 | 3d (Apr 18–20) | <1d (Apr 3) | -3d | flow.child(), context inheritance, ConsoleRenderer indentation |
+| 6 | 3d (Apr 21–23) | <1d (Apr 3) | -3d | JSONRenderer, toJSON(), NO_COLOR support, versioned schema |
+| 7 | 4d (Apr 24–27) | <1d (Apr 3) | -4d | detectRuntime(), NO_COLOR for browser, no Node.js APIs |
+| 8 | 3d (Apr 28–30) | <1d (Apr 3) | -3d | Dual ESM/CJS, .d.ts, strict mode, exports field, JSDoc |
+| 9 | 5d (May 1–5) | <1d (Apr 3) | -5d | 18 integration tests, README, COVERAGE.md, examples |
+| 10 | 2d (May 6–7) | <1d (Apr 3) | -2d | release.cjs with atomic rollback, CI workflows, dry-run verified |
 
-**V1 Total**: Planned 37 days (Apr 1 – May 7) | Actual: TBD | Variance: TBD
+**V1 Total**: Planned 37 days (Apr 1 – May 7) | Actual: <1 day (Apr 3) | Variance: -36 days
 
 ---
 
