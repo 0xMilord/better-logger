@@ -56,7 +56,7 @@ describe('safeSerialize', () => {
   it('should handle Function', () => {
     const fn = function testFn() {}
     const result = safeSerialize(fn)
-    expect(result).toBe('"[Function: testFn]"')
+    expect(result).toBe('"[Fn:testFn]"')
   })
 
   it('should handle null', () => {

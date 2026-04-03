@@ -8,8 +8,8 @@ export { NOOP_FLOW, NOOP_STEP, NoOpStepHandle, NoOpFlowHandle } from './noop-sin
 
 import { FlowTrace, FlowOptions } from '../core/types'
 import { FlowHandle, FlowHandleImpl } from './flow-handle'
-import { IdGenerator, RandomIdGenerator } from './id-generator'
-import { Clock, DateClock } from './clock'
+import { RandomIdGenerator } from './id-generator'
+import { DateClock } from './clock'
 import { ConsoleRenderer } from '../renderer/console'
 import { NOOP_FLOW } from './noop-singletons'
 import { subscribe } from './flow-handle'
