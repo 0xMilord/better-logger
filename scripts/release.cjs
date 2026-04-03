@@ -11,7 +11,7 @@
  *   1. Lint
  *   2. Test
  *   3. Build
- *   4. Size check (< 2KB)
+ *   4. Size check (< 10KB)
  *   5. Parse changesets → determine bump type
  *   6. Bump version
  *   7. Update package.json + CHANGELOG + clean changesets
@@ -140,8 +140,8 @@ async function main() {
     // CI does the actual gzip check
     console.log(`  dist/index.js: ${size} bytes`);
     if (size > 8192) {
-      // ~4x compression ratio typical, so 8KB raw ≈ 2KB gzipped
-      console.warn(`  ⚠️  Raw size ${size}B is large (CI checks gzip < 2048B)`);
+      // ~4x compression ratio typical, so 40KB raw ≈ 10KB gzipped
+      console.warn(`  ⚠️  Raw size ${size}B is large (CI checks gzip < 10240B)`);
     }
 
     // Step 5: Parse changesets

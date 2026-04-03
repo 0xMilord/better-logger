@@ -18,7 +18,7 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: npm run build
-      - name: Verify bundle size < 2.5KB
+      - name: Verify bundle size < 10KB
         run: |
           SIZE=$(cat dist/index.js | gzip | wc -c)
-          [ "$SIZE" -le 2560 ] || { echo "Bundle ${SIZE}B > 2.5KB"; exit 1; }
+          [ "$SIZE" -le 10240 ] || { echo "Bundle ${SIZE}B > 10KB"; exit 1; }

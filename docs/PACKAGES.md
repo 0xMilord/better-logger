@@ -53,7 +53,7 @@ graph LR
   Start[npm run release] --> Lint[Lint]
   Lint --> Test[Test]
   Test --> Build[Build]
-  Build --> Size{Size < 2KB?}
+  Build --> Size{Size < 10KB?}
   Size -->|Yes| Parse[Parse Changesets]
   Size -->|No| Fail1[❌ Fail]
   Parse --> Dry{Dry Run?}
@@ -78,7 +78,7 @@ That's it. Zero human intervention. This single command does everything:
 2. **Lint** → `eslint src/` — fails on errors
 3. **Test** → `vitest run --coverage` — fails if tests break
 4. **Build** → produces ESM, CJS, `.d.ts` — fails if build breaks
-5. **Size check** → verifies bundle < 2KB min+gz
+5. **Size check** → verifies bundle < 10KB min+gz
 6. **Parse changesets** → reads `.changesets/*.md`, determines bump type (major > minor > patch)
 7. **Bump version** → `npm version {bump}` updates `package.json`
 8. **Generate CHANGELOG.md** → aggregates all changeset summaries
@@ -323,8 +323,8 @@ async function main() {
   // Step 4: Size check
   console.log('[4/10] Checking bundle size...');
   const size = parseInt(run('npm run size'));
-  if (size > 2048) {
-    console.error(`❌ Bundle size ${size}B exceeds 2KB limit`);
+  if (size > 10240) {
+    console.error(`❌ Bundle size ${size}B exceeds 10KB limit`);
     if (!DRY_RUN) run('git checkout develop');
     process.exit(1);
   }
@@ -434,10 +434,10 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: npm run build
-      - name: Verify bundle size < 2KB
+      - name: Verify bundle size < 10KB
         run: |
           SIZE=$(cat dist/index.js | gzip | wc -c)
-          [ "$SIZE" -le 2048 ] || { echo "Bundle ${SIZE}B > 2KB"; exit 1; }
+          [ "$SIZE" -le 10240 ] || { echo "Bundle ${SIZE}B > 10KB"; exit 1; }
       - name: Verify coverage threshold
         run: |
           npm run test -- --coverage

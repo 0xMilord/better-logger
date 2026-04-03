@@ -544,7 +544,7 @@ graph TD
   - Create flow, add steps, complete
   - Verify console output (no errors)
   - Verify JSON output works
-- [ ] Verify bundle size <2KB minified+gzipped
+- [ ] Verify bundle size <10KB minified+gzipped
 
 ### Acceptance Criteria
 
@@ -552,7 +552,7 @@ graph TD
 - [ ] `createFlow()` works in browser
 - [ ] Console output renders (without ANSI colors)
 - [ ] No runtime errors in browser console
-- [ ] Bundle size <2KB minified+gzipped (verified in CI)
+- [ ] Bundle size <10KB minified+gzipped (verified in CI)
 - [ ] All tests pass
 
 ---
@@ -688,7 +688,7 @@ graph TD
 - [ ] Final code audit (no `console.log` debug statements, no `any` types)
 - [ ] Run full test suite
 - [ ] Run build, verify `dist/` contents
-- [ ] Verify bundle size <2KB
+- [ ] Verify bundle size <10KB
 - [ ] Bump version to `1.0.0`
 - [ ] Publish to npm: `npm publish --access public`
 - [ ] Create git tag: `git tag v1.0.0 && git push --tags`
@@ -901,7 +901,7 @@ graph TD
 
 | Risk | Likelihood | Impact | Mitigation |
 |------|-----------|--------|------------|
-| Bundle size exceeds 2KB | Medium | High | Audit imports, tree-shake, avoid heavy deps |
+| Bundle size exceeds 10KB | Medium | High | Audit imports, tree-shake, avoid heavy deps |
 | Browser compatibility issues | Medium | Medium | Early browser testing, Playwright suite |
 | ANSI colors not rendering in some terminals | Low | Low | Acceptable variance, NO_COLOR fallback |
 | Feature creep during implementation | High | High | Strict adherence to this plan, defer to V2 |
