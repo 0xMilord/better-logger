@@ -1,0 +1,136 @@
+
+[1m[46m RUN [49m[22m [36mv4.1.2 [39m[90mC:/Users/0xy/Desktop/better-logger[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m test/adapter/safe-serializer.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m test/adapter/id-generator.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+[90mstdout[2m | test/renderer/json.test.ts[2m > [22m[2mJSONRenderer[2m > [22m[2mshould render a valid JSON output
+[22m[39m{
+  "version": 1,
+  "flow": {
+    "id": "abc12345",
+    "name": "test-flow",
+    "state": "completed",
+    "status": "success",
+    "tags": [
+      "auth"
+    ],
+    "start": 1000,
+    "end": 1500,
+    "context": {
+      "userId": "abc"
+    },
+    "steps": []
+  }
+}
+
+ [32m✓[39m test/renderer/json.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m test/adapter/error-normalizer.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m test/renderer/console.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould complete a full successful flow with tags and context
+[22m[39m🚀 [flow:user-onboarding] ([2mtid:[0m 4ouoslv9)
+🏁 [flow:user-onboarding] [32msuccess[0m (1ms)
+
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould complete flow successfully
+[22m[39m🚀 [flow:test] ([2mtid:[0m 22qvv095)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould handle nested child flows
+[22m[39m🚀 [flow:ai-processing] ([2mtid:[0m f7jl610p)
+🏁 [flow:ai-processing] [32msuccess[0m (0ms)
+🚀 [flow:request] ([2mtid:[0m ahy5exrw)
+🏁 [flow:request] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould handle concurrent flows without interleaving
+[22m[39m🚀 [flow:flow-a] ([2mtid:[0m vuib6jnl)
+🏁 [flow:flow-a] [32msuccess[0m (0ms)
+🚀 [flow:flow-b] ([2mtid:[0m 7gbvxhhm)
+🏁 [flow:flow-b] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould guard against double completion
+[22m[39m🚀 [flow:test] ([2mtid:[0m vyh6qp63)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould respect maxSteps guard
+[22m[39m🚀 [flow:batch] ([2mtid:[0m 7e9sd7lr)
+🏁 [flow:batch] [32msuccess[0m (0ms) [31m⚠️ maxSteps exceeded[0m
+
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould return NOOP_STEP after flow completion
+[22m[39m🚀 [flow:test] ([2mtid:[0m aqaymcak)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould guard against post-completion mutations
+[22m[39m🚀 [flow:test] ([2mtid:[0m eu8jr7rd)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould fire subscribers on completion
+[22m[39m🚀 [flow:test] ([2mtid:[0m 9yvdhwyh)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould deduplicate tags
+[22m[39m🚀 [flow:test] ([2mtid:[0m lr6vlnfn)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould allow unsubscribe
+[22m[39m🚀 [flow:test1] ([2mtid:[0m roc67exp)
+🏁 [flow:test1] [32msuccess[0m (0ms)
+🚀 [flow:test2] ([2mtid:[0m 7cplm1i5)
+🏁 [flow:test2] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould handle circular data in steps
+[22m[39m🚀 [flow:test] ([2mtid:[0m jxwbq99m)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould handle step double completion
+[22m[39m🚀 [flow:test] ([2mtid:[0m fuh18tdl)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould handle flow double completion
+[22m[39m🚀 [flow:test] ([2mtid:[0m q7fpto8k)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+ [32m✓[39m test/adapter/flow-handle.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m test/integration/flow-lifecycle.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m test/renderer/noop.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m test/adapter/noop-singletons.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m test/core/types.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m test/renderer/ansi.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m test/renderer/snapshot.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m test/env/detect.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m test/adapter/clock.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m89 passed[39m[22m[90m (89)[39m
+[2m   Start at [22m 12:57:44
+[2m   Duration [22m 1.90s[2m (transform 728ms, setup 0ms, import 1.25s, tests 192ms, environment 32ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   89.47 |     80.1 |   92.59 |   92.95 |                   
+ src               |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ src/adapter       |   92.85 |    89.77 |    90.9 |   96.55 |                   
+  clock.ts         |     100 |      100 |     100 |     100 |                   
+  ...normalizer.ts |     100 |      100 |     100 |     100 |                   
+  flow-handle.ts   |   96.42 |    95.45 |   93.33 |   97.95 | 79                
+  id-generator.ts  |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  ...singletons.ts |     100 |      100 |     100 |     100 |                   
+  ...serializer.ts |   86.04 |       84 |     100 |   96.42 | 44                
+  step-handle.ts   |   88.88 |      100 |      60 |    87.5 | 22-27             
+ src/core          |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  types.ts         |       0 |        0 |       0 |       0 |                   
+ src/env           |   22.22 |    26.66 |     100 |   22.22 |                   
+  detect.ts        |   22.22 |    26.66 |     100 |   22.22 | 26-43             
+ src/renderer      |   90.81 |    79.54 |      95 |   95.45 |                   
+  ansi.ts          |      90 |    55.55 |     100 |     100 | 13-47             
+  console.ts       |   89.65 |    81.81 |     100 |   92.85 | 26,30             
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  json.ts          |     100 |       92 |     100 |     100 | 44,71             
+  noop.ts          |     100 |      100 |     100 |     100 |                   
+  snapshot.ts      |   87.87 |     82.6 |      80 |   92.85 | 11,40             
+  types.ts         |       0 |        0 |       0 |       0 |                   
+-------------------|---------|----------|---------|---------|-------------------

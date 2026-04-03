@@ -12,7 +12,6 @@ import { RandomIdGenerator } from './id-generator'
 import { DateClock } from './clock'
 import { ConsoleRenderer } from '../renderer/console'
 import { NOOP_FLOW } from './noop-singletons'
-import { subscribe as _sub } from './flow-handle'
 
 // Default instances
 const _defaultIdGen = new RandomIdGenerator()

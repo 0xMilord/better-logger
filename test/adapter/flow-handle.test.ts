@@ -6,6 +6,24 @@ import { FlowHandleImpl } from '../../src/adapter/flow-handle'
 import { NoOpRenderer } from '../../src/renderer/noop'
 
 describe('FlowHandle', () => {
+  it('should start incomplete', () => {
+    const flow = createFlow('test')
+    expect((flow as FlowHandleImpl).isCompleted).toBe(false)
+  })
+
+  it('should expose trace', () => {
+    const flow = createFlow('test')
+    const trace = (flow as FlowHandleImpl).trace
+    expect(trace.name).toBe('test')
+    expect(trace.state).toBe('running')
+  })
+
+  it('should mark completed after success', () => {
+    const flow = createFlow('test')
+    flow.success()
+    expect((flow as FlowHandleImpl).isCompleted).toBe(true)
+  })
+
   it('should create a flow with running state', () => {
     const flow = createFlow('test')
     const trace = (flow as FlowHandleImpl).trace

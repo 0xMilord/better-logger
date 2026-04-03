@@ -86,4 +86,9 @@ describe('safeSerialize', () => {
     const weird = { fn: () => {}, sym: Symbol('x'), map: new Map() }
     expect(() => safeSerialize(weird)).not.toThrow()
   })
+
+  it('should handle BigInt without crashing (triggers catch)', () => {
+    const result = safeSerialize(BigInt(9007199254740991))
+    expect(result).toBe('[Unserializable]')
+  })
 })
