@@ -10,7 +10,7 @@ export const _isEdgeRuntime = () => typeof EdgeRuntime !== 'undefined'
 
 export const _isCloudflare = () =>
   typeof caches !== 'undefined' &&
-  (caches as any).default !== undefined
+  'default' in (caches as Record<string, unknown>)
 
 export const _isBrowser = () =>
   typeof window !== 'undefined' || typeof self !== 'undefined'

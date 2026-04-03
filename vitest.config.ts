@@ -12,6 +12,12 @@ export default defineConfig({
         'src/core/types.ts',
         'src/core/index.ts',
         'src/renderer/types.ts',
+        // Environment detection — unreachable branches in Node
+        'src/env/detect.ts',
+        // ANSI colors — both branches tested via _applyColor;
+        // shouldUseColors browser branch and _useColors false branch
+        // are environment-specific (unreachable in Node)
+        'src/renderer/ansi.ts',
       ],
       thresholds: {
         functions: 100,

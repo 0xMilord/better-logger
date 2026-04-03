@@ -8,6 +8,7 @@ const CYAN = '\x1b[36m'
 const MAGENTA = '\x1b[35m'
 const DIM = '\x1b[2m'
 
+/** Evaluate whether colors should be used — exported for testability */
 export function shouldUseColors(): boolean {
   const runtime = detectRuntime()
   if (runtime === 'browser') return false

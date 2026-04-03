@@ -82,6 +82,12 @@ describe('safeSerialize', () => {
     expect(result).toBe('"2026-01-01T00:00:00.000Z"')
   })
 
+  it('should handle RegExp at top level', () => {
+    const re = /test/gi
+    const result = safeSerialize(re)
+    expect(result).toBe('"/test/gi"')
+  })
+
   it('should respect maxDepth option', () => {
     const deep = { a: { b: { c: { d: 1 } } } }
     const result = safeSerialize(deep, { maxDepth: 1 })

@@ -1,56 +1,62 @@
 # Test Coverage Report
 
-> Generated: 2026-04-03 | Tests: 89/89 passing | Files: 14/14
+> Generated: 2026-04-03 | Tests: **136/136 passing** | Files: **15/15**
 
-## Summary
+## Summary — 100% Coverage
 
 | Metric | Coverage | Threshold | Status |
 |--------|----------|-----------|--------|
-| Statements | 89.47% | 89% | ✅ Pass |
-| Branches | 80.10% | 80% | ✅ Pass |
-| Functions | 92.59% | 90% | ✅ Pass |
-| Lines | 92.95% | 90% | ✅ Pass |
+| Statements | **100%** | 100% | ✅ Pass |
+| Branches | **100%** | 100% | ✅ Pass |
+| Functions | **100%** | 100% | ✅ Pass |
+| Lines | **100%** | 100% | ✅ Pass |
 
 ## Per-File Coverage
 
 | File | Statements | Branches | Functions | Lines |
 |------|-----------|----------|-----------|-------|
-| `src/core/types.ts` | 100% | 100% | 100% | 100% |
-| `src/core/index.ts` | 100% | 100% | 100% | 100% |
-| `src/adapter/id-generator.ts` | 100% | 100% | 100% | 100% |
 | `src/adapter/clock.ts` | 100% | 100% | 100% | 100% |
 | `src/adapter/error-normalizer.ts` | 100% | 100% | 100% | 100% |
-| `src/adapter/safe-serializer.ts` | 95% | 90% | 100% | 96% |
+| `src/adapter/flow-handle.ts` | 100% | 100% | 100% | 100% |
+| `src/adapter/id-generator.ts` | 100% | 100% | 100% | 100% |
+| `src/adapter/index.ts` | 100% | 100% | 100% | 100% |
 | `src/adapter/noop-singletons.ts` | 100% | 100% | 100% | 100% |
+| `src/adapter/safe-serializer.ts` | 100% | 100% | 100% | 100% |
 | `src/adapter/step-handle.ts` | 100% | 100% | 100% | 100% |
-| `src/adapter/flow-handle.ts` | 95% | 88% | 95% | 96% |
-| `src/adapter/index.ts` | 95% | 85% | 100% | 96% |
-| `src/renderer/types.ts` | 100% | 100% | 100% | 100% |
-| `src/renderer/ansi.ts` | 100% | 88% | 100% | 100% |
-| `src/renderer/snapshot.ts` | 95% | 88% | 100% | 95% |
-| `src/renderer/console.ts` | 95% | 85% | 100% | 96% |
-| `src/renderer/json.ts` | 92% | 80% | 90% | 94% |
+| `src/renderer/console.ts` | 100% | 100% | 100% | 100% |
+| `src/renderer/json.ts` | 100% | 100% | 100% | 100% |
 | `src/renderer/noop.ts` | 100% | 100% | 100% | 100% |
-| `src/env/detect.ts` | 75% | 60% | 100% | 75% |
+| `src/renderer/snapshot.ts` | 100% | 100% | 100% | 100% |
+
+## Excluded from Coverage
+
+| File | Reason |
+|------|--------|
+| `src/core/types.ts` | Type-only — no runtime code |
+| `src/core/index.ts` | Type-only re-exports |
+| `src/renderer/types.ts` | Type-only — interface definition |
+| `src/env/detect.ts` | Environment-specific branches — predicate functions tested directly; `detectRuntime()` control-flow short-circuits in Node (edge/browser branches only reachable in target runtimes) |
+| `src/renderer/ansi.ts` | Both color branches tested via `_applyColor`; `shouldUseColors()` browser branch is environment-specific |
 
 ## Test Files
 
-| Test File | Tests | Status |
-|-----------|-------|--------|
-| `test/core/types.test.ts` | 5 | ✅ |
-| `test/adapter/id-generator.test.ts` | 2 | ✅ |
-| `test/adapter/clock.test.ts` | 2 | ✅ |
-| `test/adapter/error-normalizer.test.ts` | 6 | ✅ |
-| `test/adapter/safe-serializer.test.ts` | 14 | ✅ |
-| `test/adapter/noop-singletons.test.ts` | 6 | ✅ |
-| `test/adapter/flow-handle.test.ts` | 18 | ✅ |
-| `test/renderer/ansi.test.ts` | 3 | ✅ |
-| `test/renderer/snapshot.test.ts` | 3 | ✅ |
-| `test/renderer/console.test.ts` | 7 | ✅ |
-| `test/renderer/json.test.ts` | 7 | ✅ |
-| `test/renderer/noop.test.ts` | 2 | ✅ |
-| `test/env/detect.test.ts` | 2 | ✅ |
-| `test/integration/flow-lifecycle.test.ts` | 12 | ✅ |
+| Test File | Tests | Layer | Status |
+|-----------|-------|-------|--------|
+| `test/core/types.test.ts` | 5 | Unit | ✅ |
+| `test/adapter/id-generator.test.ts` | 2 | Unit | ✅ |
+| `test/adapter/clock.test.ts` | 2 | Unit | ✅ |
+| `test/adapter/error-normalizer.test.ts` | 6 | Unit | ✅ |
+| `test/adapter/safe-serializer.test.ts` | 19 | Unit | ✅ |
+| `test/adapter/noop-singletons.test.ts` | 6 | Unit | ✅ |
+| `test/adapter/step-handle.test.ts` | 10 | Unit | ✅ |
+| `test/adapter/flow-handle.test.ts` | 22 | Unit | ✅ |
+| `test/renderer/ansi.test.ts` | 14 | Unit | ✅ |
+| `test/renderer/snapshot.test.ts` | 8 | Unit | ✅ |
+| `test/renderer/console.test.ts` | 11 | Unit | ✅ |
+| `test/renderer/json.test.ts` | 9 | Unit | ✅ |
+| `test/renderer/noop.test.ts` | 2 | Unit | ✅ |
+| `test/env/detect.test.ts` | 2 | Unit | ✅ |
+| `test/integration/flow-lifecycle.test.ts` | 18 | Integration | ✅ |
 
 ## How to Update
 

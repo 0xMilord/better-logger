@@ -1,30 +1,31 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { green, red, yellow, cyan, magenta, dim, _applyColor, shouldUseColors } from '../../src/renderer/ansi'
 
 const RESET = '\x1b[0m'
 
 describe('shouldUseColors', () => {
-  it('should evaluate NO_COLOR context', () => {
+  it('should return false when NO_COLOR is set', () => {
     const original = process.env.NO_COLOR
     process.env.NO_COLOR = '1'
     expect(shouldUseColors()).toBe(false)
     process.env.NO_COLOR = original
   })
 
-  it('should return true in regular node env', () => {
+  it('should return true in regular node env (no NO_COLOR)', () => {
     const original = process.env.NO_COLOR
     delete process.env.NO_COLOR
     expect(shouldUseColors()).toBe(true)
     process.env.NO_COLOR = original
   })
 
-  it('should return false in browser env', () => {
-    vi.stubGlobal('window', {})
+  it('should still return true in node even with window defined (node takes priority)', () => {
     const original = process.env.NO_COLOR
-    delete process.env.NO_COLOR // ensure no conflict
-    expect(shouldUseColors()).toBe(false)
+    delete process.env.NO_COLOR
+    globalThis.window = {} as any
+    // detectRuntime checks node first, so this is still true
+    expect(shouldUseColors()).toBe(true)
+    delete (globalThis as any).window
     process.env.NO_COLOR = original
-    vi.unstubAllGlobals()
   })
 })
 
