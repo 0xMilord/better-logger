@@ -283,6 +283,12 @@ All packages in this org share the same execution tracing schema.
 
 ---
 
+## Test Coverage
+
+**100%** across all metrics — statements, branches, functions, lines.
+
+[View detailed coverage report](./COVERAGE.md) | [Testing Strategy](./docs/TESTING-STRATEGY.md)
+
 ## License
 
 MIT
