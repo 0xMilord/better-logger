@@ -72,7 +72,7 @@ function parseChangesets() {
 
     const typeLine = frontmatter.find((l) => l.includes(':'));
     if (typeLine) {
-      const type = typeLine.split(':')[1].trim().replace(/"/g, '');
+      const type = typeLine.split(':')[1].trim().replace(/"/g, '').replace(/\r/g, '');
       if (type === 'major') bump = 'major';
       else if (type === 'minor' && bump !== 'major') bump = 'minor';
     }
