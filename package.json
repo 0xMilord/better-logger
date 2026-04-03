@@ -35,9 +35,9 @@
     "test": "vitest run --coverage",
     "build": "tsup src/index.ts --format esm,cjs --dts --minify",
     "size": "cat dist/index.js | gzip | wc -c",
-    "changeset": "node scripts/new-changeset.js",
-    "release": "node scripts/release.js",
-    "release:dry-run": "node scripts/release.js --dry-run"
+    "changeset": "node scripts/new-changeset.cjs",
+    "release": "node scripts/release.cjs",
+    "release:dry-run": "node scripts/release.cjs --dry-run"
   },
   "dependencies": {},
   "devDependencies": {

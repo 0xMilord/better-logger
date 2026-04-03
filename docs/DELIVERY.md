@@ -80,7 +80,7 @@ gantt
 
 | Phase | Sub-Phase | Deliverable | Planned Start | Planned End | Actual Start | Actual End | Status | Release |
 |-------|-----------|-------------|---------------|-------------|--------------|------------|--------|---------|
-| 0 | — | Scaffold, tooling, CI | 2026-04-01 | 2026-04-03 | | | 🔵 Planned | — |
+| 0 | — | Scaffold, tooling, CI | 2026-04-01 | 2026-04-03 | 2026-04-03 | 2026-04-03 | 🟢 Done | — |
 | 1 | — | Core types, zero deps | 2026-04-04 | 2026-04-06 | | | 🔵 Planned | — |
 | 2 | 2.1 | IdGenerator + Clock | 2026-04-07 | 2026-04-08 | | | 🔵 Planned | 1.1.0 |
 | 2 | 2.2 | Error normalizer + safe serializer | 2026-04-08 | 2026-04-09 | | | 🔵 Planned | 1.2.0 |
@@ -142,7 +142,7 @@ Tracks planned vs actual delivery dates. Updated after each phase.
 
 | Phase | Planned Duration | Actual Duration | Variance | Notes |
 |-------|-----------------|-----------------|----------|-------|
-| 0 | 3d (Apr 1–3) | | | Not started |
+| 0 | 3d (Apr 1–3) | <1d (Apr 3) | -2d | Delivered same day via parallel subagent orchestration |
 | 1 | 3d (Apr 4–6) | | | Not started |
 | 2 | 5d (Apr 7–11) | | | Not started |
 | 3 | 4d (Apr 12–15) | | | Not started |
