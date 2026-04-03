@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest'
 import { JSONRenderer, toJSON } from '../../src/renderer/json'
-import { createSnapshot } from '../../src/renderer/snapshot'
 import type { FlowTrace } from '../../src/core/types'
 
 describe('JSONRenderer', () => {
@@ -16,10 +15,8 @@ describe('JSONRenderer', () => {
       context: { userId: 'abc' },
       steps: [],
     }
-    const snapshot = createSnapshot(trace)
     const renderer = new JSONRenderer()
-
-    expect(() => renderer.render(snapshot)).not.toThrow()
+    expect(() => renderer.render(trace)).not.toThrow()
   })
 
   it('should produce versioned output', () => {
@@ -35,7 +32,7 @@ describe('JSONRenderer', () => {
       steps: [],
     }
 
-    const json = JSON.parse(toJSON(createSnapshot(trace)))
+    const json = JSON.parse(toJSON(trace))
     expect(json.version).toBe(1)
   })
 
@@ -54,7 +51,7 @@ describe('JSONRenderer', () => {
       meta: { maxStepsExceeded: true },
     }
 
-    const json = JSON.parse(toJSON(createSnapshot(trace)))
+    const json = JSON.parse(toJSON(trace))
     expect(json.flow.id).toBe('abc')
     expect(json.flow.name).toBe('test')
     expect(json.flow.state).toBe('completed')
@@ -78,7 +75,7 @@ describe('JSONRenderer', () => {
       steps: [],
     }
 
-    const json = JSON.parse(toJSON(createSnapshot(trace)))
+    const json = JSON.parse(toJSON(trace))
     expect(json.flow.end).toBeUndefined()
     expect(json.flow.status).toBeUndefined()
     expect(json.flow.error).toBeUndefined()
@@ -120,7 +117,7 @@ describe('JSONRenderer', () => {
       ],
     }
 
-    const json = JSON.parse(toJSON(createSnapshot(trace)))
+    const json = JSON.parse(toJSON(trace))
     expect(json.flow.steps).toHaveLength(2)
     expect(json.flow.steps[0].sequence).toBe(0)
     expect(json.flow.steps[1].sequence).toBe(1)
@@ -152,7 +149,7 @@ describe('JSONRenderer', () => {
       ],
     }
 
-    const json = JSON.parse(toJSON(createSnapshot(trace)))
+    const json = JSON.parse(toJSON(trace))
     expect(json.flow.steps[0].data).toContain('query')
   })
 
@@ -191,7 +188,7 @@ describe('JSONRenderer', () => {
       ],
     }
 
-    const json = JSON.parse(toJSON(createSnapshot(trace)))
+    const json = JSON.parse(toJSON(trace))
     expect(json.flow.steps[0].children).toHaveLength(1)
     expect(json.flow.steps[0].children[0].name).toBe('inner')
   })
