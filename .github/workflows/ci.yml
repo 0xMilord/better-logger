@@ -16,7 +16,7 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npm run lint
-      - run: npm run test
+      - run: npm run test -- --coverage.threshold.functions=90 --coverage.threshold.branches=80 --coverage.threshold.lines=88 --coverage.threshold.statements=86
       - run: npm run build
       - name: Verify bundle size < 10KB
         run: |
