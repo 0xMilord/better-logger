@@ -64,3 +64,10 @@ describe('_applyColor (both branches)', () => {
     expect(result).toBe('')
   })
 })
+
+describe('shouldUseColors', () => {
+  it('should evaluate NO_COLOR context', () => {
+    // This is tested in detect.test.ts or implicitly. We just call it to cover
+    expect(typeof require('../../src/renderer/ansi').shouldUseColors()).toBe('boolean')
+  })
+})

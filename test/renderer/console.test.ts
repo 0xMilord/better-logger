@@ -242,4 +242,48 @@ describe('ConsoleRenderer', () => {
     expect(output).toContain('parent-step')
     expect(output).toContain('child-step')
   })
+
+  it('should handle step error with no error object (uses Unknown error)', () => {
+    const trace: FlowTrace = {
+      id: 'abc', name: 'test',
+      state: 'completed', status: 'success',
+      tags: [], start: 1000, end: 2000,
+      context: {},
+      steps: [
+        {
+          id: 's1', name: 'failed-step', sequence: 0,
+          state: 'completed', status: 'error',
+          start: 1100, end: 1500,
+          // no error object
+          children: [],
+        },
+      ],
+    }
+    const lines: string[] = []
+    const origLog = console.log
+    console.log = (msg: string) => lines.push(msg)
+
+    new ConsoleRenderer().render(trace)
+    console.log = origLog
+
+    expect(lines[0]).toContain('Unknown error')
+  })
+
+  it('should handle flow error with no error object', () => {
+    const trace: FlowTrace = {
+      id: 'abc', name: 'test',
+      state: 'completed', status: 'error',
+      tags: [], start: 1000, end: 2000,
+      // no error object
+      context: {}, steps: [],
+    }
+    const lines: string[] = []
+    const origErr = console.error
+    console.error = (msg: string) => lines.push(msg)
+
+    new ConsoleRenderer().render(trace)
+    console.error = origErr
+
+    expect(lines[0]).toContain('Unknown error')
+  })
 })

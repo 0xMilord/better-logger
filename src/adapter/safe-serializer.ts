@@ -30,15 +30,7 @@ export function safeSerialize(data: unknown, options?: SerializeOptions): string
   }
 
   try {
-    const json = JSON.stringify(ser(data, 0), (_k, v) => {
-      if (typeof v === 'function') return `[Fn:${v.name || '?'}]`
-      if (typeof v === 'symbol') return v.toString()
-      if (v instanceof Map) return `{Map(${v.size})}`
-      if (v instanceof Set) return `{Set(${v.size})}`
-      if (v instanceof Date) return v.toISOString()
-      if (v instanceof RegExp) return v.toString()
-      return v
-    })
+    const json = JSON.stringify(ser(data, 0))
     return json && json.length > maxLength ? json.slice(0, maxLength) + '\u2026' : json
   } catch {
     return '[Unserializable]'

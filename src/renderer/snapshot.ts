@@ -14,7 +14,10 @@ export function cloneDeep<T>(obj: T): T {
     if (Array.isArray(value)) {
       const arr: unknown[] = []
       seen.set(value as object, arr)
-      return arr.map((item) => clone(item))
+      for (let i = 0; i < value.length; i++) {
+        arr.push(clone(value[i]))
+      }
+      return arr
     }
 
     const result: Record<string, unknown> = {}

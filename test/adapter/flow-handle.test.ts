@@ -24,6 +24,22 @@ describe('FlowHandle', () => {
     expect((flow as FlowHandleImpl).isCompleted).toBe(true)
   })
 
+  it('should disable child when parent has enabled:false', () => {
+    // createFlow returns NOOP_FLOW for enabled:false, so test FlowHandleImpl directly
+    const trace: any = {
+      id: 'p1', name: 'parent', state: 'running',
+      tags: [], start: Date.now(), context: {}, steps: [],
+    }
+    const flow = new FlowHandleImpl(
+      trace,
+      new DateClock(),
+      new RandomIdGenerator(),
+      new NoOpRenderer(),
+      { enabled: false }
+    )
+    expect(flow.child('child')).toBe(NOOP_FLOW)
+  })
+
   it('should create a flow with running state', () => {
     const flow = createFlow('test')
     const trace = (flow as FlowHandleImpl).trace
