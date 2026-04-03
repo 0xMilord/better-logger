@@ -12,7 +12,7 @@
  *   2. Test
  *   3. Build
  *   4. Size check
- *   5. Parse changesets → determine bump type
+ *   5. Parse changesets -> determine bump type
  *   6. Bump version
  *   7. Update package.json + CHANGELOG + clean changesets
  *   8. Commit on main
@@ -35,7 +35,7 @@ const ROOT = path.join(__dirname, '..');
 const CHANGES_DIR = path.join(ROOT, '.changesets');
 const DRY_RUN = process.argv.includes('--dry-run');
 
-/** State saved before mutation — used for rollback */
+/** State saved before mutation -- used for rollback */
 let savedState = null;
 
 function run(cmd, opts = {}) {
@@ -112,17 +112,14 @@ function saveStateForRollback(entries, oldVersion, newVersion) {
     content: e.content,
   }));
 
-  let targetBranch = 'develop';
+  // Find a branch to return to after release (not main)
+  let targetBranch = null;
   try {
-    run('git rev-parse --verify develop');
-  } catch {
-    try {
-      const prevBranch = run('git rev-parse --abbrev-ref @{-1}');
-      if (prevBranch && prevBranch !== 'HEAD' && prevBranch !== 'main') targetBranch = prevBranch;
-    } catch {
-      targetBranch = null;
+    const prevBranch = run('git rev-parse --abbrev-ref @{-1}');
+    if (prevBranch && prevBranch !== 'HEAD' && prevBranch !== 'main') {
+      targetBranch = prevBranch;
     }
-  }
+  } catch { /* no previous branch */ }
 
   savedState = {
     oldVersion,
@@ -216,8 +213,8 @@ function rollback() {
       }
     }
 
-    // Step 8: Return to previous branch
-    if (savedState.targetBranch && savedState.targetBranch !== 'main') {
+    // Step 8: Return to previous branch (if one exists and is not main)
+    if (savedState.targetBranch) {
       console.error(`  [rollback] Returning to ${savedState.targetBranch}...`);
       try { run(`git checkout ${savedState.targetBranch}`); } catch (e) {
         console.error('  ⚠️  Could not return to previous branch:', e.message);
@@ -225,6 +222,8 @@ function rollback() {
     } else if (savedState.branchName && savedState.branchName !== 'main') {
       console.error(`  [rollback] Returning to ${savedState.branchName}...`);
       try { run(`git checkout ${savedState.branchName}`); } catch (e) { /* ignore */ }
+    } else {
+      console.error('  [rollback] No other branch to return to -- staying on main.');
     }
 
     console.error('\n✅ Rollback complete. Repository state restored.');
@@ -355,7 +354,7 @@ async function main() {
     try {
       run('git push origin main --force-with-lease');
       if (savedState) savedState.mainPushed = true;
-      console.log('  Pushed main → origin');
+      console.log('  Pushed main -> origin');
     } catch (e) {
       console.warn(`  ⚠️  Could not push main: ${e.message}`);
     }
@@ -363,7 +362,7 @@ async function main() {
     try {
       run(`git push origin v${newVersion}`);
       if (savedState) savedState.tagPushed = true;
-      console.log(`  Pushed tag v${newVersion} → origin`);
+      console.log(`  Pushed tag v${newVersion} -> origin`);
     } catch (e) {
       console.warn(`  ⚠️  Could not push tag: ${e.message}`);
     }
@@ -371,9 +370,38 @@ async function main() {
     // Step 10: Publish
     console.log('[10/10] Publishing to npm...');
     try {
-      run('npm publish --access public');
+      const npmToken = process.env.NPM_TOKEN;
+      const npmOtp = process.env.NPM_OTP;
+      let publishCmd = 'npm publish --access public';
+      if (npmOtp) publishCmd += ` --otp=${npmOtp}`;
+
+      if (npmToken) {
+        const npmrcPath = path.join(ROOT, '.npmrc');
+        fs.writeFileSync(npmrcPath, `//registry.npmjs.org/:_authToken=${npmToken}\n`);
+        console.log('  Using NPM_TOKEN from environment');
+        run(publishCmd);
+        try { fs.unlinkSync(npmrcPath); } catch { /* ignore */ }
+      } else {
+        run(publishCmd);
+      }
     } catch (e) {
-      if (e.message.includes('ENEEDAUTH') || e.message.includes('need auth')) {
+      if (e.message.includes('E403') && e.message.includes('Two-factor')) {
+        console.error('\n❌ npm 2FA required for publish.');
+        console.error('');
+        console.error('Option 1 -- Granular access token (recommended):');
+        console.error('  1. Visit: https://www.npmjs.com/settings/0xmilord/tokens');
+        console.error('  2. Generate New Token -> Name: better-logger-ci');
+        console.error('  3. Scope: @better-logger/core | Permissions: Read & Write');
+        console.error('  4. Enable "bypass 2FA" or "No 2FA required"');
+        console.error('  5. Set: $env:NPM_TOKEN = "npm_xxxxYourTokenHere"');
+        console.error('');
+        console.error('Option 2 -- Pass OTP from your authenticator app:');
+        console.error('  $env:NPM_OTP = "123456"');
+        console.error('  npm run release');
+        console.error('');
+        console.error('Option 3 -- GitHub Actions (push tag triggers CI publish):');
+        console.error('  git tag v0.1.0 && git push origin v0.1.0');
+      } else if (e.message.includes('ENEEDAUTH') || e.message.includes('need auth')) {
         console.error('\n❌ npm authentication required.');
         console.error('Run: npm adduser');
         console.error('Then re-run: npm run release');
