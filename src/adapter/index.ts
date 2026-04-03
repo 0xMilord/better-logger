@@ -7,7 +7,7 @@ export { safeSerialize, SerializeOptions } from './safe-serializer'
 export { NOOP_FLOW, NOOP_STEP, NoOpStepHandle, NoOpFlowHandle } from './noop-singletons'
 
 import { FlowTrace, FlowOptions } from '../core/types'
-import { FlowHandle, FlowHandleImpl } from './flow-handle'
+import { FlowHandle, FlowHandleImpl, FlowListener, subscribe as _subscribe, _fireSubscribers } from './flow-handle'
 import { RandomIdGenerator } from './id-generator'
 import { DateClock } from './clock'
 import { ConsoleRenderer } from '../renderer/console'

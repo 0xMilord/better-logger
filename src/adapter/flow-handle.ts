@@ -28,7 +28,7 @@ export interface FlowHandle {
 /** Listener type for subscribe */
 export type FlowListener = (flow: Readonly<FlowTrace>) => void
 
-/** Global subscriber registry */
+/** Global subscriber registry — internal, not exported publicly */
 const _listeners = new Set<FlowListener>()
 
 /**
@@ -44,10 +44,10 @@ export function subscribe(listener: FlowListener): () => void {
 
 /**
  * Fire all registered listeners with a frozen snapshot.
- * Internal — called by FlowHandleImpl on completion.
+ * Internal — NOT exported from public API.
  */
 export function _fireSubscribers(snapshot: Readonly<FlowTrace>): void {
-  if (_listeners.size === 0) return // zero overhead guard
+  if (_listeners.size === 0) return
   for (const listener of _listeners) {
     try {
       listener(snapshot)

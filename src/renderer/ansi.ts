@@ -1,3 +1,5 @@
+import { detectRuntime } from '../env/detect'
+
 const RESET = '\x1b[0m'
 const GREEN = '\x1b[32m'
 const RED = '\x1b[31m'
@@ -6,11 +8,10 @@ const CYAN = '\x1b[36m'
 const MAGENTA = '\x1b[35m'
 const DIM = '\x1b[2m'
 
-/** Check if NO_COLOR environment variable is set */
 function colorsEnabled(): boolean {
-  if (typeof process !== 'undefined' && process.env?.NO_COLOR) {
-    return false
-  }
+  const runtime = detectRuntime()
+  if (runtime === 'browser') return false
+  if (typeof process !== 'undefined' && process.env?.NO_COLOR) return false
   return true
 }
 
