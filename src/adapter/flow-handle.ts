@@ -1,12 +1,11 @@
 import {
   FlowTrace,
   StepTrace,
-  Clock,
   FlowOptions,
   FlowState,
   FlowStatus,
-  NormalizedError,
 } from '../core/types'
+import { Clock } from './clock'
 import { IdGenerator } from './id-generator'
 import { StepHandle, StepHandleImpl } from './step-handle'
 import { NOOP_FLOW, NOOP_STEP } from './noop-singletons'
@@ -88,8 +87,11 @@ export class FlowHandleImpl implements FlowHandle {
     // Guard: maxSteps exceeded
     const maxSteps = this._options.maxSteps
     if (maxSteps !== undefined && this._trace.steps.length >= maxSteps) {
-      this._trace.meta = this._trace.meta ?? {}
-      this._trace.meta.maxStepsExceeded = true
+      if (this._trace.meta === undefined) {
+        this._trace.meta = { maxStepsExceeded: true }
+      } else {
+        this._trace.meta.maxStepsExceeded = true
+      }
       return NOOP_STEP
     }
 

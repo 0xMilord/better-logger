@@ -1,5 +1,8 @@
 export type Runtime = 'node' | 'browser' | 'edge'
 
+declare const EdgeRuntime: string | undefined
+declare const caches: { default?: unknown } | undefined
+
 /**
  * Detect the current runtime environment.
  *
@@ -27,7 +30,7 @@ export function detectRuntime(): Runtime {
   // Cloudflare Workers
   if (
     typeof caches !== 'undefined' &&
-    (caches as any).default !== undefined
+    caches?.default !== undefined
   ) {
     return 'edge'
   }

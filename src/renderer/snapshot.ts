@@ -1,17 +1,32 @@
-/** Deep clone an object */
+/** Deep clone an object with circular reference protection */
 export function cloneDeep<T>(obj: T): T {
-  if (obj === null || typeof obj !== 'object') return obj
-  if (obj instanceof Date) return new Date(obj.getTime()) as unknown as T
-  if (obj instanceof RegExp) return new RegExp(obj.source, obj.flags) as unknown as T
-  if (Array.isArray(obj)) return obj.map(cloneDeep) as unknown as T
+  const seen = new WeakMap<object, unknown>()
 
-  const result = {} as T
-  for (const key of Object.keys(obj as object)) {
-    ;(result as Record<string, unknown>)[key] = cloneDeep(
-      (obj as Record<string, unknown>)[key]
-    )
+  function clone(value: unknown): unknown {
+    if (value === null || typeof value !== 'object') return value
+    if (value instanceof Date) return new Date(value.getTime())
+    if (value instanceof RegExp) return new RegExp(value.source, value.flags)
+
+    if (seen.has(value as object)) {
+      return seen.get(value as object)
+    }
+
+    if (Array.isArray(value)) {
+      const arr: unknown[] = []
+      seen.set(value as object, arr)
+      return arr.map((item) => clone(item))
+    }
+
+    const result: Record<string, unknown> = {}
+    seen.set(value as object, result)
+
+    for (const key of Object.keys(value)) {
+      result[key] = clone((value as Record<string, unknown>)[key])
+    }
+    return result as T
   }
-  return result
+
+  return clone(obj) as T
 }
 
 /** Recursively freeze an object via Object.freeze */

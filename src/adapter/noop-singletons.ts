@@ -1,4 +1,5 @@
-import { FlowHandle, StepHandle } from './flow-handle'
+import { FlowHandle } from './flow-handle'
+import { StepHandle } from './step-handle'
 
 const noop = () => {}
 

@@ -1,4 +1,5 @@
-import { StepTrace, Clock, FlowState, StepStatus, NormalizedError } from '../core/types'
+import { StepTrace, FlowState, StepStatus } from '../core/types'
+import { Clock } from './clock'
 import { normalizeError } from './error-normalizer'
 
 /** Public StepHandle interface */

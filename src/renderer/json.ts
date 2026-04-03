@@ -1,4 +1,4 @@
-import { FlowTrace } from '../core/types'
+import { FlowTrace, StepTrace } from '../core/types'
 import { FlowRenderer } from './types'
 import { safeSerialize } from '../adapter/safe-serializer'
 

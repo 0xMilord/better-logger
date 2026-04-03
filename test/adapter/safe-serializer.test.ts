@@ -9,7 +9,7 @@ describe('safeSerialize', () => {
 
   it('should serialize arrays', () => {
     const result = safeSerialize([1, 2, 3])
-    expect(result).toBe('[1,2,2,3]')
+    expect(result).toBe('[1,2,3]')
   })
 
   it('should handle circular references', () => {
@@ -38,13 +38,13 @@ describe('safeSerialize', () => {
   it('should handle Map', () => {
     const map = new Map([['a', 1]])
     const result = safeSerialize(map)
-    expect(result).toBe('{Map(1)}')
+    expect(result).toBe('"{Map(1)}"')
   })
 
   it('should handle Set', () => {
     const set = new Set([1, 2, 3])
     const result = safeSerialize(set)
-    expect(result).toBe('{Set(3)}')
+    expect(result).toBe('"{Set(3)}"')
   })
 
   it('should handle Symbol', () => {
