@@ -1,0 +1,88 @@
+import { describe, it, expect } from 'vitest'
+import { safeSerialize } from '../../src/adapter/safe-serializer'
+
+describe('safeSerialize', () => {
+  it('should serialize plain objects', () => {
+    const result = safeSerialize({ a: 1, b: 'hello' })
+    expect(result).toBe('{"a":1,"b":"hello"}')
+  })
+
+  it('should serialize arrays', () => {
+    const result = safeSerialize([1, 2, 3])
+    expect(result).toBe('[1,2,2,3]')
+  })
+
+  it('should handle circular references', () => {
+    const obj: Record<string, unknown> = { a: 1 }
+    obj.self = obj
+
+    const result = safeSerialize(obj)
+    expect(result).toContain('[Circular]')
+  })
+
+  it('should handle deep circular references', () => {
+    const obj: Record<string, unknown> = { a: { b: {} } }
+    ;(obj.a as any).b.parent = obj
+
+    const result = safeSerialize(obj)
+    expect(result).toContain('[Circular]')
+  })
+
+  it('should truncate long output', () => {
+    const longString = 'x'.repeat(200)
+    const result = safeSerialize(longString)
+
+    expect(result.length).toBeLessThanOrEqual(81) // 80 + '…'
+  })
+
+  it('should handle Map', () => {
+    const map = new Map([['a', 1]])
+    const result = safeSerialize(map)
+    expect(result).toBe('{Map(1)}')
+  })
+
+  it('should handle Set', () => {
+    const set = new Set([1, 2, 3])
+    const result = safeSerialize(set)
+    expect(result).toBe('{Set(3)}')
+  })
+
+  it('should handle Symbol', () => {
+    const sym = Symbol('test')
+    const result = safeSerialize(sym)
+    expect(typeof result).toBe('string')
+  })
+
+  it('should handle Function', () => {
+    const fn = function testFn() {}
+    const result = safeSerialize(fn)
+    expect(result).toBe('"[Function: testFn]"')
+  })
+
+  it('should handle null', () => {
+    const result = safeSerialize(null)
+    expect(result).toBe('null')
+  })
+
+  it('should handle undefined', () => {
+    const result = safeSerialize(undefined)
+    expect(result).toBe(undefined)
+  })
+
+  it('should handle Date', () => {
+    const date = new Date('2026-01-01T00:00:00.000Z')
+    const result = safeSerialize(date)
+    expect(result).toBe('"2026-01-01T00:00:00.000Z"')
+  })
+
+  it('should respect maxDepth option', () => {
+    const deep = { a: { b: { c: { d: 1 } } } }
+    const result = safeSerialize(deep, { maxDepth: 1 })
+    expect(result).toContain('[...]')
+  })
+
+  it('should never throw', () => {
+    const weird = { fn: () => {}, sym: Symbol('x'), map: new Map() }
+    expect(() => safeSerialize(weird)).not.toThrow()
+  })
+})
