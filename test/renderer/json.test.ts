@@ -192,4 +192,22 @@ describe('JSONRenderer', () => {
     expect(json.flow.steps[0].children).toHaveLength(1)
     expect(json.flow.steps[0].children[0].name).toBe('inner')
   })
+
+  it('should include parentId when present', () => {
+    const trace: FlowTrace = {
+      id: 'child-id',
+      name: 'child-flow',
+      parentId: 'parent-id',
+      state: 'completed',
+      status: 'success',
+      tags: [],
+      start: 1000,
+      end: 2000,
+      context: {},
+      steps: [],
+    }
+
+    const json = JSON.parse(toJSON(trace))
+    expect(json.flow.parentId).toBe('parent-id')
+  })
 })

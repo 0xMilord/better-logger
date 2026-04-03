@@ -180,4 +180,66 @@ describe('ConsoleRenderer', () => {
 
     expect(errorCalled).toBe(true)
   })
+
+  it('should render pending steps', () => {
+    const trace: FlowTrace = {
+      id: 'abc', name: 'test',
+      state: 'completed', status: 'success',
+      tags: [], start: 1000, end: 2000,
+      context: {},
+      steps: [
+        {
+          id: 's1', name: 'pending-step', sequence: 0,
+          state: 'running', status: 'pending',
+          start: 1100, children: [],
+        },
+      ],
+    }
+    const lines: string[] = []
+    const origLog = console.log
+    console.log = (msg: string) => lines.push(msg)
+
+    new ConsoleRenderer().render(trace)
+    console.log = origLog
+
+    const output = lines.join('\n')
+    expect(output).toContain('pending-step')
+    // Pending steps don't have checkmark/cross
+    expect(output).not.toContain('✓')
+    expect(output).not.toContain('✗')
+  })
+
+  it('should render child steps', () => {
+    const trace: FlowTrace = {
+      id: 'abc', name: 'test',
+      state: 'completed', status: 'success',
+      tags: [], start: 1000, end: 3000,
+      context: {},
+      steps: [
+        {
+          id: 's1', name: 'parent-step', sequence: 0,
+          state: 'completed', status: 'success',
+          start: 1100, end: 2500,
+          children: [
+            {
+              id: 'c1', name: 'child-step', sequence: 0,
+              state: 'completed', status: 'success',
+              start: 1200, end: 2000,
+              children: [],
+            },
+          ],
+        },
+      ],
+    }
+    const lines: string[] = []
+    const origLog = console.log
+    console.log = (msg: string) => lines.push(msg)
+
+    new ConsoleRenderer().render(trace)
+    console.log = origLog
+
+    const output = lines.join('\n')
+    expect(output).toContain('parent-step')
+    expect(output).toContain('child-step')
+  })
 })
