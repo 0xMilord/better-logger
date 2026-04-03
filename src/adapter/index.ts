@@ -7,12 +7,12 @@ export { safeSerialize, SerializeOptions } from './safe-serializer'
 export { NOOP_FLOW, NOOP_STEP, NoOpStepHandle, NoOpFlowHandle } from './noop-singletons'
 
 import { FlowTrace, FlowOptions } from '../core/types'
-import { FlowHandle, FlowHandleImpl, FlowListener, subscribe as _subscribe, _fireSubscribers } from './flow-handle'
+import { FlowHandle, FlowHandleImpl, subscribe } from './flow-handle'
 import { RandomIdGenerator } from './id-generator'
 import { DateClock } from './clock'
 import { ConsoleRenderer } from '../renderer/console'
 import { NOOP_FLOW } from './noop-singletons'
-import { subscribe } from './flow-handle'
+import { subscribe as _sub } from './flow-handle'
 
 // Default instances
 const _defaultIdGen = new RandomIdGenerator()

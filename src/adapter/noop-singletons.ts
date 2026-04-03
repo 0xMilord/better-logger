@@ -2,8 +2,8 @@
 const noop = () => {}
 
 /**
- * NoOp StepHandle shape — reused across all disabled/guarded paths.
- * Defined inline to avoid circular dependency with flow-handle.ts.
+ * NoOp StepHandle — reused across all disabled/guarded paths.
+ * Type matches FlowHandle's StepHandle exactly.
  */
 export interface NoOpStepHandle {
   success(): void
@@ -11,12 +11,12 @@ export interface NoOpStepHandle {
 }
 
 /**
- * NoOp FlowHandle shape — reused across all disabled/guarded paths.
- * Defined inline to avoid circular dependency with flow-handle.ts.
+ * NoOp FlowHandle — reused across all disabled/guarded paths.
+ * Type signature matches FlowHandle interface exactly.
  */
 export interface NoOpFlowHandle {
-  step(): NoOpStepHandle
-  child(): NoOpFlowHandle
+  step(name: string, data?: unknown): NoOpStepHandle
+  child(name: string): NoOpFlowHandle
   tag(name: string): void
   tags(): string[]
   setContext(context: Record<string, unknown>): void

@@ -10,8 +10,12 @@ import { IdGenerator } from './id-generator'
 import { StepHandle, StepHandleImpl } from './step-handle'
 import { NOOP_FLOW, NOOP_STEP } from './noop-singletons'
 import { normalizeError } from './error-normalizer'
-import { FlowRenderer } from '../renderer/types'
 import { createSnapshot } from '../renderer/snapshot'
+
+// Renderer interface — defined locally to avoid cross-layer import
+interface Renderer {
+  render(snapshot: Readonly<FlowTrace>): void
+}
 
 /** Public FlowHandle interface */
 export interface FlowHandle {
@@ -66,7 +70,7 @@ export class FlowHandleImpl implements FlowHandle {
     private readonly _trace: FlowTrace,
     private readonly _clock: Clock,
     private readonly _idGen: IdGenerator,
-    private readonly _renderer: FlowRenderer,
+    private readonly _renderer: Renderer,
     private readonly _options: FlowOptions
   ) {}
 
