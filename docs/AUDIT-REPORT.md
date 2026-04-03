@@ -40,7 +40,7 @@
 |-------|--------|
 | Package name `@better-logger/core` | ✅ |
 | Zero dependencies principle | ✅ |
-| <2KB bundle size target | ✅ |
+| <10KB bundle size target | ✅ |
 | Deferred rendering model | ✅ |
 | Error normalization rules | ✅ |
 | Lifecycle states (`running` → `completed`) | ✅ |

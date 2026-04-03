@@ -1,7 +1,7 @@
 /**
  * @better-logger/core — Execution flow debugger for modern apps.
  *
- * Zero deps. Works everywhere. <2KB.
+ * Zero deps. Works everywhere. <10KB.
  *
  * @packageDocumentation
  */

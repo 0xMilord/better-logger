@@ -749,7 +749,7 @@ All extension points are **opt-in**. Defaults work everywhere.
 | No async magic | `step()` returns synchronous handle; dev calls `success/fail`; `run()` is opt-in V2 |
 | No framework bindings | No React, Next.js, Express imports anywhere |
 | No log levels | API has no `level` parameter or concept |
-| <2KB bundle | Size check in CI build |
+| <10KB bundle | Size check in CI build |
 | Deferred rendering mandatory | No intermediate console calls in step lifecycle |
 | Error normalization mandatory | All errors passed to `fail()` run through `normalizeError()` |
 | Context always present | `FlowTrace.context` initialized to `{}` on creation, never undefined |

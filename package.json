@@ -1,7 +1,7 @@
 {
   "name": "@better-logger/core",
   "version": "0.0.0",
-  "description": "Execution flow debugger for modern apps. Zero deps. Works everywhere. <2KB.",
+  "description": "Execution flow debugger for modern apps. Zero deps. Works everywhere. <10KB.",
   "license": "MIT",
   "repository": {
     "type": "git",

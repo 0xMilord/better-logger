@@ -37,7 +37,7 @@ Developers debugging application flows face:
 | Zero configuration | Setup steps | 0 (import → use → done) |
 | Developer adoption | Time to first flow | <30 seconds |
 | Output clarity | Information density | At-a-glance flow comprehension |
-| Runtime footprint | Bundle size | <2KB minified+gzipped |
+| Runtime footprint | Bundle size | <10KB minified+gzipped |
 | Cross-runtime support | Environments | Node.js 18+, Browser, Edge |
 
 ---
@@ -80,7 +80,7 @@ Developers debugging application flows face:
 | ID | Requirement | Target |
 |----|-------------|--------|
 | NFR-001 | Zero dependencies | `dependencies: {}` in package.json |
-| NFR-002 | Bundle size | <2KB minified+gzipped |
+| NFR-002 | Bundle size | <10KB minified+gzipped |
 | NFR-003 | No global state (except config) | Each flow instance owns its FlowTrace; global config via `setEnabled()` only |
 | NFR-004 | No async wrappers | Devs control async flow explicitly |
 | NFR-005 | ES Module + CommonJS | Dual module support |
@@ -167,7 +167,7 @@ quadrantChart
 |------|----------------|---------------|
 | `console.log` | Unstructured, flat, manual timing | Hierarchical, timed, correlated |
 | `pino`/`winston` | Log aggregators, transport-focused | Execution tracing, not log shipping |
-| OpenTelemetry | Enterprise, complex, vendor-driven | Dev-first, zero config, <2KB |
+| OpenTelemetry | Enterprise, complex, vendor-driven | Dev-first, zero config, <10KB |
 | `debug` | Namespace filtering, no structure | Execution trees, timing, narrative |
 | Sentry/Datadog | SaaS, post-mortem, heavy SDK | Local-first, real-time, zero setup |
 

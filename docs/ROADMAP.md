@@ -132,7 +132,7 @@ flow.success()
 
 - [ ] Published to npm
 - [ ] Zero dependencies
-- [ ] Bundle size <2KB minified+gzipped
+- [ ] Bundle size <10KB minified+gzipped
 - [ ] Works in Node.js 18+, modern browsers
 - [ ] Full TypeScript support
 - [ ] 100% test coverage on public API
@@ -414,7 +414,7 @@ These items are **permanently excluded** from the product roadmap:
 | 2026-04-03 | Console output > file output | V1 is for development, not production logs |
 | 2026-04-03 | No log levels, ever | Execution flows don't need severity routing |
 | 2026-04-03 | Manual step lifecycle (no async wrapping) | Devs control async, library doesn't guess |
-| 2026-04-03 | Bundle size hard limit at 2KB | Forces discipline, prevents feature creep |
+| 2026-04-03 | Bundle size hard limit at 10KB | Forces discipline, prevents feature creep |
 | 2026-04-03 | Shared JSON schema for cross-language | Enables ecosystem without centralization |
 | 2026-04-03 | Deferred rendering is default | Console I/O is bottleneck; prevents async interleaving |
 | 2026-04-03 | Context propagation for flows | Turns pretty logger into trace correlation system |

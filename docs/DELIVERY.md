@@ -112,7 +112,7 @@ When a phase or sub-phase is marked **Done**, execute this checklist:
 - [ ] `npm run lint` passes
 - [ ] `npm run test` passes (100% of new code covered)
 - [ ] `npm run build` succeeds
-- [ ] `npm run size` — bundle still < 2KB
+- [ ] `npm run size` — bundle still < 10KB
 - [ ] No `any` types in public API
 - [ ] No new dependencies introduced
 

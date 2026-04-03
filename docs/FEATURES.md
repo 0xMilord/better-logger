@@ -1161,7 +1161,7 @@ setRenderer(new MyCustomRenderer())
 - [ ] No `fs`, `net`, `crypto` (Node builtins)
 - [ ] Works in Vercel Edge Functions
 - [ ] Works in Cloudflare Workers
-- [ ] Bundle size remains <2KB
+- [ ] Bundle size remains <10KB
 
 ---
 

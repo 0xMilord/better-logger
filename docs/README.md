@@ -2,7 +2,7 @@
 
 > Track what your app *did*, not what it *said*.
 
-Execution flow debugger for modern apps. Zero deps. Works everywhere. <2KB.
+Execution flow debugger for modern apps. Zero deps. Works everywhere. <10KB.
 
 ```bash
 npm install @better-logger/core
