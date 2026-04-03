@@ -14,11 +14,26 @@ export class JSONRenderer implements FlowRenderer {
   }
 }
 
+/** Check if input is a FlowHandle-like object with a .trace property */
+function hasTraceProperty(
+  input: unknown
+): input is { trace: Readonly<FlowTrace> } {
+  return (
+    typeof input === 'object' &&
+    input !== null &&
+    'trace' in input &&
+    typeof (input as any).trace === 'object'
+  )
+}
+
 /**
  * Serialize a FlowTrace to versioned JSON string.
+ * Accepts either a FlowTrace directly or a FlowHandle (extracts .trace).
  * Omits undefined values for clean output.
  */
-export function toJSON(trace: Readonly<FlowTrace>): string {
+export function toJSON(input: Readonly<FlowTrace> | { trace: Readonly<FlowTrace> }): string {
+  const trace: Readonly<FlowTrace> = hasTraceProperty(input) ? input.trace : input
+
   return JSON.stringify(
     {
       version: 1,
