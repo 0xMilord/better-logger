@@ -4,7 +4,7 @@ export { IdGenerator, RandomIdGenerator } from './id-generator'
 export { Clock, DateClock } from './clock'
 export { normalizeError } from './error-normalizer'
 export { safeSerialize, SerializeOptions } from './safe-serializer'
-export { NOOP_FLOW, NOOP_STEP } from './noop-singletons'
+export { NOOP_FLOW, NOOP_STEP, NoOpStepHandle, NoOpFlowHandle } from './noop-singletons'
 
 import { FlowTrace, FlowOptions } from '../core/types'
 import { FlowHandle, FlowHandleImpl } from './flow-handle'
