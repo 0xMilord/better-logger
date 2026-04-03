@@ -18,8 +18,8 @@ interface Renderer {
 }
 
 /** Public FlowHandle interface */
-export interface FlowHandle {
-  step(name: string, data?: unknown): StepHandle
+export interface FlowHandle<Data = unknown> {
+  step(name: string, data?: Data): StepHandle
   child(name: string): FlowHandle
   tag(tag: string): void
   tags(): string[]
@@ -27,6 +27,8 @@ export interface FlowHandle {
   getContext(): Record<string, unknown>
   success(): void
   fail(error?: unknown): void
+  /** V2: Async boundary helper — creates a step, executes fn, auto-completes */
+  run<T>(name: string, fn: () => Promise<T> | T): Promise<T>
 }
 
 /** Listener type for subscribe */
@@ -62,7 +64,7 @@ export function _fireSubscribers(snapshot: Readonly<FlowTrace>): void {
 }
 
 /** Internal FlowHandle implementation */
-export class FlowHandleImpl implements FlowHandle {
+export class FlowHandleImpl<Data = unknown> implements FlowHandle<Data> {
   private _completed = false
   private _sequence = 0
 
@@ -84,7 +86,7 @@ export class FlowHandleImpl implements FlowHandle {
     return this._trace
   }
 
-  step(name: string, data?: unknown): StepHandle {
+  step(name: string, data?: Data): StepHandle {
     // Guard: completed flow → return NOOP_STEP
     if (this._completed) return NOOP_STEP
 
@@ -172,6 +174,25 @@ export class FlowHandleImpl implements FlowHandle {
   fail(error?: unknown): void {
     this._trace.error = normalizeError(error)
     this._finalize('error')
+  }
+
+  run<T>(name: string, fn: () => Promise<T> | T): Promise<T> {
+    // If flow is completed, just execute fn without step tracking
+    if (this._completed) {
+      return Promise.resolve(fn())
+    }
+
+    const stepHandle = this.step(name)
+    return Promise.resolve(fn()).then(
+      (result) => {
+        stepHandle.success()
+        return result
+      },
+      (error) => {
+        stepHandle.fail(error)
+        throw error
+      }
+    )
   }
 
   private _finalize(status: FlowStatus): void {

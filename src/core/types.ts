@@ -49,7 +49,14 @@ export interface StepTrace {
 
 /** Options for creating a flow */
 export interface FlowOptions {
+  /** Enable/disable this flow. Default: true. If false, all operations are no-ops */
   enabled?: boolean
+  /** Indexing labels for grouping/filtering */
   tags?: string[]
+  /** Safety limit for step count (default: unlimited) */
   maxSteps?: number
+  /** Sampling rate (0.0 to 1.0). Default: 1.0 (all flows logged). V2 */
+  sample?: number
+  /** Initial context to seed the flow with. V2 */
+  initialContext?: Record<string, unknown>
 }

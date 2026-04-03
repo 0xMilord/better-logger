@@ -23,6 +23,7 @@ export interface NoOpFlowHandle {
   getContext(): Record<string, unknown>
   success(): void
   fail(error?: unknown): void
+  run<T>(name: string, fn: () => Promise<T>): Promise<T>
 }
 
 export const NOOP_STEP: NoOpStepHandle = {
@@ -39,4 +40,5 @@ export const NOOP_FLOW: NoOpFlowHandle = {
   getContext: () => ({}),
   success: noop,
   fail: noop,
+  run: (_, fn) => fn(),
 }

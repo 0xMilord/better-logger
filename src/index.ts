@@ -6,8 +6,16 @@
  * @packageDocumentation
  */
 
-export { createFlow, subscribe } from './adapter'
+export {
+  createFlow,
+  subscribe,
+  setEnabled,
+  isEnabled,
+  setIdGenerator,
+  setClock,
+} from './adapter'
 export { toJSON } from './renderer'
+export { setRenderer, getRenderer } from './renderer/types'
 export {
   FlowTrace,
   StepTrace,
@@ -17,3 +25,5 @@ export {
   StepStatus,
   NormalizedError,
 } from './core'
+export type { FlowRenderer } from './renderer/types'
+export type { Clock, IdGenerator } from './adapter'
