@@ -10,6 +10,8 @@ export function safeSerialize(data: unknown, options?: SerializeOptions): string
   const seen = new WeakSet<object>()
 
   function ser(obj: unknown, depth: number): unknown {
+    if (typeof obj === 'function') return `[Fn:${obj.name || '?'}]`
+    if (typeof obj === 'symbol') return obj.toString()
     if (depth > maxDepth) return obj && typeof obj === 'object' ? '[...]' : obj
     if (obj === null || typeof obj !== 'object') return obj
     if (obj instanceof Map) return `{Map(${obj.size})}`
@@ -22,9 +24,7 @@ export function safeSerialize(data: unknown, options?: SerializeOptions): string
     const r: Record<string, unknown> = {}
     for (const k of Object.keys(obj)) {
       const v = (obj as Record<string, unknown>)[k]
-      r[k] = typeof v === 'function' ? `[Fn:${v.name || '?'}]`
-        : typeof v === 'symbol' ? v.toString()
-        : ser(v, depth + 1)
+      r[k] = ser(v, depth + 1)
     }
     return r
   }

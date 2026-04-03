@@ -50,8 +50,14 @@ describe('safeSerialize', () => {
 
   it('should handle Symbol', () => {
     const sym = Symbol('test')
+    const result = safeSerialize({ s: sym })
+    expect(result).toContain('Symbol(test)')
+  })
+
+  it('should handle Symbol at top level (replacer converts to string)', () => {
+    const sym = Symbol('test')
     const result = safeSerialize(sym)
-    expect(typeof result).toBe('string')
+    expect(result).toBe('"Symbol(test)"')
   })
 
   it('should handle Function', () => {
@@ -90,5 +96,19 @@ describe('safeSerialize', () => {
   it('should handle BigInt without crashing (triggers catch)', () => {
     const result = safeSerialize(BigInt(9007199254740991))
     expect(result).toBe('[Unserializable]')
+  })
+
+  it('should handle anonymous functions', () => {
+    // A function with no explicitly defined name or empty name string
+    const f = new Function('return true;')
+    Object.defineProperty(f, 'name', { value: '' })
+    const result = safeSerialize(f)
+    expect(result).toBe('"[Fn:?]"')
+  })
+
+  it('should handle primitives at maxDepth', () => {
+    const result = safeSerialize({ a: { b: { c: 42 } } }, { maxDepth: 2 })
+    // depth 1: a, 2: b, 3: c: 42 -> 42 is primitive, should be serialized as 42
+    expect(result).toBe('{"a":{"b":{"c":42}}}')
   })
 })

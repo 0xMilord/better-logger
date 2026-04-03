@@ -1,5 +1,20 @@
 export type Runtime = 'node' | 'browser' | 'edge'
 
+/** Runtime detection predicates — exported for testability */
+export const _isNode = () =>
+  typeof process !== 'undefined' &&
+  process.versions !== undefined &&
+  process.versions.node !== undefined
+
+export const _isEdgeRuntime = () => typeof EdgeRuntime !== 'undefined'
+
+export const _isCloudflare = () =>
+  typeof caches !== 'undefined' &&
+  (caches as any).default !== undefined
+
+export const _isBrowser = () =>
+  typeof window !== 'undefined' || typeof self !== 'undefined'
+
 declare const EdgeRuntime: string | undefined
 declare const caches: { default?: unknown } | undefined
 
@@ -13,32 +28,9 @@ declare const caches: { default?: unknown } | undefined
  * 4. Fallback — node
  */
 export function detectRuntime(): Runtime {
-  // Node.js
-  if (
-    typeof process !== 'undefined' &&
-    process.versions !== undefined &&
-    process.versions.node !== undefined
-  ) {
-    return 'node'
-  }
-
-  // Vercel Edge Functions
-  if (typeof EdgeRuntime !== 'undefined') {
-    return 'edge'
-  }
-
-  // Cloudflare Workers
-  if (
-    typeof caches !== 'undefined' &&
-    caches?.default !== undefined
-  ) {
-    return 'edge'
-  }
-
-  // Browser
-  if (typeof window !== 'undefined' || typeof self !== 'undefined') {
-    return 'browser'
-  }
-
+  if (_isNode()) return 'node'
+  if (_isEdgeRuntime()) return 'edge'
+  if (_isCloudflare()) return 'edge'
+  if (_isBrowser()) return 'browser'
   return 'node' // fallback
 }

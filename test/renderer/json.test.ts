@@ -210,4 +210,43 @@ describe('JSONRenderer', () => {
     const json = JSON.parse(toJSON(trace))
     expect(json.flow.parentId).toBe('parent-id')
   })
+
+  it('should omit children when empty', () => {
+    const trace: FlowTrace = {
+      id: 'abc', name: 'test',
+      state: 'completed', status: 'success',
+      tags: [], start: 1000, end: 2000,
+      context: {},
+      steps: [
+        {
+          id: 's1', name: 'step', sequence: 0,
+          state: 'completed', status: 'success',
+          start: 1100, end: 1500,
+          children: [],
+        },
+      ],
+    }
+
+    const json = JSON.parse(toJSON(trace))
+    // Empty children should NOT be included
+    expect(json.flow.steps[0].children).toBeUndefined()
+  })
+
+  it('should omit end when step is pending', () => {
+    const trace: FlowTrace = {
+      id: 'abc', name: 'test',
+      state: 'running', tags: [],
+      start: 1000, context: {},
+      steps: [
+        {
+          id: 's1', name: 'pending-step', sequence: 0,
+          state: 'running', status: 'pending',
+          start: 1100, children: [],
+        },
+      ],
+    }
+
+    const json = JSON.parse(toJSON(trace))
+    expect(json.flow.steps[0].end).toBeUndefined()
+  })
 })

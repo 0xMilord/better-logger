@@ -1,0 +1,168 @@
+
+[1m[46m RUN [49m[22m [36mv4.1.2 [39m[90mC:/Users/0xy/Desktop/better-logger[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+[90mstdout[2m | test/renderer/json.test.ts[2m > [22m[2mJSONRenderer[2m > [22m[2mshould render a valid JSON output
+[22m[39m{
+  "version": 1,
+  "flow": {
+    "id": "abc12345",
+    "name": "test-flow",
+    "state": "completed",
+    "status": "success",
+    "tags": [
+      "auth"
+    ],
+    "start": 1000,
+    "end": 1500,
+    "context": {
+      "userId": "abc"
+    },
+    "steps": []
+  }
+}
+
+ [32m✓[39m test/adapter/safe-serializer.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m test/renderer/json.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m test/adapter/id-generator.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m test/adapter/step-handle.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m test/renderer/console.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould mark completed after success
+[22m[39m🚀 [flow:test] ([2mtid:[0m m0ne3b6i)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould complete flow successfully
+[22m[39m🚀 [flow:test] ([2mtid:[0m y2pbihkr)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould guard against double completion
+[22m[39m🚀 [flow:test] ([2mtid:[0m 7kkud5yr)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould return NOOP_STEP after flow completion
+[22m[39m🚀 [flow:test] ([2mtid:[0m 4ug3egya)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould fire subscribers on completion
+[22m[39m🚀 [flow:test] ([2mtid:[0m ru0fln7o)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/adapter/flow-handle.test.ts[2m > [22m[2mFlowHandle[2m > [22m[2mshould allow unsubscribe
+[22m[39m🚀 [flow:test1] ([2mtid:[0m fwvgys1d)
+🏁 [flow:test1] [32msuccess[0m (0ms)
+🚀 [flow:test2] ([2mtid:[0m cl7sctn7)
+🏁 [flow:test2] [32msuccess[0m (0ms)
+
+ [32m✓[39m test/adapter/flow-handle.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould complete a full successful flow with tags and context
+[22m[39m🚀 [flow:user-onboarding] [auth] ([2mtid:[0m ly55jifh)
+  [36m→[0m create-user
+    [2mdata:[0m {"email":"test@example.com"}
+  [32m✓[0m create-user (0ms)
+  [36m→[0m generate-profile
+  [32m✓[0m generate-profile (0ms)
+🏁 [flow:user-onboarding] [32msuccess[0m (1ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould handle nested child flows
+[22m[39m🚀 [flow:ai-processing] ([2mtid:[0m 2y9vfpzw)
+  [36m→[0m generate-response
+    [2mdata:[0m {"model":"gpt-4"}
+  [32m✓[0m generate-response (0ms)
+🏁 [flow:ai-processing] [32msuccess[0m (0ms)
+🚀 [flow:request] [api] ([2mtid:[0m 5v95bzdl)
+  [36m→[0m send-response
+  [32m✓[0m send-response (0ms)
+🏁 [flow:request] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould handle concurrent flows without interleaving
+[22m[39m🚀 [flow:flow-a] ([2mtid:[0m 7lcxr824)
+  [36m→[0m a1
+  [32m✓[0m a1 (0ms)
+  [36m→[0m a2
+  [32m✓[0m a2 (0ms)
+🏁 [flow:flow-a] [32msuccess[0m (0ms)
+🚀 [flow:flow-b] ([2mtid:[0m zre42b45)
+  [36m→[0m b1
+  [32m✓[0m b1 (0ms)
+  [36m→[0m b2
+  [32m✓[0m b2 (0ms)
+🏁 [flow:flow-b] [32msuccess[0m (1ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould respect maxSteps guard
+[22m[39m🚀 [flow:batch] ([2mtid:[0m hkgfppnh)
+  [36m→[0m a
+  [32m✓[0m a (0ms)
+  [36m→[0m b
+  [32m✓[0m b (0ms)
+  [36m→[0m c
+  [32m✓[0m c (0ms)
+🏁 [flow:batch] [32msuccess[0m (0ms) [31m⚠️ maxSteps exceeded[0m
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould guard against post-completion mutations
+[22m[39m🚀 [flow:test] ([2mtid:[0m vdxv4ulh)
+  [36m→[0m a
+  [32m✓[0m a (0ms)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould deduplicate tags
+[22m[39m🚀 [flow:test] [auth, api] ([2mtid:[0m gh8j4w79)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould handle circular data in steps
+[22m[39m🚀 [flow:test] ([2mtid:[0m svf0hdz4)
+  [36m→[0m circular-data
+    [2mdata:[0m {"a":1,"self":"[Circular]"}
+  [32m✓[0m circular-data (0ms)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould handle step double completion
+[22m[39m🚀 [flow:test] ([2mtid:[0m aexs62z4)
+  [36m→[0m x
+  [32m✓[0m x (0ms)
+🏁 [flow:test] [32msuccess[0m (1ms)
+
+[90mstdout[2m | test/integration/flow-lifecycle.test.ts[2m > [22m[2mIntegration: End-to-End Flow Lifecycle[2m > [22m[2mshould handle flow double completion
+[22m[39m🚀 [flow:test] ([2mtid:[0m tkjyfbqe)
+🏁 [flow:test] [32msuccess[0m (0ms)
+
+ [32m✓[39m test/integration/flow-lifecycle.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m test/adapter/error-normalizer.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m test/renderer/snapshot.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m test/adapter/noop-singletons.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m test/core/types.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m test/env/detect.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m test/renderer/ansi.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m test/renderer/noop.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m test/adapter/clock.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m132 passed[39m[22m[90m (132)[39m
+[2m   Start at [22m 13:06:44
+[2m   Duration [22m 1.98s[2m (transform 1.13s, setup 0ms, import 1.78s, tests 231ms, environment 3ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |      96 |    91.71 |     100 |   98.13 |                   
+ src               |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ src/adapter       |   99.23 |    95.94 |     100 |     100 |                   
+  clock.ts         |     100 |      100 |     100 |     100 |                   
+  ...normalizer.ts |     100 |      100 |     100 |     100 |                   
+  flow-handle.ts   |     100 |      100 |     100 |     100 |                   
+  id-generator.ts  |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  ...singletons.ts |     100 |      100 |     100 |     100 |                   
+  ...serializer.ts |   97.05 |    91.66 |     100 |     100 | 13,15,20          
+  step-handle.ts   |     100 |      100 |     100 |     100 |                   
+ src/env           |   58.82 |    46.66 |     100 |   66.66 |                   
+  detect.ts        |   58.82 |    46.66 |     100 |   66.66 | 32-35             
+ src/renderer      |   98.03 |    96.25 |     100 |     100 |                   
+  ansi.ts          |    90.9 |       70 |     100 |     100 | 13-21             
+  console.ts       |     100 |      100 |     100 |     100 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  json.ts          |     100 |      100 |     100 |     100 |                   
+  noop.ts          |     100 |      100 |     100 |     100 |                   
+  snapshot.ts      |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------

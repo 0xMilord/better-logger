@@ -181,6 +181,35 @@ describe('ConsoleRenderer', () => {
     expect(errorCalled).toBe(true)
   })
 
+  it('should fall back to Unknown error when error message is missing', () => {
+    const trace: FlowTrace = {
+      id: 'abc', name: 'test',
+      state: 'completed', status: 'error',
+      tags: [], start: 1000,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      error: {} as any,
+      context: {},
+      steps: [
+        {
+          id: 's1', name: 'step-err', sequence: 0,
+          state: 'completed', status: 'error',
+          start: 1100, children: [],
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          error: {} as any,
+        }
+      ],
+    }
+    const lines: string[] = []
+    const origErr = console.error
+    console.error = (msg: string) => lines.push(msg)
+
+    new ConsoleRenderer().render(trace)
+    console.error = origErr
+
+    const output = lines.join('\n')
+    expect(output).toContain('error: Unknown error')
+  })
+
   it('should render pending steps', () => {
     const trace: FlowTrace = {
       id: 'abc', name: 'test',
