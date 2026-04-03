@@ -57,7 +57,8 @@ function parseChangesets() {
     let frontmatterEnded = false;
 
     for (const line of lines) {
-      if (line === '---') {
+      const cleaned = line.replace(/\r$/, '');
+      if (cleaned === '---') {
         if (!inFrontmatter) {
           inFrontmatter = true;
         } else if (!frontmatterEnded) {
@@ -66,16 +67,20 @@ function parseChangesets() {
         continue;
       }
       if (inFrontmatter && !frontmatterEnded) {
-        frontmatter.push(line);
+        frontmatter.push(cleaned);
       }
     }
+
+    console.log(`  DEBUG: file=${file}, frontmatter=${JSON.stringify(frontmatter)}, bump=${bump}`);
 
     const typeLine = frontmatter.find((l) => l.includes(':'));
     if (typeLine) {
       const type = typeLine.split(':')[1].trim().replace(/"/g, '').replace(/\r/g, '');
+      console.log(`  DEBUG: type=${JSON.stringify(type)}, isMinor=${type === 'minor'}, currentBump=${bump}`);
       if (type === 'major') bump = 'major';
       else if (type === 'minor' && bump !== 'major') bump = 'minor';
     }
+    console.log(`  DEBUG: after if, bump=${bump}`);
 
     const frontmatterEndIndex = lines.indexOf('---', lines.indexOf('---') + 1);
     const summary = lines.slice(frontmatterEndIndex + 1).join('\n').trim();
