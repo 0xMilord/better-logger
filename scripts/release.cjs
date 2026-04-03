@@ -32,6 +32,22 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
+
+// Load environment variables from .env file if it exists
+const envPath = path.join(ROOT, '.env');
+if (fs.existsSync(envPath)) {
+  const envContent = fs.readFileSync(envPath, 'utf-8');
+  envContent.split('\n').forEach((line) => {
+    line = line.trim();
+    if (line && !line.startsWith('#')) {
+      const match = line.match(/^([^=]+)=(.*)$/);
+      if (match) {
+        process.env[match[1]] = match[2];
+      }
+    }
+  });
+}
+
 const CHANGES_DIR = path.join(ROOT, '.changesets');
 const DRY_RUN = process.argv.includes('--dry-run');
 
