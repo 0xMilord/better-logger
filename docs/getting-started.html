@@ -3,25 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Getting Started — better-logger</title>
-  <meta name="description" content="Learn how to install, import, and use better-logger in your project. 5-minute quick start guide.">
+  <title>Getting Started — better-logger | Install, Import, Use in 5 Minutes</title>
+  <meta name="description" content="Learn how to install, import, and use better-logger in your project in 5 minutes. Zero configuration required. Replace console.log with better.log today.">
+  <meta name="keywords" content="better-logger getting started, install better-logger, better.log tutorial, console.log replacement, javascript logger setup, typescript logging setup">
   <meta name="robots" content="index, follow">
+  <meta name="author" content="0xmilord">
   <link rel="canonical" href="https://0xmilord.github.io/better-logger/getting-started.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Getting Started — better-logger">
+  <meta property="og:description" content="Learn how to install, import, and use better-logger in your project in 5 minutes. Zero configuration required.">
+  <meta property="og:url" content="https://0xmilord.github.io/better-logger/getting-started.html">
+  <meta property="og:image" content="https://0xmilord.github.io/better-logger/og-image.png">
+  <meta property="og:site_name" content="better-logger">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Getting Started — better-logger">
+  <meta name="twitter:description" content="Learn how to install, import, and use better-logger in 5 minutes. Zero config.">
+  <meta name="twitter:image" content="https://0xmilord.github.io/better-logger/og-image.png">
+
+  <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "name": "Getting Started with better-logger",
+    "description": "Learn how to install, import, and use better-logger in your project in 5 minutes.",
+    "author": {
+      "@type": "Person",
+      "name": "0xmilord",
+      "url": "https://github.com/0xmilord"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "better-logger",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://0xmilord.github.io/better-logger/og-image.png"
+      }
+    },
+    "datePublished": "2026-04-04",
+    "dateModified": "2026-04-04",
+    "url": "https://0xmilord.github.io/better-logger/getting-started.html",
+    "mainEntityOfPage": "https://0xmilord.github.io/better-logger/getting-started.html"
+  }
+  </script>
+
   <style>
-    :root {
-      --primary: #0366d6;
-      --primary-light: #58a6ff;
-      --dark: #0d1117;
-      --darker: #010409;
-      --card: #161b22;
-      --code-bg: #1e1e1e;
-      --text: #c9d1d9;
-      --text-muted: #8b949e;
-      --border: #30363d;
-      --green: #3fb950;
-      --red: #f85149;
-    }
+    :root { --primary: #0366d6; --primary-light: #58a6ff; --dark: #0d1117; --darker: #010409; --card: #161b22; --code-bg: #1e1e1e; --text: #c9d1d9; --text-muted: #8b949e; --border: #30363d; --green: #3fb950; --red: #f85149; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: var(--text); background: var(--dark); }
@@ -31,18 +65,16 @@
     nav { position: sticky; top: 0; background: rgba(13,17,23,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0.75rem 0; }
     .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; }
     .nav-brand { font-weight: 700; font-size: 1.2rem; color: white; }
-    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
     .nav-links a { color: var(--text-muted); font-size: 0.9rem; }
     .nav-links a:hover { color: white; text-decoration: none; }
-    @media (max-width: 700px) { .nav-links { display: none; } }
+    @media (max-width: 900px) { .nav-links { display: none; } }
     h1 { font-size: 2.5rem; color: white; margin-bottom: 1rem; }
     h2 { font-size: 1.8rem; color: white; margin: 2.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
     h3 { color: var(--primary-light); margin: 1.5rem 0 0.75rem; }
     p { color: var(--text-muted); margin-bottom: 1rem; }
     pre { background: var(--code-bg); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.9rem; margin: 1rem 0; }
     code { font-family: 'Fira Code', monospace; }
-    .code-header { background: #2d2d2d; padding: 0.5rem 1rem; border-radius: 6px 6px 0 0; font-size: 0.8rem; color: var(--text-muted); border: 1px solid var(--border); border-bottom: none; }
-    .code-header + pre { border-radius: 0 0 6px 6px; margin-top: 0; }
     .tip { background: #1a2332; border-left: 4px solid var(--primary); padding: 1rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0; }
     .tip p { color: var(--text); margin: 0; }
     .warn { background: #2a1f0d; border-left: 4px solid var(--red); padding: 1rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0; }
@@ -75,6 +107,8 @@
         <a href="frameworks.html">Frameworks</a>
         <a href="transports.html">Transports</a>
         <a href="migrate-console.html">Migration</a>
+        <a href="migrate-pino.html">Migrate from Pino</a>
+        <a href="migrate-winston.html">Migrate from Winston</a>
         <a href="https://github.com/0xmilord/better-logger">GitHub</a>
       </div>
     </div>
@@ -91,9 +125,9 @@
     <p>That's it. No dependencies, no config files, no setup scripts.</p>
 
     <h2>2. Import</h2>
-    <div class="code-header">ES Modules</div>
+    <p><strong>ES Modules:</strong></p>
     <pre><code>import { better } from '@better-logger/core'</code></pre>
-    <div class="code-header">CommonJS</div>
+    <p><strong>CommonJS:</strong></p>
     <pre><code>const { better } = require('@better-logger/core')</code></pre>
 
     <h2>3. Basic Usage</h2>
