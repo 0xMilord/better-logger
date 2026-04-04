@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(git reset *)",
-      "Bash(npm ls *)"
+      "Bash(npm ls *)",
+      "Bash(powershell *)"
     ]
   },
   "$version": 3

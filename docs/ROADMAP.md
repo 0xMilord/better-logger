@@ -423,7 +423,7 @@ These items are **permanently excluded** from the product roadmap:
 |---------|----------|----------------------|-------|-------------|
 | V1 | `flow-debugger` | Phase 0–10 | Core API + Console | `createFlow` → `step` → `success/fail` with terminal output |
 | V2 | `portable-model` | Phase V2a–V2e | Extensibility | Renderer registry, `flow.run()`, sampling, edge, generics |
-| V3 | `zero-friction` | Phase V3a–V3d | Drop-in API | `better()` API, auto-flow management, severity methods, 254 tests |
+| V3 | `zero-friction` | Phase V3a–V3d | Drop-in API | `better.log()` API, auto-flow management, severity methods, 254 tests |
 | V4+ | `cross-language` | Phase V4a–V4e | Ecosystem | Python/Go/Rust ports, schema registry, CLI viewer |
 
 ---

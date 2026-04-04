@@ -34,7 +34,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
     setRenderer(null as unknown as FlowRenderer)
   })
 
-  describe('V1 createFlow + V3 better() coexistence', () => {
+  describe('V1 createFlow + V3 better.log() coexistence', () => {
     it('should allow mixing explicit flows and implicit log flows', () => {
       const rendered: FlowTrace[] = []
       setRenderer({
@@ -48,7 +48,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       flow.success()
 
       // V3: Implicit log flow
-      better('log message', { data: 'value' })
+      better.log('log message', { data: 'value' })
       better.flush()
 
       expect(rendered).toHaveLength(2)
@@ -77,7 +77,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       flow.success()
 
       // V3: Log should use same clock
-      better('logged')
+      better.log('logged')
       better.flush()
 
       expect(rendered).toHaveLength(2)
@@ -99,7 +99,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       flow.success()
 
       // V3: Also uses global renderer
-      better('v3-log')
+      better.log('v3-log')
       better.flush()
 
       expect(rendered).toHaveLength(2)
@@ -114,7 +114,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
 
       // Enable both
       setEnabled(true)
-      better('enabled log')
+      better.log('enabled log')
       better.flush()
 
       const flow1 = createFlow('enabled-flow')
@@ -126,7 +126,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
 
       // Disable both
       setEnabled(false)
-      better('disabled log')
+      better.log('disabled log')
       better.flush()
 
       const flow2 = createFlow('disabled-flow')
@@ -149,7 +149,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       flow.success()
 
       // V3: log uses same ID gen — creates a new flow
-      better('v3')
+      better.log('v3')
       better.flush()
 
       expect(rendered).toHaveLength(2)
@@ -167,7 +167,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       expect(flow).toBe(NOOP_FLOW)
 
       // V3: Log still works
-      better('unsampled log')
+      better.log('unsampled log')
       better.flush()
 
       expect(rendered).toHaveLength(1)
@@ -175,7 +175,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
     })
   })
 
-  describe('Subscribe + better() integration', () => {
+  describe('Subscribe + better.log() integration', () => {
     it('should receive snapshots from both createFlow and log flows', () => {
       const snapshots: FlowTrace[] = []
       const unsubscribe = subscribe((s) => snapshots.push(s as FlowTrace))
@@ -189,7 +189,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       flow.success()
 
       // V3: Log flow
-      better('implicit')
+      better.log('implicit')
       better.flush()
 
       expect(snapshots).toHaveLength(2)
@@ -223,8 +223,8 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
     })
   })
 
-  describe('V2 run() + V3 better() integration', () => {
-    it('should handle async flow.run() and better() in same codebase', async () => {
+  describe('V2 run() + V3 better.log() integration', () => {
+    it('should handle async flow.run() and better.log() in same codebase', async () => {
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
@@ -238,7 +238,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       flow.success()
 
       // V3: Log after async
-      better('after async', { result })
+      better.log('after async', { result })
       better.flush()
 
       expect(rendered).toHaveLength(2)
@@ -246,7 +246,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       expect(rendered[0].steps[0].status).toBe('success')
     })
 
-    it('should handle error in flow.run() and better.error() together', async () => {
+    it('should handle error in flow.run() and better.log.error() together', async () => {
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
@@ -260,7 +260,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       flow.fail(new Error('flow failed'))
 
       // V3: Log error
-      better.error('something broke', new Error('log error'))
+      better.log.error('something broke', new Error('log error'))
       better.flush()
 
       expect(rendered).toHaveLength(2)
@@ -286,7 +286,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       setClock({ now: () => Date.now() })
 
       // V3: Log before flow
-      better('Starting onboarding', { userId: 'user-123' })
+      better.log('Starting onboarding', { userId: 'user-123' })
       better.flush()
 
       // V1: Main onboarding flow
@@ -306,7 +306,7 @@ describe('V3: V1/V2/V3 Cross-Cutting Integration', () => {
       profileStep.success()
 
       // V3: Log during flow
-      better.warn('Profile created slowly', { duration: 5 })
+      better.log.warn('Profile created slowly', { duration: 5 })
 
       onboarding.success()
 

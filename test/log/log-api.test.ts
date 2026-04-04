@@ -3,17 +3,17 @@ import { better } from '../../src/log'
 import { setRenderer, FlowRenderer, FlowTrace } from '../../src/renderer/types'
 import { createFlow, setEnabled } from '../../src/adapter'
 
-describe('V3: better() API', () => {
+describe('V3: better.log() API', () => {
   beforeEach(() => {
-    better.flush()
-    better.setIdleTimeout(50)
-    better.setFlowName('default')
-    better.setDefaultTags([])
+    better.log.flush()
+    better.log.setIdleTimeout(50)
+    better.log.setFlowName('default')
+    better.log.setDefaultTags([])
     setRenderer(null as unknown as FlowRenderer)
   })
 
   afterEach(() => {
-    better.flush()
+    better.log.flush()
     setRenderer(null as unknown as FlowRenderer)
   })
 
@@ -22,8 +22,8 @@ describe('V3: better() API', () => {
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
-      better('Hello world')
-      better.flush()
+      better.log('Hello world')
+      better.log.flush()
 
       expect(rendered).toHaveLength(1)
       expect(rendered[0].name).toBe('default')
@@ -35,8 +35,8 @@ describe('V3: better() API', () => {
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
-      better('User created', { email: 'test@example.com' })
-      better.flush()
+      better.log('User created', { email: 'test@example.com' })
+      better.log.flush()
 
       expect(rendered[0].steps[0].data).toEqual({ email: 'test@example.com' })
     })
@@ -45,10 +45,10 @@ describe('V3: better() API', () => {
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
-      better('Step 1')
-      better('Step 2', { data: 'value' })
-      better('Step 3')
-      better.flush()
+      better.log('Step 1')
+      better.log('Step 2', { data: 'value' })
+      better.log('Step 3')
+      better.log.flush()
 
       expect(rendered[0].steps).toHaveLength(3)
       expect(rendered[0].steps.map((s) => s.name)).toEqual(['Step 1', 'Step 2', 'Step 3'])
@@ -58,7 +58,7 @@ describe('V3: better() API', () => {
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
-      better('Auto flow')
+      better.log('Auto flow')
       await new Promise((r) => setTimeout(r, 100))
 
       expect(rendered).toHaveLength(1)
@@ -70,8 +70,8 @@ describe('V3: better() API', () => {
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
-      better.warn('Warning message', { slow: true })
-      better.flush()
+      better.log.warn('Warning message', { slow: true })
+      better.log.flush()
 
       expect(rendered[0].tags).toContain('warn')
     })
@@ -80,8 +80,8 @@ describe('V3: better() API', () => {
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
-      better.error('Error occurred', new Error('test error'))
-      better.flush()
+      better.log.error('Error occurred', new Error('test error'))
+      better.log.flush()
 
       expect(rendered[0].tags).toContain('error')
       expect(rendered[0].steps[0].status).toBe('error')
@@ -91,25 +91,25 @@ describe('V3: better() API', () => {
 
   describe('Configuration', () => {
     it('should set custom flow name', () => {
-      better.setFlowName('custom-flow')
+      better.log.setFlowName('custom-flow')
 
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
-      better('Test message')
-      better.flush()
+      better.log('Test message')
+      better.log.flush()
 
       expect(rendered[0].name).toBe('custom-flow')
     })
 
     it('should set default tags', () => {
-      better.setDefaultTags(['app', 'v3'])
+      better.log.setDefaultTags(['app', 'v3'])
 
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
-      better('Tagged message')
-      better.flush()
+      better.log('Tagged message')
+      better.log.flush()
 
       expect(rendered[0].tags).toContain('app')
       expect(rendered[0].tags).toContain('v3')
@@ -118,32 +118,32 @@ describe('V3: better() API', () => {
 
   describe('Flow management', () => {
     it('should return active flow', () => {
-      better('Test')
-      expect(better.activeFlow()).not.toBeNull()
-      better.flush()
+      better.log('Test')
+      expect(better.log.activeFlow()).not.toBeNull()
+      better.log.flush()
     })
 
     it('should return null after flush', () => {
-      better('Test')
-      better.flush()
-      expect(better.activeFlow()).toBeNull()
+      better.log('Test')
+      better.log.flush()
+      expect(better.log.activeFlow()).toBeNull()
     })
 
     it('should force flush', () => {
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
-      better('Force flush')
-      better.flush()
+      better.log('Force flush')
+      better.log.flush()
 
       expect(rendered).toHaveLength(1)
     })
 
     it('should handle multiple flushes safely', () => {
-      better('Test')
-      better.flush()
-      better.flush()
-      better.flush()
+      better.log('Test')
+      better.log.flush()
+      better.log.flush()
+      better.log.flush()
       // Should not throw
     })
   })
@@ -153,8 +153,8 @@ describe('V3: better() API', () => {
       const rendered: FlowTrace[] = []
       setRenderer({ render: (s) => rendered.push(s as FlowTrace) })
 
-      better('Message in custom flow', { flow: 'custom-flow' })
-      better.flush()
+      better.log('Message in custom flow', { flow: 'custom-flow' })
+      better.log.flush()
 
       expect(rendered[0].name).toBe('custom-flow')
     })
@@ -168,8 +168,8 @@ describe('V3: better() API', () => {
         render: () => { called = true },
       })
 
-      better('Custom renderer test')
-      better.flush()
+      better.log('Custom renderer test')
+      better.log.flush()
 
       expect(called).toBe(true)
     })

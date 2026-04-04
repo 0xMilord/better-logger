@@ -8,7 +8,7 @@
 
 // V3: Zero-friction better.log API
 export { better } from './log'
-export type { LogAPI as BetterLogAPI, LogCallOptions } from './log'
+export type { LogCallOptions, BetterFlowOptions } from './log'
 
 // V1/V2: Explicit flow API
 export {
