@@ -1,7 +1,7 @@
 ---
 name: 🐛 Bug Report
 about: Report a bug in better-logger
-title: '[BUG] '
+title: '[Bug] '
 labels: bug
 assignees: ''
 ---
@@ -26,6 +26,7 @@ import { better } from '@better-logger/core'
 - Node.js version:
 - better-logger version:
 - OS:
+- Browser (if applicable):
 
 ## Additional Context
-<!-- Error messages, screenshots, etc. -->
+<!-- Error messages, screenshots, logs, etc. -->

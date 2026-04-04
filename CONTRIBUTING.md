@@ -2,25 +2,37 @@
 
 Thank you for your interest in contributing! This project welcomes contributions of all kinds.
 
+## Quick Start
+
+```bash
+git clone https://github.com/0xmilord/better-logger.git
+cd better-logger
+npm install
+npm test
+npm run build
+```
+
 ## How to Contribute
 
 ### Reporting Bugs
 
 Before creating a bug report:
-- Check existing issues to avoid duplicates
+- Check [existing issues](https://github.com/0xmilord/better-logger/issues) to avoid duplicates
 - Collect information: steps to reproduce, expected vs actual behavior, environment details
 
 When submitting a bug report:
-- Use a clear, descriptive title
+- Use the [Bug Report template](https://github.com/0xmilord/better-logger/issues/new?template=bug_report.md)
 - Include exact error messages and stack traces
 - Provide minimal reproduction code
 - Specify your Node.js version and OS
 
 ### Suggesting Features
 
-- Explain the use case clearly
-- Describe how it would work
-- Consider if it aligns with our "zero-config" philosophy
+We track future features on our [Roadmap](docs/ROADMAP.md). If you see something you want:
+
+1. Check if it's already discussed on the [V4 Expansion list](docs/ROADMAP.md#v4-expansion--community-driven-features)
+2. If not, open a [Feature Request](https://github.com/0xmilord/better-logger/issues/new?template=feature_request.md)
+3. Explain the use case and why it matters
 
 ### Pull Requests
 
@@ -32,16 +44,6 @@ When submitting a bug report:
 6. Commit with clear messages: `feat: add your feature`
 7. Push and open a PR
 
-## Development Setup
-
-```bash
-git clone https://github.com/0xmilord/better-logger.git
-cd better-logger
-npm install
-npm test
-npm run build
-```
-
 ## Coding Standards
 
 - **Zero dependencies** — No new production dependencies
@@ -49,6 +51,37 @@ npm run build
 - **100% test coverage** — All new code must be tested
 - **TypeScript strict mode** — No `any` types
 - **No console.log in source** — Use internal logging only when necessary
+
+## Project Structure
+
+```
+better-logger/
+├── src/                    # Core library
+│   ├── log.ts             # Unified better.* API
+│   ├── adapter/           # Flow handling
+│   ├── renderer/          # Output rendering
+│   └── core/              # Types
+├── packages/              # Framework integrations
+│   ├── express/           # Express middleware
+│   ├── fastify/           # Fastify plugin
+│   ├── koa/               # Koa middleware
+│   ├── hono/              # Hono/Edge middleware
+│   ├── nestjs/            # NestJS module
+│   ├── nextjs/            # Next.js plugin
+│   ├── react/             # React hooks
+│   ├── angular/           # Angular service
+│   ├── vue/               # Vue 2/3 plugin
+│   ├── svelte/            # Svelte functions
+│   ├── sveltekit/         # SvelteKit hooks
+│   ├── astro/             # Astro integration
+│   ├── cli/               # CLI helpers
+│   ├── eslint-plugin/     # ESLint rules
+│   └── vscode/            # VS Code snippets
+├── examples/              # Real-world usage examples
+├── docs/                  # Documentation site
+├── test/                  # Test suite
+└── .github/               # CI workflows, templates
+```
 
 ## Commit Convention
 
