@@ -13,6 +13,8 @@ export {
   isEnabled,
   setIdGenerator,
   setClock,
+  NOOP_FLOW,
+  NOOP_STEP,
 } from './adapter'
 export { toJSON } from './renderer'
 export { setRenderer, getRenderer } from './renderer/types'
