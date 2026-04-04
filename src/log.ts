@@ -223,45 +223,45 @@ function _log(
   _resetIdleTimer()
 }
 
-// Build the log API object
-const logBase = (
+// Build the better API object
+const betterBase = (
   message: string,
   dataOrOptions?: unknown,
   options?: LogCallOptions
 ): void => _log(message, dataOrOptions, options)
 
-const log = logBase as LogAPI
+const better = betterBase as LogAPI
 
 // Severity methods
-log.info = (message, dataOrOptions, options) =>
+better.info = (message, dataOrOptions, options) =>
   _log(message, dataOrOptions, options, 'info')
 
-log.warn = (message, dataOrOptions, options) =>
+better.warn = (message, dataOrOptions, options) =>
   _log(message, dataOrOptions, options, 'warn')
 
-log.error = (message, dataOrOptions, options) =>
+better.error = (message, dataOrOptions, options) =>
   _log(message, dataOrOptions, options, 'error')
 
 // Configuration methods
-log.setIdleTimeout = (ms: number): void => {
+better.setIdleTimeout = (ms: number): void => {
   _config.idleTimeout = ms
 }
 
-log.setFlowName = (name: string): void => {
+better.setFlowName = (name: string): void => {
   _config.flowName = name
 }
 
-log.setDefaultTags = (tags: string[]): void => {
+better.setDefaultTags = (tags: string[]): void => {
   _config.defaultTags = tags
 }
 
 // Flow management
-log.activeFlow = (): FlowHandle | null => {
+better.activeFlow = (): FlowHandle | null => {
   return _implicitState?.flow ?? null
 }
 
-log.flush = (): void => {
+better.flush = (): void => {
   _completeImplicitFlow()
 }
 
-export { log }
+export { better }

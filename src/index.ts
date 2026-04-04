@@ -6,9 +6,9 @@
  * @packageDocumentation
  */
 
-// V3: Zero-friction log API
-export { log } from './log'
-export type { LogAPI, LogCallOptions } from './log'
+// V3: Zero-friction better.log API
+export { better } from './log'
+export type { LogAPI as BetterLogAPI, LogCallOptions } from './log'
 
 // V1/V2: Explicit flow API
 export {
