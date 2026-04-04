@@ -3,13 +3,6 @@ import { createFlow, NOOP_FLOW } from '../../src/adapter'
 
 describe('V2b: flow.run() async helper', () => {
   it('should create step, execute fn, and auto-complete on success', async () => {
-    const rendered: string[] = []
-    const { setRenderer } = await import('../../src/renderer/types')
-    const { NoOpRenderer } = await import('../../src/renderer/noop')
-
-    // Use NoOp to avoid console output
-    setRenderer(new NoOpRenderer())
-
     const flow = createFlow('test')
     const result = await flow.run('async-step', async () => {
       return 42
@@ -18,15 +11,11 @@ describe('V2b: flow.run() async helper', () => {
     expect(result).toBe(42)
     flow.success()
 
-    // Verify step was recorded
-    const { toJSON } = await import('../../src/renderer/json')
-    const json = toJSON(flow as any)
-    expect(json.flow.steps).toHaveLength(1)
-    expect(json.flow.steps[0].name).toBe('async-step')
-    expect(json.flow.steps[0].status).toBe('success')
-
-    // Reset renderer
-    setRenderer(null as any)
+    // Verify step was recorded via trace access
+    const trace = (flow as any).trace
+    expect(trace.steps).toHaveLength(1)
+    expect(trace.steps[0].name).toBe('async-step')
+    expect(trace.steps[0].status).toBe('success')
   })
 
   it('should create step, execute fn, and auto-fail on error', async () => {
@@ -40,10 +29,9 @@ describe('V2b: flow.run() async helper', () => {
     ).rejects.toThrow('test error')
 
     // Verify step was recorded as failed
-    const { toJSON } = await import('../../src/renderer/json')
-    const json = toJSON(flow as any)
-    expect(json.flow.steps).toHaveLength(1)
-    expect(json.flow.steps[0].status).toBe('error')
+    const trace = (flow as any).trace
+    expect(trace.steps).toHaveLength(1)
+    expect(trace.steps[0].status).toBe('error')
 
     flow.fail(error)
   })
@@ -66,12 +54,11 @@ describe('V2b: flow.run() async helper', () => {
       return 'done'
     })
 
-    const { toJSON } = await import('../../src/renderer/json')
-    const json = toJSON(flow as any)
-    const step = json.flow.steps[0]
-    expect(step.end).toBeGreaterThan(step.start)
-
     flow.success()
+
+    const trace = (flow as any).trace
+    const step = trace.steps[0]
+    expect(step.end).toBeGreaterThan(step.start)
   })
 
   it('should execute fn without step tracking when flow is completed', async () => {
@@ -106,12 +93,11 @@ describe('V2b: flow.run() async helper', () => {
     expect(r2).toBe('b')
     expect(r3).toBe('c')
 
-    const { toJSON } = await import('../../src/renderer/json')
-    const json = toJSON(flow as any)
-    expect(json.flow.steps).toHaveLength(3)
-    expect(json.flow.steps.map((s: any) => s.name)).toEqual(['step1', 'step2', 'step3'])
-
     flow.success()
+
+    const trace = (flow as any).trace
+    expect(trace.steps).toHaveLength(3)
+    expect(trace.steps.map((s: any) => s.name)).toEqual(['step1', 'step2', 'step3'])
   })
 
   it('should handle mixed run() and manual step() calls', async () => {
@@ -124,11 +110,10 @@ describe('V2b: flow.run() async helper', () => {
     // Run step
     await flow.run('auto', async () => 'done')
 
-    const { toJSON } = await import('../../src/renderer/json')
-    const json = toJSON(flow as any)
-    expect(json.flow.steps).toHaveLength(2)
-
     flow.success()
+
+    const trace = (flow as any).trace
+    expect(trace.steps).toHaveLength(2)
   })
 
   it('should handle rejected promise correctly', async () => {
@@ -140,9 +125,8 @@ describe('V2b: flow.run() async helper', () => {
       })
     ).rejects.toBeInstanceOf(TypeError)
 
-    const { toJSON } = await import('../../src/renderer/json')
-    const json = toJSON(flow as any)
-    expect(json.flow.steps[0].error?.name).toBe('TypeError')
+    const trace = (flow as any).trace
+    expect(trace.steps[0].error?.name).toBe('TypeError')
 
     flow.fail(new Error('flow failed'))
   })
@@ -163,13 +147,12 @@ describe('V2b: flow.run() async helper', () => {
     // Second run should still execute fn but not record step
     await flow.run('step2', async () => 'b')
 
-    const { toJSON } = await import('../../src/renderer/json')
-    const json = toJSON(flow as any)
-    expect(json.flow.steps).toHaveLength(1)
-    expect(json.flow.steps[0].name).toBe('step1')
-    expect(json.flow.meta?.maxStepsExceeded).toBe(true)
-
     flow.success()
+
+    const trace = (flow as any).trace
+    expect(trace.steps).toHaveLength(1)
+    expect(trace.steps[0].name).toBe('step1')
+    expect(trace.meta?.maxStepsExceeded).toBe(true)
   })
 
   it('should work with NOOP_FLOW (executes fn, returns result)', async () => {

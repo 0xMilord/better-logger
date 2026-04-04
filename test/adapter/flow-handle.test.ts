@@ -223,4 +223,28 @@ describe('FlowHandle', () => {
     flow2.success()
     expect(count).toBe(1) // should not increment
   })
+
+  it('should execute flow.run() and auto-complete step on success', async () => {
+    const flow = createFlow('test')
+    const result = await (flow as any).run('async-step', async () => 'done')
+    expect(result).toBe('done')
+    flow.success()
+  })
+
+  it('should execute flow.run() and auto-fail step on error', async () => {
+    const flow = createFlow('test')
+    await expect(
+      (flow as any).run('fail-step', async () => {
+        throw new Error('fail')
+      })
+    ).rejects.toThrow('fail')
+    flow.fail(new Error('flow failed'))
+  })
+
+  it('should execute flow.run() without step tracking when flow is completed', async () => {
+    const flow = createFlow('test')
+    flow.success()
+    const result = await (flow as any).run('late', async () => 'executed')
+    expect(result).toBe('executed')
+  })
 })

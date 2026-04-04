@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { createFlow, NOOP_FLOW, setEnabled } from '../../src/adapter'
+import { createFlow, NOOP_FLOW, NOOP_STEP, setEnabled } from '../../src/adapter'
 
 describe('V2c: Flow Sampling', () => {
   beforeEach(() => {
