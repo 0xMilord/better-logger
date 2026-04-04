@@ -23,10 +23,17 @@ describe('V2a: PerfClock', () => {
   it('should fallback to Date.now() if performance not available', () => {
     // In Node.js, performance might not be available
     // The fallback should still work
+    const originalPerformance = globalThis.performance
+    // @ts-expect-error - testing non-performance environment
+    delete globalThis.performance
+
     const clock = new PerfClock()
     const now = clock.now()
     // Should be a valid timestamp (epoch ms or performance time)
     expect(now).toBeGreaterThan(0)
+
+    // Restore
+    globalThis.performance = originalPerformance
   })
 
   it('should return sub-millisecond precision when performance available', () => {

@@ -13,7 +13,7 @@ export class DateClock implements Clock {
 /** High-precision clock using performance.now() — V2 */
 export class PerfClock implements Clock {
   now(): number {
-    if (typeof performance !== 'undefined' && performance.now) {
+    if (typeof performance !== 'undefined' && 'now' in performance) {
       return performance.now()
     }
     // Fallback to Date.now() if performance not available
@@ -26,7 +26,7 @@ export class PerfClock implements Clock {
  * V2 — recommended default for environments with performance API support.
  */
 export function createAutoClock(): Clock {
-  if (typeof performance !== 'undefined' && performance.now) {
+  if (typeof performance !== 'undefined' && 'now' in performance) {
     return new PerfClock()
   }
   return new DateClock()

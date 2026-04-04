@@ -1,5 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
 import { createFlow, setEnabled, setIdGenerator, setClock } from '../../src/adapter/index'
+import { toJSON } from '../../src/renderer/json'
+import { RandomIdGenerator } from '../../src/adapter/id-generator'
+import { DateClock } from '../../src/adapter/clock'
 
 describe('V2a/V2c: Global Overrides and Options', () => {
   it('should respect global setEnabled(false)', () => {
@@ -20,14 +23,12 @@ describe('V2a/V2c: Global Overrides and Options', () => {
     setIdGenerator(mockIdGen)
     
     // We can verify this via JSON output or subscribe
-    const { toJSON } = require('../../src/renderer/json')
     const flow = createFlow('test')
     flow.success()
-    const json = toJSON(flow)
+    const json = JSON.parse(toJSON(flow))
     expect(json.flow.id).toBe('custom-id')
     
     // Reset
-    const { RandomIdGenerator } = require('../../src/adapter/id-generator')
     setIdGenerator(new RandomIdGenerator())
   })
 
@@ -35,15 +36,13 @@ describe('V2a/V2c: Global Overrides and Options', () => {
     const mockClock = { now: () => 12345 }
     setClock(mockClock)
     
-    const { toJSON } = require('../../src/renderer/json')
     const flow = createFlow('test')
     flow.success()
-    const json = toJSON(flow)
+    const json = JSON.parse(toJSON(flow))
     expect(json.flow.start).toBe(12345)
     expect(json.flow.end).toBe(12345)
     
     // Reset
-    const { DateClock } = require('../../src/adapter/clock')
     setClock(new DateClock())
   })
 
