@@ -33,6 +33,8 @@ function renderStep(step: Readonly<StepTrace>, indent: number, lines: string[]):
 
 /** Deferred, atomic console output with ANSI colors */
 export class ConsoleRenderer implements FlowRenderer {
+  readonly name = 'console'
+
   render(snapshot: Readonly<FlowTrace>): void {
     const lines: string[] = []
     const tags = snapshot.tags.length > 0 ? ` [${snapshot.tags.join(', ')}]` : ''

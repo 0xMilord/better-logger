@@ -40,5 +40,14 @@ export const NOOP_FLOW: NoOpFlowHandle = {
   getContext: () => ({}),
   success: noop,
   fail: noop,
-  run: (_, fn) => fn(),
+  run: <T>(_: string, fn: () => Promise<T>): Promise<T> => {
+    // Execute fn and ensure result is wrapped in Promise for type safety
+    try {
+      const result = fn()
+      // If fn returns a Promise, return it; otherwise wrap in resolved Promise
+      return result instanceof Promise ? result : Promise.resolve(result)
+    } catch (err) {
+      return Promise.reject(err)
+    }
+  },
 }

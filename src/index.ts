@@ -21,7 +21,9 @@ export {
   NOOP_FLOW,
   NOOP_STEP,
 } from './adapter'
-export { toJSON } from './renderer'
+export type { FlowListener } from './adapter/flow-handle'
+export { toJSON, safeSerialize, normalizeError } from './renderer'
+export type { SerializeOptions } from './adapter/safe-serializer'
 export { setRenderer, getRenderer } from './renderer/types'
 export {
   FlowTrace,
@@ -32,5 +34,10 @@ export {
   StepStatus,
   NormalizedError,
 } from './core'
-export type { FlowRenderer } from './renderer/types'
-export type { Clock, IdGenerator } from './adapter'
+export type {
+  FlowRenderer,
+  Clock,
+  IdGenerator,
+  NoOpFlowHandle,
+  NoOpStepHandle,
+} from './renderer/types'

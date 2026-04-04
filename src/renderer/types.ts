@@ -1,4 +1,6 @@
 import { FlowTrace } from '../core/types'
+export type { Clock, IdGenerator } from '../adapter'
+export type { NoOpFlowHandle, NoOpStepHandle } from '../adapter/noop-singletons'
 
 /** Contract for all renderer implementations */
 export interface FlowRenderer {

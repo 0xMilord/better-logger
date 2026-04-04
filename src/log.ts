@@ -5,7 +5,9 @@
  *
  * Usage:
  *   log('message')
- *   log('message', { data: 'value' })
+ *   log('message', data)
+ *   log('message', { tags: ['x'] })
+ *   log('message', data, { tags: ['x'], flow: 'custom' })
  *   log.warn('warning', data)
  *   log.error('error', error)
  */
@@ -16,7 +18,7 @@ import { createFlow, FlowHandle } from './adapter'
 type LogSeverity = 'info' | 'warn' | 'error'
 
 /** Options for individual log calls */
-interface LogCallOptions {
+export interface LogCallOptions {
   /** Override the active flow name */
   flow?: string
   /** Additional tags for this step */
@@ -33,9 +35,7 @@ interface LogConfig {
   defaultTags: string[]
 }
 
-/**
- * Internal state for implicit flow management
- */
+/** Internal state for implicit flow management */
 interface ImplicitFlowState {
   flow: FlowHandle
   timer: ReturnType<typeof setTimeout> | null
@@ -44,7 +44,7 @@ interface ImplicitFlowState {
 }
 
 /** Public Log API */
-interface LogAPI {
+export interface LogAPI {
   // Core logging methods
   (message: string, data?: unknown): void
   (message: string, options?: LogCallOptions): void
@@ -145,37 +145,14 @@ function _completeImplicitFlow(): void {
 }
 
 /**
- * Parse log call arguments to extract message, data, and options.
+ * Check if an object looks like LogCallOptions (has flow/tags keys).
  */
-function _parseArgs(
-  message: string,
-  dataOrOptions?: unknown,
-  options?: LogCallOptions
-): { data?: unknown; callOptions?: LogCallOptions } {
-  // If second arg looks like options (has flow/tags keys) and third arg is undefined
-  if (
-    dataOrOptions &&
-    typeof dataOrOptions === 'object' &&
-    !Array.isArray(dataOrOptions) &&
-    ('flow' in dataOrOptions || 'tags' in dataOrOptions) &&
-    options === undefined
-  ) {
-    return { callOptions: dataOrOptions as LogCallOptions }
-  }
-
-  // If second arg has 'tags' key and looks like options, treat as options
-  if (
-    dataOrOptions &&
-    typeof dataOrOptions === 'object' &&
-    !Array.isArray(dataOrOptions) &&
-    'tags' in dataOrOptions &&
-    !('email' in dataOrOptions || 'value' in dataOrOptions || 'slow' in dataOrOptions || 'message' in dataOrOptions)
-  ) {
-    return { callOptions: dataOrOptions as LogCallOptions }
-  }
-
-  // Otherwise, second arg is data, third is options
-  return { data: dataOrOptions, callOptions: options }
+function _isLogOptions(obj: unknown): obj is LogCallOptions {
+  return (
+    obj !== null &&
+    typeof obj === 'object' &&
+    ('flow' in obj || 'tags' in obj)
+  )
 }
 
 /**
@@ -187,18 +164,35 @@ function _log(
   options?: LogCallOptions,
   severity?: LogSeverity
 ): void {
-  const { data, callOptions } = _parseArgs(message, dataOrOptions, options)
+  // Parse arguments: handle both (msg, data, options) and (msg, options) forms
+  let data: unknown
+  let callOptions: LogCallOptions | undefined
+
+  if (dataOrOptions === undefined) {
+    // log('message')
+    data = undefined
+    callOptions = undefined
+  } else if (_isLogOptions(dataOrOptions)) {
+    if (options === undefined) {
+      // log('message', { flow, tags })
+      data = undefined
+      callOptions = dataOrOptions as LogCallOptions
+    } else {
+      // log('message', { flow, tags }, extraOptions) — merge
+      data = undefined
+      callOptions = { ...dataOrOptions, ...options }
+    }
+  } else {
+    // log('message', data) or log('message', data, options)
+    data = dataOrOptions
+    callOptions = options
+  }
 
   // Determine flow name
   const flowName = callOptions?.flow
 
   // Get or create implicit flow
   const flow = _getOrCreateImplicitFlow(flowName)
-
-  // Apply severity tag to flow
-  if (severity && severity !== 'info') {
-    flow.tag(severity)
-  }
 
   // Apply call options tags to flow
   if (callOptions?.tags) {
@@ -207,16 +201,22 @@ function _log(
     }
   }
 
-  // Create step
-  const step = flow.step(message, data)
+  // Create step with severity tag
+  const stepName = severity && severity !== 'info' ? `${message} [${severity}]` : message
+  const step = flow.step(stepName, data)
 
   // Auto-complete step immediately (log calls are fire-and-forget)
-  // If this was an error log, mark the step as failed
   if (severity === 'error') {
     step.fail(data)
     _implicitState!.lastError = data
+    // Tag flow with error severity
+    flow.tag('error')
   } else {
     step.success()
+    if (severity && severity !== 'info') {
+      // Tag flow with warn severity
+      flow.tag(severity)
+    }
   }
 
   // Reset idle timer
@@ -264,4 +264,4 @@ log.flush = (): void => {
   _completeImplicitFlow()
 }
 
-export { log, LogAPI, LogCallOptions }
+export { log }

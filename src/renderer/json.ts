@@ -8,6 +8,8 @@ import { safeSerialize } from '../adapter/safe-serializer'
  * Outputs versioned JSON structure suitable for downstream consumption.
  */
 export class JSONRenderer implements FlowRenderer {
+  readonly name = 'json'
+
   render(snapshot: Readonly<FlowTrace>): void {
     const json = toJSON(snapshot)
     console.log(json)
