@@ -5,20 +5,6 @@
 
 ---
 
-## How FOSS Projects Prioritize
-
-Big open-source projects (React, Vite, Tailwind) use this pattern:
-
-| Stage | What Happens | Who Decides |
-|-------|--------------|-------------|
-| 💬 **Discussion** | Community suggests ideas | Anyone can post |
-| 📋 **Accepted** | Maintainers say "yes, this fits" | Maintainers |
-| 🔨 **In Progress** | Someone is building it | Contributors |
-| ✅ **Shipped** | Released to npm | Maintainers |
-
-We use the same system. See [ROADMAP.md](ROADMAP.md) for status.
-
----
 
 ## Ideas We're Tracking
 
