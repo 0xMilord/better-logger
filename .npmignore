@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+coverage/
+.env
+.env.local
+.env.*.local
+.github/
+.vscode/
+docs/progress/
+docs/tutorial.html
+packages/
+examples/
+.better-logger-dogfood/
+*.tgz
+.npmignore

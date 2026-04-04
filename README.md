@@ -221,11 +221,24 @@ See [Migration Guides](docs/MIGRATE-FROM-PINO.md), [docs/MIGRATE-FROM-WINSTON.md
 | Metric | Value |
 |--------|-------|
 | **Tests** | 280 passing |
-| **Coverage** | 100% |
-| **Bundle size** | 8.8KB (3.1KB gzipped) |
+| **Coverage** | 96.61% |
+| **Bundle size** | 10.73KB (3.8KB gzipped) |
 | **Dependencies** | 0 |
 | **TypeScript** | Full support |
 | **Runtimes** | Node 18+, Browser, Edge |
+
+## Ecosystem
+
+| Package | Purpose |
+|---------|---------|
+| `@better-logger/core` | Core library |
+| `packages/express/` | Express middleware |
+| `packages/fastify/` | Fastify plugin |
+| `packages/nextjs/` | Next.js plugin |
+| `packages/react/` | React hooks |
+| `packages/cli/` | CLI helpers |
+| `packages/eslint-plugin/` | ESLint rules |
+| `packages/vscode/` | VS Code snippets |
 
 ## What's NOT included
 

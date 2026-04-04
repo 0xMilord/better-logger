@@ -1,5 +1,28 @@
 # Features Specification
 
+> **Last Updated**: 2026-04-04
+> **Current Version**: 0.8.0
+> **Status**: ✅ V1, V2, V3, V4 Phase 1 — ALL SHIPPED
+
+## Shipped Features Summary
+
+| Feature | Version | Status |
+|---------|---------|--------|
+| `better.log()` drop-in | V3 | ✅ Shipped |
+| `better.log.warn()` / `.error()` | V3 | ✅ Shipped |
+| Auto-flow grouping | V3 | ✅ Shipped |
+| `better.flow()` explicit | V3 | ✅ Shipped |
+| File/Stream/HTTP transports | V4 | ✅ Shipped |
+| PII redaction | V4 | ✅ Shipped |
+| Async logging | V4 | ✅ Shipped |
+| Express/Fastify/Next.js/React/CLI | V4 | ✅ Shipped |
+| ESLint plugin | V4 | ✅ Shipped |
+| VS Code extension | V4 | ✅ Shipped |
+| Browser testing | V4 | ✅ Shipped |
+| 280 tests, 96% coverage | V4 | ✅ Shipped |
+
+---
+
 ## Feature Registry
 
 All features are classified by priority, status, and version target.

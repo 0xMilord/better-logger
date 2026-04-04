@@ -1,75 +1,149 @@
 # Changelog
 
-## 0.1.0 (2026-04-03)
+All notable changes to this project will be documented in this file.
 
-### 🚀 Initial Release — Execution Flow Debugger
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Complete V1 implementation of `@better-logger/core` — an execution flow debugger for modern apps. Zero dependencies. Works everywhere. <10KB gzip.
+---
 
-#### Core API
-- `createFlow(name, options?)` — create named execution flows with `enabled`, `tags`, `maxSteps` options
-- `flow.step(name, data?)` — record steps with optional data payloads
-- `step.success()` / `step.fail(error?)` — lifecycle with error normalization and guarded finalization
-- `flow.success()` / `flow.fail(error?)` — flow completion with atomic deferred rendering
-- `flow.child(name)` — hierarchical child flows with context inheritance
-- `flow.setContext()` / `flow.getContext()` — shared metadata propagation across steps
-- `flow.tag(name)` / `flow.tags()` — indexing labels for grouping/filtering
-- `subscribe(fn)` — event tap receiving frozen snapshots on flow completion
-- `toJSON(flow)` — portable versioned JSON serialization of flow traces
+## [0.8.0] — 2026-04-04
 
-#### Architecture
-- Three-layer separation: Core Model (pure types) → Runtime Adapter (behavior) → Output Renderer (display)
-- Zero circular dependencies, strict unidirectional import graph
-- Deferred atomic rendering — all output buffered until `flow.success()/fail()`, single console write
-- Immutable render snapshots via `deepFreeze(cloneDeep())` — renderer cannot mutate state
-- NoOp singletons (`NOOP_FLOW`, `NOOP_STEP`) — zero per-call allocations for disabled/guarded paths
+### Added
+- Unified `better.*` API with ≤ 5 core functions
+- File transport: `better.log.toFile()`
+- Stream transport: `better.log.toStream()`
+- HTTP transport: `better.log.toHttp()`
+- PII redaction: `better.log.redact()`
+- Async logging: `better.log.async()`
+- Browser testing with jsdom
+- Express middleware package
+- Fastify plugin package
+- Next.js plugin package
+- React hooks package
+- CLI helpers package
+- ESLint plugin
+- VS Code extension with snippets
+- Migration guides from pino and winston
+- High-throughput benchmarks documentation
 
-#### Console Renderer
-- ANSI color codes with `NO_COLOR` environment variable support
-- Unicode emoji markers (🚀 ✓ ✗ 🏁)
-- Hierarchical indentation (2 spaces per nesting level)
-- Duration formatting (`Nms` / `N.Ns`)
-- Inline data rendering via `safeSerialize()` with 80-char truncation
-- maxSteps exceeded warning indicator
-- Error extraction from normalized error shape
+### Changed
+- Simplified API: `better.log()`, `better.flow()`, `better.setEnabled()`, `better.subscribe()`, `better.toJSON()`
+- Old exports marked as deprecated (still work)
+- README rewritten with "console.log is broken" messaging
 
-#### JSON Renderer
-- Versioned output schema (`{ version: 1, flow: { ... } }`)
-- Omits `undefined` values for clean output
-- Includes: id, name, parentId, state, status, tags, start, end, error, context, steps, meta
-- Nested step serialization with children support
-- Error objects serialized as `{ name, message, stack? }`
+### Fixed
+- JSON double-escaping issue in exports
+- Flow context access bug in e-commerce example
 
-#### Safety Features
-- Guarded finalization — completed flows/steps lock; post-completion calls are silent no-ops
-- Max steps guard — optional `maxSteps` limit prevents memory blowups from runaway loops
-- `safeSerialize()` — handles circular references (→ `"[Circular]"`), depth limiting (maxDepth: 2), length truncation (maxLength: 80), non-serializable types (Map, Set, Symbol, Function)
-- Error normalization — all error inputs converge to `{ name, message, stack? }` shape
-- Explicit lifecycle states — `state: 'running' → 'completed'` one-way transitions, never reverts
-- Monotonic sequence numbers on every step for deterministic ordering
+---
 
-#### TypeScript
-- Full strict mode support (`strict: true`)
-- Generated `.d.ts` type definitions for ESM and CJS
-- JSDoc comments on all public types and functions
-- Dual module system — ESM (`import`) and CommonJS (`require`)
-- Package exports field with proper `types` + `import`/`require` paths
+## [0.7.0] — 2026-04-04
 
-#### Testing
-- 136 unit and integration tests, all passing
-- 100% code coverage on all measured files (statements, branches, functions, lines)
-- Edge cases tested: circular refs, depth limiting, null/undefined, double completion, post-completion abuse, concurrent flows
-- No mocks or spies — all real objects, real behavior
-- Zero `any` casts in test code
+### Added
+- `better.log.warn()` severity method
+- `better.log.error()` severity method
+- Auto-flow management with 100ms idle timeout
+- `better.flow()` for explicit flows
+- Flow context propagation
+- Automatic timing for every operation
 
-#### Build & CI
-- GitHub Actions CI on push/PR — lint, test (90% coverage threshold), build, size check
-- Bundle size: 2,434 bytes minified+gzipped (target: <10KB)
-- Zero production dependencies
-- Release automation with atomic rollback — if publish fails, all changes revert automatically
+### Changed
+- Rebranded from `log` to `better`
+- Severity tags auto-applied to flows
 
-#### Package
-- Name: `@better-logger/core`
-- License: MIT
-- Engines: Node.js >=18
-- Registry: npmjs.com (@better-logger org, owned by 0xmilord)
+---
+
+## [0.6.0] — 2026-04-04
+
+### Added
+- 10 comprehensive real-world examples
+- Performance benchmarks documentation
+- Browser/runtime detection tests
+- Cross-cutting integration tests
+
+### Changed
+- All examples updated to use `better.log()` API
+- README updated with comparison tables
+
+---
+
+## [0.5.0] — 2026-04-04
+
+### Added
+- `better.log()` API — drop-in console.log replacement
+- Auto-flow grouping for rapid calls
+- Severity methods: `info()`, `warn()`, `error()`
+- Configuration: `setIdleTimeout()`, `setFlowName()`, `setDefaultTags()`
+
+### Changed
+- Core API simplified to ≤ 5 functions
+- Backward compatibility maintained with deprecation warnings
+
+---
+
+## [0.4.0] — 2026-04-04
+
+### Added
+- Dogfooding test report
+- Real-world example scenarios
+
+### Fixed
+- E-commerce order processing bug (`flow.context.total` undefined)
+
+---
+
+## [0.3.0] — 2026-04-04
+
+### Added
+- Rebrand to `better` from `log`
+- `better.flow()` for explicit flows
+- `better.log.warn()`, `better.log.error()`
+- Cross-cutting integration tests
+
+---
+
+## [0.2.0] — 2026-04-04
+
+### Added
+- Renderer registry (`setRenderer()`, `getRenderer()`)
+- `flow.run()` async helper
+- Flow sampling (`{ sample: 0.1 }`)
+- Global enable/disable (`setEnabled()`)
+- PerfClock with auto-detection
+- Custom ID generator override
+- Custom clock override
+- Generic step data types
+
+---
+
+## [0.1.0] — 2026-04-03
+
+### Added
+- Initial release
+- `createFlow()` with options
+- `flow.step()`, `step.success()`, `step.fail()`
+- `flow.child()` with context inheritance
+- `flow.setContext()`, `flow.getContext()`
+- `flow.tag()`, `flow.tags()`
+- `flow.success()`, `flow.fail()`
+- Console renderer with ANSI colors
+- JSON renderer with versioned schema
+- NoOp renderer
+- Safe serialization (circular refs, depth, truncation)
+- Error normalization
+- Deferred atomic rendering
+- Immutable render snapshots
+- Subscribe event tap
+- NoOp singletons (NOOP_FLOW, NOOP_STEP)
+- Flow sampling guard (maxSteps)
+- Guarded finalization
+- Lifecycle states
+- Sequence numbers
+- Silent mode
+- Zero dependencies
+- TypeScript strict mode support
+- ESM + CJS dual module
+- Browser compatibility
+- NO_COLOR support
+- 136 tests, 100% coverage
