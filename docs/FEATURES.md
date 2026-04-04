@@ -18,6 +18,315 @@ All features are classified by priority, status, and version target.
 
 ---
 
+## V3: Zero-Friction `better.log()` API
+
+### F-035: `better.log(message, data?)`
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P0 |
+| Status | Shipped |
+| Version | V3 |
+
+**Description**: Drop-in replacement for `console.log()` with auto-flow management.
+
+**Signature**:
+```typescript
+better.log(message: string, data?: unknown): void
+better.log(message: string, options?: LogCallOptions): void
+better.log(message: string, data?: unknown, options?: LogCallOptions): void
+```
+
+**Behavior**:
+- Creates implicit flow on first call
+- Groups rapid calls (within 100ms) into same flow
+- Auto-completes flow on idle timeout
+- Zero config needed
+
+**Acceptance Criteria**:
+- [x] Works as drop-in for `console.log()`
+- [x] Auto-groups rapid calls
+- [x] Auto-completes on idle
+- [x] Configurable idle timeout
+
+---
+
+### F-036: Severity Methods — `better.log.warn()`, `better.log.error()`
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P0 |
+| Status | Shipped |
+| Version | V3 |
+
+**Description**: Severity-tagged logging methods.
+
+**Signature**:
+```typescript
+better.log.warn(message: string, data?: unknown): void
+better.log.error(message: string, error?: unknown): void
+```
+
+**Behavior**:
+- `warn()` auto-tags flow with `[warn]`
+- `error()` auto-tags flow with `[error]` and fails the flow
+- Step name includes severity: `message [warn]`
+
+---
+
+### F-037: Auto-Flow Management
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P0 |
+| Status | Shipped |
+| Version | V3 |
+
+**Description**: Implicit flow creation and auto-completion.
+
+**Behavior**:
+- First `better.log()` creates implicit flow
+- Subsequent calls join same flow (within idle timeout)
+- Flow auto-completes after 100ms idle (configurable)
+- Separate from explicit `better.flow()` calls
+
+---
+
+### F-038: Explicit Flows via `better.flow()`
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P0 |
+| Status | Shipped |
+| Version | V3 |
+
+**Description**: Create explicit flows for structured logging.
+
+**Signature**:
+```typescript
+better.flow(name: string, options?: BetterFlowOptions): FlowHandle
+```
+
+**Behavior**:
+- Same as `createFlow()` but unified under `better` object
+- Supports all V1/V2 options (tags, maxSteps, sample, initialContext)
+
+---
+
+## V4: Production Features
+
+### F-039: File Transport
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P1 |
+| Status | Shipped |
+| Version | V4 |
+
+**Description**: Write logs to file without external dependencies.
+
+**Signature**:
+```typescript
+better.log.toFile(path: string, options?: { append?: boolean }): void
+```
+
+**Behavior**:
+- Zero dependencies (uses Node fs directly)
+- Append or overwrite mode
+- Silently ignored in browser (fs unavailable)
+
+---
+
+### F-040: Stream Transport
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P1 |
+| Status | Shipped |
+| Version | V4 |
+
+**Description**: Write logs to any writable stream.
+
+**Signature**:
+```typescript
+better.log.toStream(stream: NodeJS.WriteStream): void
+```
+
+**Behavior**:
+- Works with any `Writable` stream
+- Useful for custom output destinations
+
+---
+
+### F-041: HTTP Transport
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P1 |
+| Status | Shipped |
+| Version | V4 |
+
+**Description**: POST logs to HTTP endpoint.
+
+**Signature**:
+```typescript
+better.log.toHttp(url: string, options?: { method?: string; headers?: Record<string, string> }): void
+```
+
+**Behavior**:
+- POSTs JSON to specified URL
+- Configurable method and headers
+- Useful for remote log aggregation
+
+---
+
+### F-042: PII Redaction
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P1 |
+| Status | Shipped |
+| Version | V4 |
+
+**Description**: Auto-strip sensitive fields from log data.
+
+**Signature**:
+```typescript
+better.log.redact(fields: string[]): void
+```
+
+**Behavior**:
+- Replaces specified top-level fields with `[REDACTED]`
+- Clear with `better.log.redact([])`
+- Applies to all subsequent log calls
+
+**Acceptance Criteria**:
+- [x] Redacts specified fields
+- [x] Non-redacted fields preserved
+- [x] Clearable with empty array
+
+---
+
+### F-043: Async Logging
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P1 |
+| Status | Shipped |
+| Version | V4 |
+
+**Description**: Non-blocking buffered logging for high-throughput scenarios.
+
+**Signature**:
+```typescript
+better.log.async(enabled?: boolean): void
+```
+
+**Behavior**:
+- Buffers messages when enabled
+- Flushes on interval or manual `better.log.flush()`
+- Disabling auto-flushes remaining messages
+
+**Acceptance Criteria**:
+- [x] Buffers messages in async mode
+- [x] Flushes on flush() call
+- [x] Auto-flushes when disabled
+- [x] No message loss
+
+---
+
+### F-044: Express Middleware
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P1 |
+| Status | Shipped |
+| Version | V4 |
+
+**Description**: Auto-log Express requests with better-logger.
+
+**Package**: `packages/express/index.js`
+
+**Usage**:
+```typescript
+const { betterLogger, betterErrorHandler } = require('@better-logger/express')
+app.use(betterLogger({ logBody: false, redactFields: ['password'] }))
+app.use(betterErrorHandler)
+```
+
+**Behavior**:
+- Creates flow per request
+- Logs method, path, status, duration
+- Auto-captures request ID
+
+---
+
+### F-045: React Hooks
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P1 |
+| Status | Shipped |
+| Version | V4 |
+
+**Description**: React integration for component lifecycle logging.
+
+**Package**: `packages/react/index.js`
+
+**Hooks**:
+- `useComponentLogger(name)` — Mount/unmount/update/error logging
+- `useAsyncLogger(operationName)` — Async operation tracking
+- `useRenderLogger(name)` — Render counting
+- `useStateLogger(name, value, prevValue)` — State change logging
+- `BetterErrorBoundary` — Error boundary component
+
+---
+
+### F-046: Browser Testing & Runtime Detection
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P0 |
+| Status | Shipped |
+| Version | V4 |
+
+**Description**: Verified browser compatibility with jsdom tests.
+
+**Tests**: `test/browser/runtime-browser.test.ts`
+
+**Coverage**:
+- [x] jsdom simulation
+- [x] Missing performance API handling
+- [x] NO_COLOR environment variable support
+- [x] Runtime detection (Node vs Browser vs Edge)
+
+---
+
+### F-047: Unified better.* API (≤ 5 Core Functions)
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P0 |
+| Status | Shipped |
+| Version | V4 |
+
+**Description**: Simplified API surface for easier adoption.
+
+**Core Functions**:
+1. `better.log()` — Drop-in for console.log
+2. `better.flow()` — Explicit flows
+3. `better.setEnabled()` — Global toggle
+4. `better.subscribe()` — Flow completion events
+5. `better.toJSON()` — Export flow as JSON
+
+**Deprecated (backward compatible)**:
+- `createFlow()` → use `better.flow()`
+- `subscribe()` → use `better.subscribe()`
+- `toJSON()` → use `better.toJSON()`
+- `setEnabled()` → use `better.setEnabled()`
+
+---
+
 ## 1. Core Flow API
 
 ### F-001: `createFlow(name, options?)`

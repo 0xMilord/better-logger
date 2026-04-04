@@ -86,12 +86,13 @@ class OrderService {
 
     // Step 3: Process payment (child flow)
     const paymentFlow = flow.child('payment-processing');
-    paymentFlow.setContext({ amount: flow.context.total, currency: 'USD' });
+    const orderTotal = this.calculateTotal(validatedCart);
+    paymentFlow.setContext({ amount: orderTotal, currency: 'USD' });
 
     try {
       const paymentResult = await paymentFlow.run('charge-payment', async () => {
         return await this.paymentGateway.charge({
-          amount: flow.context.total,
+          amount: orderTotal,
           currency: 'USD',
           paymentMethodId: paymentMethod.id,
           metadata: { cartId: cart.id, userId }
@@ -120,7 +121,7 @@ class OrderService {
     const order = await this.db.orders.insertOne({
       userId,
       items: validatedCart.items,
-      total: flow.context.total,
+      total: orderTotal,
       status: 'confirmed',
       paymentMethod: paymentMethod.id,
       shippingAddress,
@@ -148,7 +149,7 @@ class OrderService {
     // Order complete
     flow.success();
     better.log(`Order placed successfully: ${order.id}`, {
-      total: flow.context.total,
+      total: orderTotal,
       itemCount: validatedCart.items.length
     });
 
