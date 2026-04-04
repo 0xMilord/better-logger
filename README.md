@@ -234,21 +234,21 @@ We've included 11 comprehensive examples:
 
 Framework integrations (13 total):
 
-| Package | Framework | Install |
-|---------|-----------|---------|
-| `@better-logger/express` | Express.js | `npm i @better-logger/express` |
-| `@better-logger/fastify` | Fastify | `npm i @better-logger/fastify` |
-| `@better-logger/koa` | Koa | `npm i @better-logger/koa` |
-| `@better-logger/hono` | Hono (Edge) | `npm i @better-logger/hono` |
-| `@better-logger/nestjs` | NestJS | `npm i @better-logger/nestjs` |
-| `@better-logger/nextjs` | Next.js | `npm i @better-logger/nextjs` |
-| `@better-logger/react` | React | `npm i @better-logger/react` |
-| `@better-logger/angular` | Angular | `npm i @better-logger/angular` |
-| `@better-logger/vue` | Vue 2/3 | `npm i @better-logger/vue` |
-| `@better-logger/svelte` | Svelte | `npm i @better-logger/svelte` |
-| `@better-logger/sveltekit` | SvelteKit | `npm i @better-logger/sveltekit` |
-| `@better-logger/astro` | Astro | `npm i @better-logger/astro` |
-| `@better-logger/cli` | CLI Tools | `npm i @better-logger/cli` |
+| Package | Framework | Install | When to use this vs Core |
+|---------|-----------|---------|--------------------------|
+| `@better-logger/express` | Express.js | `npm i @better-logger/express` | **Auto-logging** for every request vs manual middleware. |
+| `@better-logger/fastify` | Fastify | `npm i @better-logger/fastify` | **Plugin** with hooks vs manual `app.addHook`. |
+| `@package/koa` | Koa | `npm i @better-logger/koa` | **Middleware** + error handler vs manual `ctx` logic. |
+| `@better-logger/hono` | Hono (Edge) | `npm i @better-logger/hono` | **Edge-compatible** middleware for Cloudflare/Vercel. |
+| `@better-logger/nestjs` | NestJS | `npm i @better-logger/nestjs` | **Module + Interceptor** + Exception filter integration. |
+| `@better-logger/nextjs` | Next.js | `npm i @better-logger/nextjs` | **Plugin** for API routes and server components. |
+| `@better-logger/react` | React | `npm i @better-logger/react` | **Hooks** for lifecycle and error boundaries. |
+| `@better-logger/angular` | Angular | `npm i @better-logger/angular` | **Service** + HTTP interceptor + error handler. |
+| `@better-logger/vue` | Vue 2/3 | `npm i @better-logger/vue` | **Plugin** + composable for lifecycle tracking. |
+| `@better-logger/svelte` | Svelte | `npm i @better-logger/svelte` | **Function** for component and async tracking. |
+| `@better-logger/sveltekit` | SvelteKit | `npm i @better-logger/sveltekit` | **Server hook** for routes and API endpoints. |
+| `@better-logger/astro` | Astro | `npm i @better-logger/astro` | **Integration** for build and dev server logging. |
+| `@better-logger/cli` | CLI Tools | `npm i @better-logger/cli` | **Helpers** for progress bars, tables, commands. |
 
 ## Performance
 

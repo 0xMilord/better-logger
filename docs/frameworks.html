@@ -273,6 +273,45 @@ await command('build', async () => {
 })</code></pre>
     </div>
 
+    <h2>Core vs Package: When to use what?</h2>
+    <p>You can always use <code>@better-logger/core</code> directly in any framework. Framework packages are for <strong>zero-config auto-instrumentation</strong>.</p>
+    
+    <table>
+      <thead><tr><th>Scenario</th><th>Use Core</th><th>Use Package</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Simple app</strong></td>
+          <td>Perfect. Just <code>better.log()</code> calls.</td>
+          <td>Not needed.</td>
+        </tr>
+        <tr>
+          <td><strong>Auto-request logging</strong></td>
+          <td>Write manual middleware.</td>
+          <td>✅ One line: <code>app.use(betterLogger())</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Error handling</strong></td>
+          <td>Manual <code>try/catch</code> blocks.</td>
+          <td>✅ Built-in error handler integration.</td>
+        </tr>
+        <tr>
+          <td><strong>Component lifecycle</strong></td>
+          <td>Manual <code>useEffect</code> calls.</td>
+          <td>✅ Hooks like <code>useComponentLogger()</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>HTTP Interception</strong></td>
+          <td>Manual fetch/axios wrappers.</td>
+          <td>✅ Auto-interceptor (Angular/NestJS).</td>
+        </tr>
+        <tr>
+          <td><strong>Server Components</strong></td>
+          <td>Manual flow creation.</td>
+          <td>✅ Plugin handles Next.js/Astro routing.</td>
+        </tr>
+      </tbody>
+    </table>
+
     <h2>Complete Package List</h2>
     <table>
       <thead><tr><th>Package</th><th>Framework</th><th>Install</th></tr></thead>
