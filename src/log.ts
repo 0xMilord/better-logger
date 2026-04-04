@@ -25,13 +25,8 @@ import {
   setEnabled as _setEnabled,
   subscribe as _subscribe,
 } from './adapter'
-import { FlowListener } from './adapter/flow-handle'
-import { FlowTrace, StepTrace, FlowOptions } from './core/types'
-import { ConsoleRenderer } from './renderer/console'
-import { NoOpRenderer } from './renderer/noop'
-import { createSnapshot } from './renderer/snapshot'
+import { FlowTrace, StepTrace } from './core/types'
 import { safeSerialize } from './adapter/safe-serializer'
-import { normalizeError } from './adapter/error-normalizer'
 
 // ============================================================
 // Types
@@ -299,14 +294,9 @@ logFn.error = (message: string, dataOrOptions?: unknown, options?: LogCallOption
 
 // Transport: File
 logFn.toFile = (path: string, options?: { append?: boolean }): void => {
-  // Dynamically import fs to maintain zero-dep in browser
-  try {
-    const fs = require('fs')
-    const flag = options?.append ? 'a' : 'w'
-    _config.transports.push({ type: 'file', target: path, options: { flag } })
-  } catch {
-    // fs not available (browser) — silently ignore
-  }
+  // Store transport config — actual writing handled by transport layer
+  const flag = options?.append ? 'a' : 'w'
+  _config.transports.push({ type: 'file', target: path, options: { flag } })
 }
 
 // Transport: Stream
