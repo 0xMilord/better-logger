@@ -230,20 +230,25 @@ We've included 11 comprehensive examples:
 | `examples/08-testing-utilities.js` | Test runner, assertions, perf tests |
 | `examples/09-data-pipeline.js` | ETL stages, transforms, aggregation |
 | `examples/10-full-application.js` | Complete Node.js app with all patterns |
-| `examples/11-angular-app/` | Angular service, HTTP interceptor, error handler |
+| `examples/11-angular-app.js` | Angular service, HTTP interceptor, error handler |
 
-Framework integrations:
+Framework integrations (13 total):
 
-| Package | What it does |
-|---------|-------------|
-| `packages/express/` | Express middleware with auto-request logging |
-| `packages/fastify/` | Fastify plugin with request/response hooks |
-| `packages/nextjs/` | Next.js plugin for API route instrumentation |
-| `packages/react/` | React hooks for component lifecycle logging |
-| `packages/angular/` | Angular service, HTTP interceptor, error handler |
-| `packages/cli/` | CLI helpers with progress bars, tables, timers |
-| `packages/eslint-plugin/` | ESLint rules to enforce better.log usage |
-| `packages/vscode/` | VS Code extension with code snippets |
+| Package | Framework | Install |
+|---------|-----------|---------|
+| `@better-logger/express` | Express.js | `npm i @better-logger/express` |
+| `@better-logger/fastify` | Fastify | `npm i @better-logger/fastify` |
+| `@better-logger/koa` | Koa | `npm i @better-logger/koa` |
+| `@better-logger/hono` | Hono (Edge) | `npm i @better-logger/hono` |
+| `@better-logger/nestjs` | NestJS | `npm i @better-logger/nestjs` |
+| `@better-logger/nextjs` | Next.js | `npm i @better-logger/nextjs` |
+| `@better-logger/react` | React | `npm i @better-logger/react` |
+| `@better-logger/angular` | Angular | `npm i @better-logger/angular` |
+| `@better-logger/vue` | Vue 2/3 | `npm i @better-logger/vue` |
+| `@better-logger/svelte` | Svelte | `npm i @better-logger/svelte` |
+| `@better-logger/sveltekit` | SvelteKit | `npm i @better-logger/sveltekit` |
+| `@better-logger/astro` | Astro | `npm i @better-logger/astro` |
+| `@better-logger/cli` | CLI Tools | `npm i @better-logger/cli` |
 
 ## Performance
 
@@ -290,9 +295,16 @@ See [Migration Guides](docs/MIGRATE-FROM-PINO.md), [docs/MIGRATE-FROM-WINSTON.md
 | `@better-logger/core` | Core library |
 | `packages/express/` | Express middleware |
 | `packages/fastify/` | Fastify plugin |
+| `packages/koa/` | Koa middleware |
+| `packages/hono/` | Hono/Edge middleware |
+| `packages/nestjs/` | NestJS module |
 | `packages/nextjs/` | Next.js plugin |
 | `packages/react/` | React hooks |
-| `packages/angular/` | Angular service, interceptor, error handler |
+| `packages/angular/` | Angular service |
+| `packages/vue/` | Vue 2/3 plugin |
+| `packages/svelte/` | Svelte functions |
+| `packages/sveltekit/` | SvelteKit hooks |
+| `packages/astro/` | Astro integration |
 | `packages/cli/` | CLI helpers |
 | `packages/eslint-plugin/` | ESLint rules |
 | `packages/vscode/` | VS Code snippets |
