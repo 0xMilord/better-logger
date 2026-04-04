@@ -1,0 +1,60 @@
+name: Bundle Size Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  size-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check Bundle Size
+        run: |
+          RAW_SIZE=$(node -e "const fs=require('fs'); console.log(fs.statSync('dist/index.js').length)")
+          GZIP_SIZE=$(node -e "const fs=require('fs'); const zlib=require('zlib'); const raw=fs.readFileSync('dist/index.js'); console.log(zlib.gzipSync(raw).length)")
+
+          echo "Raw size: ${RAW_SIZE} bytes"
+          echo "Gzip size: ${GZIP_SIZE} bytes"
+
+          if [ "$GZIP_SIZE" -gt 10240 ]; then
+            echo "❌ Bundle size exceeds 10KB limit!"
+            exit 1
+          fi
+
+          echo "✅ Bundle size within limits (<10KB gzipped)"
+
+      - name: Comment on PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const zlib = require('zlib');
+            const raw = fs.readFileSync('dist/index.js');
+            const gzip = zlib.gzipSync(raw);
+
+            const comment = `## 📦 Bundle Size Check
+            - **Raw**: ${(raw.length / 1024).toFixed(2)}KB
+            - **Gzip**: ${(gzip.length / 1024).toFixed(2)}KB
+            - **Limit**: 10KB gzipped
+            - **Status**: ✅ Pass`;
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              body: comment
+            });

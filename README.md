@@ -2,6 +2,55 @@
 
 **console.log is broken. better.log fixes it.**
 
+<p align="center">
+  <!-- Workflow Status -->
+  <a href="https://github.com/0xmilord/better-logger/actions/workflows/better-logger-ci.yml">
+    <img src="https://github.com/0xmilord/better-logger/actions/workflows/better-logger-ci.yml/badge.svg" alt="CI Status">
+  </a>
+  <a href="https://github.com/0xmilord/better-logger/actions/workflows/bundle-size.yml">
+    <img src="https://github.com/0xmilord/better-logger/actions/workflows/bundle-size.yml/badge.svg" alt="Bundle Size">
+  </a>
+
+  <!-- Package Info -->
+  <a href="https://www.npmjs.com/package/@better-logger/core">
+    <img src="https://img.shields.io/npm/v/@better-logger/core?color=0366d6&label=version" alt="npm version">
+  </a>
+  <a href="https://www.npmjs.com/package/@better-logger/core">
+    <img src="https://img.shields.io/npm/dw/@better-logger/core?color=0366d6" alt="npm downloads">
+  </a>
+  <a href="https://www.npmjs.com/package/@better-logger/core">
+    <img src="https://img.shields.io/bundlephobia/minzip/@better-logger/core?color=0366d6&label=gzip" alt="Bundle Size">
+  </a>
+
+  <!-- Code Quality -->
+  <a href="https://github.com/0xmilord/better-logger/blob/main/LICENSE">
+    <img src="https://img.shields.io/npm/l/@better-logger/core?color=0366d6" alt="License">
+  </a>
+  <a href="https://github.com/0xmilord/better-logger">
+    <img src="https://img.shields.io/github/last-commit/0xmilord/better-logger?color=0366d6" alt="Last Commit">
+  </a>
+  <a href="https://github.com/0xmilord/better-logger/issues">
+    <img src="https://img.shields.io/github/issues/0xmilord/better-logger?color=0366d6" alt="Issues">
+  </a>
+  <a href="https://github.com/0xmilord/better-logger/pulls">
+    <img src="https://img.shields.io/github/issues-pr/0xmilord/better-logger?color=0366d6" alt="Pull Requests">
+  </a>
+
+  <!-- Ecosystem -->
+  <a href="https://marketplace.visualstudio.com/items?itemName=0xmilord.better-logger">
+    <img src="https://img.shields.io/badge/vscode-extension-0366d6" alt="VS Code Extension">
+  </a>
+  <a href="https://0xmilord.github.io/better-logger/">
+    <img src="https://img.shields.io/badge/docs-site-0366d6" alt="Documentation">
+  </a>
+</p>
+
+<p align="center">
+  <strong>Zero Dependencies · 3.8KB Gzipped · 280 Tests · 96% Coverage · 8 Framework Integrations</strong>
+</p>
+
+---
+
 You wouldn't debug a multi-step process with sticky notes.
 Stop debugging your app with console.log.
 
@@ -167,7 +216,7 @@ better.setDefaultTags(['app', 'v3'])            // Tags on all flows
 
 ## Real-World Examples
 
-We've included 10 comprehensive examples:
+We've included 11 comprehensive examples:
 
 | Example | What it shows |
 |---------|--------------|
@@ -181,13 +230,20 @@ We've included 10 comprehensive examples:
 | `examples/08-testing-utilities.js` | Test runner, assertions, perf tests |
 | `examples/09-data-pipeline.js` | ETL stages, transforms, aggregation |
 | `examples/10-full-application.js` | Complete Node.js app with all patterns |
+| `examples/11-angular-app/` | Angular service, HTTP interceptor, error handler |
 
 Framework integrations:
 
 | Package | What it does |
 |---------|-------------|
 | `packages/express/` | Express middleware with auto-request logging |
+| `packages/fastify/` | Fastify plugin with request/response hooks |
+| `packages/nextjs/` | Next.js plugin for API route instrumentation |
 | `packages/react/` | React hooks for component lifecycle logging |
+| `packages/angular/` | Angular service, HTTP interceptor, error handler |
+| `packages/cli/` | CLI helpers with progress bars, tables, timers |
+| `packages/eslint-plugin/` | ESLint rules to enforce better.log usage |
+| `packages/vscode/` | VS Code extension with code snippets |
 
 ## Performance
 

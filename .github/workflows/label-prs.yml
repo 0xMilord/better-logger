@@ -1,0 +1,34 @@
+name: Auto-Label PRs
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR Title
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = context.payload.pull_request.title;
+            const labels = [];
+
+            if (title.startsWith('feat')) labels.push('enhancement');
+            if (title.startsWith('fix')) labels.push('bug');
+            if (title.startsWith('docs')) labels.push('documentation');
+            if (title.startsWith('test')) labels.push('test');
+            if (title.startsWith('refactor')) labels.push('refactor');
+            if (title.startsWith('chore')) labels.push('chore');
+            if (title.startsWith('perf')) labels.push('performance');
+            if (title.startsWith('ci')) labels.push('ci');
+
+            if (labels.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                labels: labels
+              });
+            }

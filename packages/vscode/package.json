@@ -1,16 +1,35 @@
 {
   "name": "better-logger-vscode",
   "displayName": "better-logger",
-  "description": "Syntax highlighting and snippets for better-logger",
+  "description": "Syntax highlighting, snippets, and IntelliSense for better-logger",
   "version": "0.1.0",
   "publisher": "0xmilord",
   "engines": {
     "vscode": "^1.75.0"
   },
   "categories": [
-    "Programming Languages",
-    "Snippets"
+    "Snippets",
+    "Other"
   ],
+  "keywords": [
+    "logging",
+    "debug",
+    "console",
+    "better-logger",
+    "typescript",
+    "javascript"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0d1117",
+    "theme": "dark"
+  },
+  "homepage": "https://0xmilord.github.io/better-logger/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0xmilord/better-logger"
+  },
+  "license": "MIT",
   "contributes": {
     "snippets": [
       {
@@ -20,7 +39,30 @@
       {
         "language": "typescript",
         "path": "./snippets/typescript.json"
+      },
+      {
+        "language": "javascriptreact",
+        "path": "./snippets/javascript.json"
+      },
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/typescript.json"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "better-logger",
+      "properties": {
+        "betterLogger.idleTimeout": {
+          "type": "number",
+          "default": 100,
+          "description": "Default idle timeout for implicit flows (ms)"
+        },
+        "betterLogger.defaultTags": {
+          "type": "array",
+          "default": [],
+          "description": "Default tags applied to all implicit flows"
+        }
+      }
+    }
   }
 }
