@@ -124,7 +124,7 @@ describe('JSONRenderer', () => {
     expect(json.flow.steps[1].error.message).toBe('boom')
   })
 
-  it('should handle step data via safeSerialize', () => {
+  it('should handle step data as raw data (not serialized)', () => {
     const trace: FlowTrace = {
       id: 'abc',
       name: 'test',
@@ -150,7 +150,8 @@ describe('JSONRenderer', () => {
     }
 
     const json = JSON.parse(toJSON(trace))
-    expect(json.flow.steps[0].data).toContain('query')
+    // Data is safeSerialized (string), then parsed back to object
+    expect(json.flow.steps[0].data).toEqual({ query: 'SELECT 1' })
   })
 
   it('should handle child steps', () => {

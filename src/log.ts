@@ -12,7 +12,7 @@
  *   log.error('error', error)
  */
 
-import { createFlow, FlowHandle } from './adapter'
+import { createFlow, FlowHandle, isEnabled } from './adapter'
 
 /** Log severity levels — used as tags, NOT for routing */
 type LogSeverity = 'info' | 'warn' | 'error'
@@ -164,6 +164,9 @@ function _log(
   options?: LogCallOptions,
   severity?: LogSeverity
 ): void {
+  // Check global enabled state
+  if (!isEnabled()) return;
+
   // Parse arguments: handle both (msg, data, options) and (msg, options) forms
   let data: unknown
   let callOptions: LogCallOptions | undefined

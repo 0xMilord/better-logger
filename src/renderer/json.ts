@@ -72,7 +72,12 @@ function renderStep(step: Readonly<StepTrace>): unknown {
 
   if (step.end !== undefined) obj.end = step.end
   if (step.data !== undefined) {
-    obj.data = safeSerialize(step.data)
+    // Use safeSerialize to handle circular refs, then parse back to object for JSON
+    try {
+      obj.data = JSON.parse(safeSerialize(step.data))
+    } catch {
+      obj.data = '[Circular or unserializable]'
+    }
   }
   if (step.error !== undefined) obj.error = step.error
   if (step.children.length > 0) {
