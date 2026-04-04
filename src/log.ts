@@ -11,7 +11,6 @@
  */
 
 import { createFlow, FlowHandle } from './adapter'
-import { FlowTrace, FlowOptions } from './core/types'
 
 /** Log severity levels — used as tags, NOT for routing */
 type LogSeverity = 'info' | 'warn' | 'error'
@@ -34,11 +33,14 @@ interface LogConfig {
   defaultTags: string[]
 }
 
-/** Internal state for implicit flow management */
+/**
+ * Internal state for implicit flow management
+ */
 interface ImplicitFlowState {
   flow: FlowHandle
   timer: ReturnType<typeof setTimeout> | null
   lastError: unknown | null
+  completed: boolean
 }
 
 /** Public Log API */
@@ -80,12 +82,8 @@ let _implicitState: ImplicitFlowState | null = null
  */
 function _getOrCreateImplicitFlow(flowName?: string): FlowHandle {
   // If we have an active, non-completed flow with matching name, reuse it
-  if (_implicitState && flowName === undefined) {
-    // Check if flow is still usable (not completed)
-    const trace = (_implicitState.flow as any).trace
-    if (trace && trace.state !== 'completed') {
-      return _implicitState.flow
-    }
+  if (_implicitState && flowName === undefined && !_implicitState.completed) {
+    return _implicitState.flow
   }
 
   // Create new implicit flow
@@ -98,6 +96,7 @@ function _getOrCreateImplicitFlow(flowName?: string): FlowHandle {
     flow,
     timer: null,
     lastError: null,
+    completed: false,
   }
 
   return flow
@@ -124,7 +123,7 @@ function _resetIdleTimer(): void {
  * Complete the current implicit flow.
  */
 function _completeImplicitFlow(): void {
-  if (!_implicitState) return
+  if (!_implicitState || _implicitState.completed) return
 
   // Clear timer
   if (_implicitState.timer) {
@@ -132,11 +131,13 @@ function _completeImplicitFlow(): void {
     _implicitState.timer = null
   }
 
+  // Mark as completed
+  _implicitState.completed = true
+
   // Complete flow — use fail if we logged an error, otherwise success
-  const trace = (_implicitState.flow as any).trace
-  if (_implicitState.lastError && trace.state !== 'completed') {
+  if (_implicitState.lastError) {
     _implicitState.flow.fail(_implicitState.lastError)
-  } else if (trace.state !== 'completed') {
+  } else {
     _implicitState.flow.success()
   }
 
@@ -196,19 +197,13 @@ function _log(
 
   // Apply severity tag to flow
   if (severity && severity !== 'info') {
-    const trace = (flow as any).trace
-    if (!trace.tags.includes(severity)) {
-      trace.tags.push(severity)
-    }
+    flow.tag(severity)
   }
 
   // Apply call options tags to flow
   if (callOptions?.tags) {
-    const trace = (flow as any).trace
     for (const tag of callOptions.tags) {
-      if (!trace.tags.includes(tag)) {
-        trace.tags.push(tag)
-      }
+      flow.tag(tag)
     }
   }
 

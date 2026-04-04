@@ -1,6 +1,5 @@
 {
   "name": "@better-logger/core",
-  "version": "0.2.0",
   "description": "Execution flow debugger for modern apps. Zero deps. Works everywhere. <10KB.",
   "license": "MIT",
   "repository": {
@@ -52,5 +51,6 @@
     "@typescript-eslint/parser": "8.58.0",
     "@typescript-eslint/eslint-plugin": "8.58.0",
     "@types/node": "20.11.0"
-  }
+  },
+  "version": "0.3.0"
 }
