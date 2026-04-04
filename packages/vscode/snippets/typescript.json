@@ -1,0 +1,73 @@
+{
+  "better.log": {
+    "prefix": "blog",
+    "body": [
+      "better.log('${1:message}', ${2:data})"
+    ],
+    "description": "better.log() — Drop-in for console.log"
+  },
+  "better.log.warn": {
+    "prefix": "blogw",
+    "body": [
+      "better.log.warn('${1:message}', ${2:data})"
+    ],
+    "description": "better.log.warn() — Warning with auto-tag"
+  },
+  "better.log.error": {
+    "prefix": "bloge",
+    "body": [
+      "better.log.error('${1:message}', ${2:error})"
+    ],
+    "description": "better.log.error() — Error with auto-tag"
+  },
+  "better.flow": {
+    "prefix": "bflow",
+    "body": [
+      "const flow = better.flow('${1:name}', { tags: [${2:'tag'}] })",
+      "flow.step('${3:step}').success()",
+      "flow.success()"
+    ],
+    "description": "better.flow() — Explicit flow"
+  },
+  "better.flow.run": {
+    "prefix": "bflowrun",
+    "body": [
+      "const result = await flow.run('${1:step}', async () => {",
+      "  ${2:// async code}",
+      "  return ${3:result}",
+      "})"
+    ],
+    "description": "flow.run() — Async step helper"
+  },
+  "better.setEnabled": {
+    "prefix": "bsetenabled",
+    "body": [
+      "better.setEnabled(${1:false})"
+    ],
+    "description": "better.setEnabled() — Global toggle"
+  },
+  "better.subscribe": {
+    "prefix": "bsubscribe",
+    "body": [
+      "const unsub = better.subscribe((flow) => {",
+      "  ${1:// handle flow completion}",
+      "})",
+      "unsub()"
+    ],
+    "description": "better.subscribe() — Flow completion listener"
+  },
+  "better.log.toFile": {
+    "prefix": "blogfile",
+    "body": [
+      "better.log.toFile('${1:app.log}', { append: ${2:true} })"
+    ],
+    "description": "better.log.toFile() — File transport"
+  },
+  "better.log.redact": {
+    "prefix": "blogredact",
+    "body": [
+      "better.log.redact([${1:'password', 'ssn'}])"
+    ],
+    "description": "better.log.redact() — PII redaction"
+  }
+}

@@ -1,0 +1,71 @@
+name: better-logger CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+
+      # Log test results with better-logger
+      - name: Log test results
+        run: |
+          node -e "
+            const { better } = require('./dist/index.js');
+            const { readFileSync } = require('fs');
+            const pkg = JSON.parse(readFileSync('package.json', 'utf-8'));
+            better.log('CI Run Complete', {
+              package: pkg.name,
+              version: pkg.version,
+              nodeVersion: process.version,
+              status: 'success',
+            });
+          "
+
+  size-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run build
+      - name: Verify bundle size < 10KB
+        run: |
+          SIZE=$(cat dist/index.js | gzip | wc -c)
+          [ "$SIZE" -le 10240 ] || { echo "Bundle ${SIZE}B > 10KB"; exit 1; }
+          echo "Bundle size: ${SIZE}B (gzip)"
+
+  benchmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run build
+      - name: Run performance benchmarks
+        run: |
+          node -e "
+            const { better } = require('./dist/index.js');
+            const start = Date.now();
+            for (let i = 0; i < 10000; i++) {
+              better.log('benchmark', { iteration: i });
+            }
+            const duration = Date.now() - start;
+            console.log('10K logs in ' + duration + 'ms');
+          "

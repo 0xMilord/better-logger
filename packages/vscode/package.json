@@ -1,0 +1,26 @@
+{
+  "name": "better-logger-vscode",
+  "displayName": "better-logger",
+  "description": "Syntax highlighting and snippets for better-logger",
+  "version": "0.1.0",
+  "publisher": "0xmilord",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "javascript",
+        "path": "./snippets/javascript.json"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/typescript.json"
+      }
+    ]
+  }
+}
