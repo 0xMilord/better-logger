@@ -29,11 +29,11 @@ gantt
   Edge runtime verify       :v2d, after v2c, 1mo
   Generic step data         :v2e, after v2d, 1mo
 
-  section V3 — Visual Timeline
-  DevTools extension        :v3a, 2027-02, 2mo
-  Timeline UI               :v3b, after v3a, 2mo
-  Step filtering            :v3c, after v3b, 1mo
-  Flow comparison           :v3d, after v3c, 1mo
+  section V3 — Zero-Friction
+  log() API core            :v3a, 2026-05, 1mo
+  Auto-flow management      :v3b, after v3a, 1mo
+  Severity methods + tags   :v3c, after v3b, 1mo
+  Idle timer + config       :v3d, after v3c, 1mo
 
   section V4+ — Cross-Language
   Schema registry v1        :v4a, 2027-07, 1mo
@@ -224,74 +224,55 @@ V2 is about **extensibility without complexity**. The core stays simple. Extensi
 
 ---
 
-## V3: Visual Timeline
+## V3: Zero-Friction Logging
 
-**Theme**: "See your execution, don't just read it"
+**Theme**: "console.log but better"
 
-**Scope**: Browser DevTools panel, execution graph visualization
+**Scope**: `log()` API, auto-flow management, severity methods, idle timer
 
-**Target Release**: 2027-02 — 2027-07 (6 months after V2)
+**Target Release**: 2026-05 (1 month after V2)
 
 ### What Ships
 
 | Feature | Implementation Phase | Description |
 |---------|---------------------|-------------|
-| Browser DevTools Extension | V3a | Chrome/Firefox extension capturing flow traces |
-| Visual Timeline UI | V3b | Gantt-chart-style execution view |
-| Step Filtering | V3c | Show/hide steps by name, status, duration |
-| Performance Hotspots | V3b | Auto-highlight slowest steps |
-| Flow Comparison | V3d | Compare two trace executions side-by-side |
-| Export to File | V3a | Download flow traces as JSON |
+| `log(message, data?)` | V3a | Drop-in console.log replacement with auto-flow |
+| `log.warn()`, `log.error()` | V3c | Severity-tagged logging methods |
+| Auto-flow management | V3b | Implicit flow creation, idle timeout, auto-complete |
+| Idle timer | V3d | Configurable timeout (default: 100ms) |
+| Flow naming | V3d | `log.setFlowName()` and per-call `{ flow }` option |
+| Default tags | V3d | `log.setDefaultTags()` for all implicit flows |
+| `log.flush()` | V3d | Force complete current implicit flow |
+| `log.activeFlow()` | V3d | Access current implicit flow handle |
 
 ### V3 → Implementation Phases Mapping
 
 | ROADMAP Feature | IMPLEMENTATION Phase | Status |
 |-----------------|---------------------|--------|
-| DevTools extension | V3a | Planned |
-| Timeline UI | V3b | Planned |
-| Step filtering | V3c | Planned |
-| Flow comparison | V3d | Planned |
+| log() API core | V3a | In Progress |
+| Auto-flow management | V3b | In Progress |
+| Severity methods + tags | V3c | In Progress |
+| Idle timer + config | V3d | In Progress |
 
 ### Architecture Shift
 
 ```
-V2:  Library → Console/JSON output
-V3:  Library → DevTools Protocol → Browser Extension → Visual UI
-```
-
-### Mock DevTools Panel
-
-```
-┌──────────────────────────────────────────────────────────┐
-│  Flow Traces                              [Clear] [Export]│
-├──────────────────────────────────────────────────────────┤
-│ 🚀 user-onboarding (tid: a1b2c3d4)          532ms  ✓     │
-│   ├─ create-user ──────────────── 45ms      ✓           │
-│   ├─ generate-ai-profile ──────── 410ms     ✓           │
-│   └─ save-db ──────────────────── 77ms      ✓           │
-│                                                          │
-│ 🚀 ai-generation (tid: x9y8z7w6)            2.1s   ✗     │
-│   ├─ prompt-build ─────────────── 12ms      ✓           │
-│   ├─ openai-call ──────────────── 2050ms    ✗ timeout   │
-│   └─ fallback-response ────────── 38ms      ✓           │
-└──────────────────────────────────────────────────────────┘
+V2:  createFlow → step → success/fail (explicit)
+V3:  log() → auto-flow → step → auto-complete (implicit)
 ```
 
 ### Success Criteria
 
-- [ ] Chrome extension published
-- [ ] DevTools panel captures flows from page
-- [ ] Timeline renders without jank (<16ms per frame)
-- [ ] 50+ concurrent flows handled
-- [ ] Flow export/import works
+- [ ] `log('message')` works as drop-in console.log replacement
+- [ ] Zero configuration required
+- [ ] Auto-flow management transparent to user
+- [ ] Backward compatible with V2 createFlow() API
+- [ ] Bundle size increase < 1KB gzip
+- [ ] Adoption friction: ZERO
 
-### Risk Mitigation
+### Design Principle
 
-| Risk | Mitigation |
-|------|-----------|
-| Browser extension maintenance burden | Keep extension thin; library does heavy lifting |
-| Performance overhead | Sampling mode for production, full capture for dev |
-| Cross-origin flow capture | Same-origin only; explicit opt-in for cross-origin |
+V3 is about **zero adoption friction**. The `log()` API should feel exactly like `console.log` but produce structured output. Users should be able to replace every `console.log` with `log` in 10 minutes and get immediate value without learning flows.
 
 ---
 

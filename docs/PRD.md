@@ -182,7 +182,7 @@ Published under **@better-logger** org (owned by 0xmilord) as `@better-logger/co
 ```mermaid
 graph LR
   V1[V1: Core API\nDeferred Render\nContext] --> V2[V2: Custom Renderers\nAsync Helper\nSampling]
-  V2 --> V3[V3: Visual Timeline\nDevTools Panel]
+  V2 --> V3[V3: Zero-Friction log()\nAuto-Flow Management]
   V3 --> V4[V4+: Cross-Language\nPython / Go / Rust]
 
   style V1 fill:#e1f5fe
@@ -193,14 +193,118 @@ graph LR
 
 | Version | Focus | Deliverable |
 |---------|-------|-------------|
-| V1 (This PRD) | Core API + Deferred Render + Context | `createFlow` → `step` → `success/fail` with buffered atomic output, context propagation, silent mode |
-| V2 | Custom Renderers + Async Helper | Pluggable output, `flow.run()` async wrapper, flow sampling |
-| V3 | Visual Timeline | Browser DevTools panel, execution graph |
+| V1 (Shipped) | Core API + Deferred Render + Context | `createFlow` → `step` → `success/fail` with buffered atomic output, context propagation, silent mode |
+| V2 (Shipped) | Custom Renderers + Async Helper | Pluggable output, `flow.run()` async wrapper, flow sampling, PerfClock, global enable/disable |
+| V3 (This PRD) | Zero-Friction log() API | `log('message', data)` drop-in replacement, auto-flow management, implicit context, smart defaults |
 | V4+ | Cross-Language Ports | Python, Go, Rust implementations with shared data model |
 
 ---
 
-## 9. Approval
+## 9. V3: Zero-Friction Logging — Product Vision
+
+### 9.1 The Problem
+
+V1/V2 require developers to **think in flows**. This is powerful but creates adoption friction:
+
+```typescript
+// V2 requires: flow creation → step → success → flow completion
+const flow = createFlow('user-onboarding', { tags: ['auth'] })
+const s1 = flow.step('create-user', { email })
+await createUser(email)
+s1.success()
+flow.success()
+```
+
+**Reality**: Developers want to log a single message without setting up a flow.
+
+```typescript
+// What devs actually want:
+log('User created', { email })
+```
+
+### 9.2 V3 Solution: Dual-API Strategy
+
+| API | Use Case | Learning Curve |
+|-----|----------|----------------|
+| `log(message, data?)` | Quick messages, drop-in console.log replacement | **Zero** |
+| `createFlow(name, options?)` | Complex multi-step flows, explicit control | ~5 minutes |
+
+**Key Principle**: `log()` is the **default** API. `createFlow()` is the **power user** API.
+
+### 9.3 V3 Usage Examples
+
+```typescript
+import { log, createFlow } from '@better-logger/core'
+
+// === ZERO FRICTION: log() ===
+log('Server started on port 3000')
+log('User created', { email: 'test@example.com', id: 'abc123' })
+log.warn('Slow query detected', { duration: 250, query: 'SELECT * FROM users' })
+log.error('Database connection failed', new Error('timeout'))
+
+// === POWER USER: createFlow() ===
+const flow = createFlow('user-onboarding', { tags: ['auth'] })
+const s1 = flow.step('create-user', { email })
+await createUser(email)
+s1.success()
+flow.success()
+```
+
+### 9.4 How `log()` Works Behind the Scenes
+
+```mermaid
+graph TD
+  A[log message, data] --> B{Active Flow?}
+  B -->|No| C[Create Implicit Flow]
+  B -->|Yes| D[Add Step to Active Flow]
+  C --> E[Auto-Complete After 100ms Idle]
+  D --> F[Reset Idle Timer]
+  E --> G[Render Flow Output]
+```
+
+**Smart Behavior**:
+- First `log()` call creates an implicit flow
+- Subsequent `log()` calls within 100ms join the same flow as steps
+- 100ms idle timeout → flow auto-completes and renders
+- Each `log()` can override: `{ tags: ['x'] }`, `{ flow: 'custom-name' }`
+- `log.warn()`, `log.error()` auto-tag steps with severity metadata
+- Still zero dependencies, still <10KB
+
+### 9.5 V3 Success Criteria
+
+- [ ] `log('message')` works as drop-in console.log replacement
+- [ ] Zero configuration required — import and use immediately
+- [ ] Auto-flow management transparent to user
+- [ ] Idle timeout configurable (default: 100ms)
+- [ ] `log.warn()`, `log.error()` add severity tags automatically
+- [ ] Backward compatible with V2 `createFlow()` API
+- [ ] Bundle size increase < 1KB gzip
+- [ ] Adoption friction: **ZERO** — same learning curve as console.log
+
+### 9.6 Migration Path from console.log
+
+```typescript
+// BEFORE: console.log
+console.log('User created:', user)
+console.log('Processing payment:', { amount, currency })
+console.error('Payment failed:', error)
+
+// AFTER: better-logger (drop-in)
+log('User created', user)
+log('Processing payment', { amount, currency })
+log.error('Payment failed', error)
+
+// LATER: Adopt flows where valuable
+const flow = createFlow('payment-flow', { tags: ['billing'] })
+const step = flow.step('charge-card', { amount })
+await chargeCard(amount)
+step.success()
+flow.success()
+```
+
+**Migration effort**: 10 minutes to replace all console.log. Hours to days to adopt flows strategically.
+
+### 9.A Approval
 
 | Role | Name | Status |
 |------|------|--------|
@@ -210,4 +314,4 @@ graph LR
 
 ---
 
-*Document Version: 1.0 | Last Updated: 2026-04-03 | Status: Draft*
+*Document Version: 1.1 | Last Updated: 2026-04-04 | Status: Draft*

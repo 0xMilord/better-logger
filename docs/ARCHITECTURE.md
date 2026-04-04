@@ -704,8 +704,7 @@ No circular dependencies. Strict unidirectional flow.
 ### 8.1 Custom Renderers
 
 ```typescript
-import { FlowTrace } from 'better-logger'
-import { setRenderer } from 'better-logger/renderer'
+import { FlowTrace, setRenderer } from '@better-logger/core'
 
 class MyRenderer implements FlowRenderer {
   render(flow: FlowTrace) {
@@ -719,7 +718,7 @@ setRenderer(new MyRenderer())
 ### 8.2 Custom ID Generation
 
 ```typescript
-import { setIdGenerator } from 'better-logger/adapter'
+import { setIdGenerator } from '@better-logger/core'
 
 setIdGenerator({
   generate: () => myUuidV4()
@@ -729,7 +728,7 @@ setIdGenerator({
 ### 8.3 Custom Clock
 
 ```typescript
-import { setClock } from 'better-logger/adapter'
+import { setClock } from '@better-logger/core'
 
 setClock({
   now: () => performance.now()
@@ -740,7 +739,96 @@ All extension points are **opt-in**. Defaults work everywhere.
 
 ---
 
-## 9. Constraints & Guardrails
+## 9. V3: Simple Log API Architecture
+
+### 9.1 `log()` Function Design
+
+The V3 `log()` API provides a zero-friction entry point that automatically manages flows behind the scenes.
+
+**Core Concept**: Instead of requiring explicit flow creation, `log()` maintains an **implicit active flow** that auto-completes after idle timeout.
+
+```typescript
+// Simple usage — no flow setup needed
+log('User created', { email: 'test@example.com' })
+log.warn('Slow query', { duration: 250 })
+log.error('Connection failed', error)
+```
+
+**Behind the Scenes**:
+
+```
+log('message', data)
+  │
+  ▼
+Check: Is there an active implicit flow?
+  │
+  ├─ No → Create implicit flow: createFlow('default', { tags: ['auto'] })
+  │         Start step with message/data
+  │         Start idle timer (100ms)
+  │
+  └─ Yes → Add new step to active flow
+            Reset idle timer
+            If idle timer expires → flow.success() and render
+```
+
+### 9.2 Log Severity Tags
+
+`log()` provides severity methods that auto-tag steps:
+
+| Method | Auto-Tag | Use Case |
+|--------|----------|----------|
+| `log(msg, data)` | None (info) | General logging |
+| `log.info(msg, data)` | `['info']` | Explicit info |
+| `log.warn(msg, data)` | `['warn']` | Warnings |
+| `log.error(msg, data)` | `['error']` | Errors |
+
+These are **metadata tags**, NOT log levels. They don't affect routing or filtering — they're just visual markers in output.
+
+### 9.3 Idle Timer Behavior
+
+- **Default timeout**: 100ms
+- **Configurable via**: `log.setIdleTimeout(ms)`
+- **On timeout**: Calls `flow.success()` if flow is still running, or `flow.fail(error)` if error was logged
+- **On new log**: Resets timer, adds step to active flow
+- **Zero overhead**: Timer only active when implicit flow exists
+
+### 9.4 Implicit Flow Naming
+
+- Default name: `'default'`
+- Customizable: `log.setFlowName('my-flow')`
+- Per-call override: `log('message', { flow: 'custom-name' })`
+
+### 9.5 API Surface
+
+```typescript
+interface LogAPI {
+  // Basic logging
+  (message: string, data?: unknown): void
+  info(message: string, data?: unknown): void
+  warn(message: string, data?: unknown): void
+  error(message: string, error?: unknown): void
+
+  // Configuration
+  setIdleTimeout(ms: number): void
+  setFlowName(name: string): void
+  setDefaultTags(tags: string[]): void
+
+  // Flow access
+  activeFlow(): FlowHandle | null
+  flush(): void  // Force complete current implicit flow
+}
+```
+
+### 9.6 Backward Compatibility
+
+- `createFlow()` continues to work exactly as before
+- `log()` creates **implicit** flows — separate from explicit `createFlow()` calls
+- Both APIs can coexist in same codebase
+- `log()` does NOT interfere with explicit flows
+
+---
+
+## 10. Constraints & Guardrails
 
 | Constraint | Enforcement Mechanism |
 |-----------|----------------------|

@@ -6,6 +6,11 @@
  * @packageDocumentation
  */
 
+// V3: Zero-friction log API
+export { log } from './log'
+export type { LogAPI, LogCallOptions } from './log'
+
+// V1/V2: Explicit flow API
 export {
   createFlow,
   subscribe,
