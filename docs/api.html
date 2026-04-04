@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference — better-logger</title>
+  <meta name="description" content="Complete API reference for better-logger. Core API, flow methods, configuration, transports, and production features.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://0xmilord.github.io/better-logger/api.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <style>
+    :root { --primary: #0366d6; --primary-light: #58a6ff; --dark: #0d1117; --darker: #010409; --card: #161b22; --code-bg: #1e1e1e; --text: #c9d1d9; --text-muted: #8b949e; --border: #30363d; --green: #3fb950; --red: #f85149; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: var(--text); background: var(--dark); }
+    a { color: var(--primary-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+    nav { position: sticky; top: 0; background: rgba(13,17,23,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0.75rem 0; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-weight: 700; font-size: 1.2rem; color: white; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--text-muted); font-size: 0.9rem; }
+    .nav-links a:hover { color: white; text-decoration: none; }
+    @media (max-width: 700px) { .nav-links { display: none; } }
+    h1 { font-size: 2.5rem; color: white; margin-bottom: 1rem; }
+    h2 { font-size: 1.8rem; color: white; margin: 2.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { color: var(--primary-light); margin: 1.5rem 0 0.75rem; }
+    p { color: var(--text-muted); margin-bottom: 1rem; }
+    pre { background: var(--code-bg); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.9rem; margin: 1rem 0; }
+    code { font-family: 'Fira Code', monospace; }
+    .code-header { background: #2d2d2d; padding: 0.5rem 1rem; border-radius: 6px 6px 0 0; font-size: 0.8rem; color: var(--text-muted); border: 1px solid var(--border); border-bottom: none; }
+    .code-header + pre { border-radius: 0 0 6px 6px; margin-top: 0; }
+    .tip { background: #1a2332; border-left: 4px solid var(--primary); padding: 1rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0; }
+    .tip p { color: var(--text); margin: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--primary-light); }
+    td { color: var(--text-muted); }
+    footer { text-align: center; padding: 3rem 0; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 4rem; }
+    .btn { display: inline-block; background: var(--primary); color: white; padding: 0.6rem 1.5rem; border-radius: 6px; font-weight: 600; }
+    .btn:hover { background: #0256c7; text-decoration: none; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--border); }
+    .nav-back { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; display: inline-block; }
+    .nav-back:hover { color: white; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">🚀 better-logger</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="api.html" style="color:white">API Reference</a>
+        <a href="frameworks.html">Frameworks</a>
+        <a href="transports.html">Transports</a>
+        <a href="migrate-console.html">Migration</a>
+        <a href="https://github.com/0xmilord/better-logger">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <a href="index.html" class="nav-back">← Back to Home</a>
+
+    <h1>API Reference</h1>
+    <p>Complete reference for all better-logger APIs. Everything you need to use better-logger effectively.</p>
+
+    <h2>Core API</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Signature</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>better.log()</code></td>
+          <td><code>(msg: string, data?: unknown) => void</code></td>
+          <td>Drop-in replacement for <code>console.log()</code>. Creates implicit flow and auto-groups rapid calls.</td>
+        </tr>
+        <tr>
+          <td><code>better.log.info()</code></td>
+          <td><code>(msg: string, data?: unknown) => void</code></td>
+          <td>Info-level logging. Same as <code>better.log()</code> but explicitly tagged.</td>
+        </tr>
+        <tr>
+          <td><code>better.log.warn()</code></td>
+          <td><code>(msg: string, data?: unknown) => void</code></td>
+          <td>Warning logging. Auto-tags flow with <code>[warn]</code> severity tag.</td>
+        </tr>
+        <tr>
+          <td><code>better.log.error()</code></td>
+          <td><code>(msg: string, error?: unknown) => void</code></td>
+          <td>Error logging. Auto-tags flow with <code>[error]</code> and fails the flow.</td>
+        </tr>
+        <tr>
+          <td><code>better.flow()</code></td>
+          <td><code>(name: string, options?: BetterFlowOptions) => FlowHandle</code></td>
+          <td>Create explicit flow for structured logging.</td>
+        </tr>
+        <tr>
+          <td><code>better.setEnabled()</code></td>
+          <td><code>(enabled: boolean) => void</code></td>
+          <td>Globally enable/disable all logging.</td>
+        </tr>
+        <tr>
+          <td><code>better.isEnabled()</code></td>
+          <td><code>() => boolean</code></td>
+          <td>Check if logging is enabled.</td>
+        </tr>
+        <tr>
+          <td><code>better.subscribe()</code></td>
+          <td><code>(fn: FlowListener) => () => void</code></td>
+          <td>Register listener for flow completion events. Returns unsubscribe function.</td>
+        </tr>
+        <tr>
+          <td><code>better.toJSON()</code></td>
+          <td><code>(flow: FlowHandle) => string</code></td>
+          <td>Export flow as versioned JSON string.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Flow Methods</h2>
+    <p>Methods available on <code>FlowHandle</code> returned by <code>better.flow()</code>.</p>
+
+    <h3>Steps</h3>
+    <pre><code>// Create a step with optional data
+const step = flow.step('step-name', { key: 'value' })
+
+// Mark step as successful
+step.success()
+
+// Mark step as failed
+step.fail(new Error('something went wrong'))
+
+// Async step with auto-complete
+const result = await flow.run('async-step', async () => {
+  return await someAsyncOperation()
+})</code></pre>
+
+    <h3>Context</h3>
+    <pre><code>// Set shared context (merged with existing)
+flow.setContext({ userId: 'abc', requestId: 'xyz' })
+
+// Get current context copy
+const ctx = flow.getContext() // { userId: 'abc', requestId: 'xyz' }</code></pre>
+
+    <h3>Child Flows</h3>
+    <pre><code>// Create nested child flow
+const childFlow = flow.child('sub-process')
+childFlow.setContext({ sharedKey: 'value' }) // Inherits parent context
+
+childFlow.step('child-step').success()
+childFlow.success()</code></pre>
+
+    <h3>Tags</h3>
+    <pre><code>// Add tags to flow
+flow.tag('auth')
+flow.tag('api')
+
+// Or at creation time
+const flow = better.flow('checkout', { tags: ['payment', 'ecommerce'] })</code></pre>
+
+    <h3>Completion</h3>
+    <pre><code>// Complete flow successfully
+flow.success()
+
+// Fail flow with error
+flow.fail(new Error('something went wrong'))</code></pre>
+
+    <h2>BetterFlowOptions</h2>
+    <table>
+      <thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Enable/disable this flow. If <code>false</code>, returns NOOP_FLOW.</td></tr>
+        <tr><td><code>tags</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>Indexing labels for grouping/filtering.</td></tr>
+        <tr><td><code>maxSteps</code></td><td><code>number</code></td><td><code>undefined</code></td><td>Safety limit for step count. Excess steps return NOOP_STEP.</td></tr>
+        <tr><td><code>sample</code></td><td><code>number</code></td><td><code>1.0</code></td><td>Sampling rate (0.0 to 1.0). <code>0</code> = no flows, <code>1.0</code> = all flows.</td></tr>
+        <tr><td><code>initialContext</code></td><td><code>Record&lt;string, unknown&gt;</code></td><td><code>{}</code></td><td>Initial context to seed the flow with.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Configuration Methods</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>better.setIdleTimeout(ms)</code></td><td><code>100</code></td><td>Auto-complete timeout for implicit flows (ms).</td></tr>
+        <tr><td><code>better.setFlowName(name)</code></td><td><code>'default'</code></td><td>Default flow name for implicit flows.</td></tr>
+        <tr><td><code>better.setDefaultTags(tags)</code></td><td><code>[]</code></td><td>Tags applied to all implicit flows.</td></tr>
+        <tr><td><code>better.log.flush()</code></td><td>—</td><td>Force complete current implicit flow.</td></tr>
+        <tr><td><code>better.log.activeFlow()</code></td><td>—</td><td>Get current implicit flow handle or null.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Transport Methods</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Signature</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>better.log.toFile()</code></td><td><code>(path: string, opts?: { append?: boolean }) => void</code></td><td>Write logs to file (zero-dep).</td></tr>
+        <tr><td><code>better.log.toStream()</code></td><td><code>(stream: NodeJS.WriteStream) => void</code></td><td>Write logs to any writable stream.</td></tr>
+        <tr><td><code>better.log.toHttp()</code></td><td><code>(url: string, opts?: { method?: string; headers? }) => void</code></td><td>POST logs to HTTP endpoint.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Production Features</h2>
+    <h3>PII Redaction</h3>
+    <pre><code>// Redact specific fields from all log data
+better.log.redact(['password', 'ssn', 'creditCard'])
+
+// Clear redaction
+better.log.redact([])</code></pre>
+
+    <h3>Async Logging</h3>
+    <pre><code>// Enable non-blocking buffered mode
+better.log.async(true)
+
+// Logs are buffered
+better.log('msg1')
+better.log('msg2')
+better.log('msg3')
+
+// Force flush
+better.log.flush()
+
+// Disable async mode (auto-flushes remaining)
+better.log.async(false)</code></pre>
+
+    <h3>Silent Mode</h3>
+    <pre><code>// Global disable
+better.setEnabled(false)
+
+// Per-flow silent
+const flow = better.flow('health-check', { enabled: false })</code></pre>
+
+    <div class="tip">
+      <p><strong>💡 Tip:</strong> All deprecated exports (like <code>createFlow</code>, <code>subscribe</code>, <code>toJSON</code>) still work for backward compatibility. Use the unified <code>better.*</code> API for new code.</p>
+    </div>
+
+    <footer>
+      <p>Built by <a href="https://github.com/0xmilord">@0xmilord</a> · MIT License · <a href="index.html">Home</a></p>
+    </footer>
+  </div>
+</body>
+</html>

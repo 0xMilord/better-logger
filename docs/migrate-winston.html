@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Migrate from Winston — better-logger</title>
+  <meta name="description" content="Migrate from Winston to better-logger in 20 minutes. Step-by-step guide.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://0xmilord.github.io/better-logger/migrate-winston.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <style>
+    :root { --primary: #0366d6; --primary-light: #58a6ff; --dark: #0d1117; --darker: #010409; --card: #161b22; --code-bg: #1e1e1e; --text: #c9d1d9; --text-muted: #8b949e; --border: #30363d; --green: #3fb950; --red: #f85149; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: var(--text); background: var(--dark); }
+    a { color: var(--primary-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+    nav { position: sticky; top: 0; background: rgba(13,17,23,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0.75rem 0; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-weight: 700; font-size: 1.2rem; color: white; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--text-muted); font-size: 0.9rem; }
+    .nav-links a:hover { color: white; text-decoration: none; }
+    @media (max-width: 700px) { .nav-links { display: none; } }
+    h1 { font-size: 2.5rem; color: white; margin-bottom: 1rem; }
+    h2 { font-size: 1.8rem; color: white; margin: 2.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { color: var(--primary-light); margin: 1.5rem 0 0.75rem; }
+    p { color: var(--text-muted); margin-bottom: 1rem; }
+    pre { background: var(--code-bg); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.9rem; margin: 1rem 0; }
+    code { font-family: 'Fira Code', monospace; }
+    .code-header { background: #2d2d2d; padding: 0.5rem 1rem; border-radius: 6px 6px 0 0; font-size: 0.8rem; color: var(--text-muted); border: 1px solid var(--border); border-bottom: none; }
+    .code-header + pre { border-radius: 0 0 6px 6px; margin-top: 0; }
+    .tip { background: #1a2332; border-left: 4px solid var(--primary); padding: 1rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0; }
+    .tip p { color: var(--text); margin: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--primary-light); }
+    td { color: var(--text-muted); }
+    footer { text-align: center; padding: 3rem 0; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 4rem; }
+    .btn { display: inline-block; background: var(--primary); color: white; padding: 0.6rem 1.5rem; border-radius: 6px; font-weight: 600; }
+    .btn:hover { background: #0256c7; text-decoration: none; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--border); }
+    .nav-back { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; display: inline-block; }
+    .nav-back:hover { color: white; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">🚀 better-logger</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="api.html">API Reference</a>
+        <a href="frameworks.html">Frameworks</a>
+        <a href="transports.html">Transports</a>
+        <a href="migrate-console.html">Migration</a>
+        <a href="https://github.com/0xmilord/better-logger">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <a href="index.html" class="nav-back">← Back to Home</a>
+
+    <h1>Migrate from Winston</h1>
+    <p>Replace Winston with better-logger in ~20 minutes. 20x fewer dependencies. 26x smaller bundle.</p>
+
+    <h2>Why Migrate?</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>Winston</th><th>better-logger</th></tr></thead>
+      <tbody>
+        <tr><td>Dependencies</td><td>20+</td><td><strong>0</strong></td></tr>
+        <tr><td>Bundle size</td><td>100KB</td><td><strong>3.8KB</strong></td></tr>
+        <tr><td>Auto-flow grouping</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Automatic timing</td><td>Manual</td><td>✅</td></tr>
+        <tr><td>Hierarchical output</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Browser support</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Zero config</td><td>❌</td><td>✅</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Step 1: Install</h2>
+    <pre><code>npm uninstall winston
+npm install @better-logger/core</code></pre>
+
+    <h2>Step 2: Replace Logger Instance</h2>
+    <div class="code-header">Before (Winston)</div>
+    <pre><code>import winston from 'winston'
+
+const logger = winston.createLogger({
+  level: 'info',
+  format: winston.format.json(),
+  transports: [
+    new winston.transports.File({ filename: 'error.log', level: 'error' }),
+    new winston.transports.File({ filename: 'combined.log' })
+  ]
+})</code></pre>
+    <div class="code-header">After (better-logger)</div>
+    <pre><code>import { better } from '@better-logger/core'
+
+// Zero configuration needed
+better.log.toFile('error.log', { append: true })
+better.log.toFile('combined.log', { append: true })</code></pre>
+
+    <h2>Step 3: Replace Logging Calls</h2>
+    <div class="code-header">Before</div>
+    <pre><code>logger.info('User created', { email: user.email })
+logger.warn('Slow query', { duration: 250 })
+logger.error('Payment failed', error)</code></pre>
+    <div class="code-header">After</div>
+    <pre><code>better.log.info('User created', { email: user.email })
+better.log.warn('Slow query', { duration: 250 })
+better.log.error('Payment failed', error)</code></pre>
+
+    <h2>Step 4: Replace Transports</h2>
+    <div class="code-header">Before</div>
+    <pre><code>const logger = winston.createLogger({
+  transports: [
+    new winston.transports.Console(),
+    new winston.transports.File({ filename: 'app.log' }),
+    new winston.transports.Http({ url: 'https://logs.example.com' })
+  ]
+})</code></pre>
+    <div class="code-header">After</div>
+    <pre><code>better.log.toFile('app.log', { append: true })
+better.log.toHttp('https://logs.example.com')</code></pre>
+
+    <h2>Step 5: Replace Formats</h2>
+    <div class="code-header">Before</div>
+    <pre><code>const logger = winston.createLogger({
+  format: winston.format.combine(
+    winston.format.timestamp(),
+    winston.format.json()
+  )
+})</code></pre>
+    <div class="code-header">After</div>
+    <pre><code>// Auto-formatted with timing and structure
+// No format configuration needed</code></pre>
+
+    <h2>Step 6: Express Integration</h2>
+    <div class="code-header">Before</div>
+    <pre><code>const expressWinston = require('express-winston')
+app.use(expressWinston.logger({
+  winstonInstance: logger
+}))</code></pre>
+    <div class="code-header">After</div>
+    <pre><code>const { betterLogger } = require('@better-logger/express')
+app.use(betterLogger())</code></pre>
+
+    <h2>Quick Reference</h2>
+    <table>
+      <thead><tr><th>Winston</th><th>better-logger</th></tr></thead>
+      <tbody>
+        <tr><td><code>logger.info(msg, meta)</code></td><td><code>better.log.info(msg, meta)</code></td></tr>
+        <tr><td><code>logger.warn(msg, meta)</code></td><td><code>better.log.warn(msg, meta)</code></td></tr>
+        <tr><td><code>logger.error(msg, meta)</code></td><td><code>better.log.error(msg, meta)</code></td></tr>
+        <tr><td><code>winston.transports.File</code></td><td><code>better.log.toFile()</code></td></tr>
+        <tr><td><code>winston.transports.Http</code></td><td><code>better.log.toHttp()</code></td></tr>
+        <tr><td><code>winston.format.*</code></td><td>Auto-formatted</td></tr>
+        <tr><td><code>winston.createLogger()</code></td><td>Zero config</td></tr>
+      </tbody>
+    </table>
+
+    <div class="tip">
+      <p><strong>💡 Tip:</strong> Winston requires complex configuration. better-logger works immediately with zero config. Add transports only when needed.</p>
+    </div>
+
+    <h2>See Also</h2>
+    <p>
+      <a href="migrate-pino.html" class="btn">Migrate from Pino →</a>
+      <a href="migrate-console.html" class="btn btn-outline">Migrate from console.log →</a>
+    </p>
+
+    <footer>
+      <p>Built by <a href="https://github.com/0xmilord">@0xmilord</a> · MIT License · <a href="index.html">Home</a></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Framework Integrations — better-logger</title>
+  <meta name="description" content="Official integrations for Express, Fastify, Next.js, React, and CLI tools. Auto-instrument your app with zero configuration.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://0xmilord.github.io/better-logger/frameworks.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <style>
+    :root { --primary: #0366d6; --primary-light: #58a6ff; --dark: #0d1117; --darker: #010409; --card: #161b22; --code-bg: #1e1e1e; --text: #c9d1d9; --text-muted: #8b949e; --border: #30363d; --green: #3fb950; --red: #f85149; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: var(--text); background: var(--dark); }
+    a { color: var(--primary-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+    nav { position: sticky; top: 0; background: rgba(13,17,23,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0.75rem 0; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-weight: 700; font-size: 1.2rem; color: white; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--text-muted); font-size: 0.9rem; }
+    .nav-links a:hover { color: white; text-decoration: none; }
+    @media (max-width: 700px) { .nav-links { display: none; } }
+    h1 { font-size: 2.5rem; color: white; margin-bottom: 1rem; }
+    h2 { font-size: 1.8rem; color: white; margin: 2.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { color: var(--primary-light); margin: 1.5rem 0 0.75rem; }
+    p { color: var(--text-muted); margin-bottom: 1rem; }
+    pre { background: var(--code-bg); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.9rem; margin: 1rem 0; }
+    code { font-family: 'Fira Code', monospace; }
+    .code-header { background: #2d2d2d; padding: 0.5rem 1rem; border-radius: 6px 6px 0 0; font-size: 0.8rem; color: var(--text-muted); border: 1px solid var(--border); border-bottom: none; }
+    .code-header + pre { border-radius: 0 0 6px 6px; margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--primary-light); }
+    td { color: var(--text-muted); }
+    .integration { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin: 2rem 0; }
+    .integration h3 { margin-top: 0; }
+    footer { text-align: center; padding: 3rem 0; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 4rem; }
+    .btn { display: inline-block; background: var(--primary); color: white; padding: 0.6rem 1.5rem; border-radius: 6px; font-weight: 600; }
+    .btn:hover { background: #0256c7; text-decoration: none; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--border); }
+    .nav-back { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; display: inline-block; }
+    .nav-back:hover { color: white; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">🚀 better-logger</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="api.html">API Reference</a>
+        <a href="frameworks.html" style="color:white">Frameworks</a>
+        <a href="transports.html">Transports</a>
+        <a href="migrate-console.html">Migration</a>
+        <a href="https://github.com/0xmilord/better-logger">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <a href="index.html" class="nav-back">← Back to Home</a>
+
+    <h1>Framework Integrations</h1>
+    <p>Official integrations for popular frameworks. Auto-instrument your app with zero configuration.</p>
+
+    <div class="integration">
+      <h3>🟢 Express.js</h3>
+      <p>Auto-log every request with timing, status codes, and structured errors.</p>
+      <pre><code>const express = require('express')
+const { betterLogger, betterErrorHandler } = require('@better-logger/express')
+
+const app = express()
+app.use(betterLogger({
+  logBody: false,        // Log request body (default: false)
+  logHeaders: false,     // Log request headers (default: false)
+  redactFields: ['password', 'authorization', 'cookie'] // Auto-redact
+}))
+app.use(betterErrorHandler)
+
+// Each request is automatically logged
+app.post('/api/users', async (req, res) => {
+  const user = await createUser(req.body)
+  res.json(user)
+})</code></pre>
+      <p><strong>Output:</strong></p>
+      <pre><code>POST /api/users 201
+  → POST /api/users
+    data: { method: "POST", url: "/api/users" }
+  ✓ POST /api/users (45ms)
+  → POST /api/users 201
+    data: { statusCode: 201, duration: 45 }
+  ✓ POST /api/users 201 (45ms)</code></pre>
+    </div>
+
+    <div class="integration">
+      <h3>🟣 Fastify</h3>
+      <p>Register as a Fastify plugin. Auto-logs requests and responses.</p>
+      <pre><code>const fastify = require('fastify')()
+
+await fastify.register(require('@better-logger/fastify'), {
+  logBody: false,
+  logHeaders: false,
+  redactFields: ['password', 'authorization']
+})
+
+fastify.post('/api/users', async (request, reply) => {
+  // Auto-logged
+  return { status: 'ok' }
+})</code></pre>
+    </div>
+
+    <div class="integration">
+      <h3>▲ Next.js</h3>
+      <p>Wrap your Next.js config for auto-instrumentation of API routes.</p>
+      <pre><code>// next.config.js
+const withBetter = require('@better-logger/nextjs')
+module.exports = withBetter({
+  // your existing config
+})
+
+// pages/api/users.js
+import { withBetterLoggerAPI } from '@better-logger/nextjs'
+
+export default withBetterLoggerAPI(async (req, res) => {
+  // Auto-logged with timing
+  const user = await createUser(req.body)
+  res.json(user)
+})</code></pre>
+    </div>
+
+    <div class="integration">
+      <h3>⚛️ React</h3>
+      <p>Hooks for component lifecycle logging and error boundaries.</p>
+      <pre><code>import {
+  useComponentLogger,
+  useAsyncLogger,
+  useRenderLogger,
+  useStateLogger,
+  BetterErrorBoundary
+} from '@better-logger/react'
+
+function UserProfile({ userId }) {
+  // Auto-log mount/unmount
+  const logger = useComponentLogger('UserProfile')
+
+  // Auto-log async operations
+  const fetchData = useAsyncLogger('fetch-user')
+
+  // Log renders
+  useRenderLogger('UserProfile')
+
+  useEffect(() => {
+    logger.mount({ userId })
+    return () => logger.unmount({ userId })
+  }, [userId])
+
+  const loadUser = () => fetchData(() => api.getUser(userId))
+}
+
+// Wrap your app
+&lt;BetterErrorBoundary&gt;
+  &lt;App /&gt;
+&lt;/BetterErrorBoundary&gt;</code></pre>
+    </div>
+
+    <div class="integration">
+      <h3>💻 CLI Tools</h3>
+      <p>Helpers for building CLI apps with progress bars, tables, and command flows.</p>
+      <pre><code>const { command, step, progress, table, timer, formatDuration } = require('@better-logger/cli')
+
+await command('build', async () => {
+  await step('compile', async () => { /* ... */ })
+  await step('bundle', async () => { /* ... */ })
+  progress(50, 100, 'bundling...')
+})
+
+// Table output
+table([['Name', 'Size'], ['app.js', '42KB']], ['Name', 'Size'])
+
+// Timer
+const elapsed = timer()
+// ... do work ...
+console.log(formatDuration(elapsed())) // "2.3s"</code></pre>
+    </div>
+
+    <h2>Available Packages</h2>
+    <table>
+      <thead><tr><th>Package</th><th>Install</th><th>Framework</th></tr></thead>
+      <tbody>
+        <tr><td><code>@better-logger/core</code></td><td><code>npm i @better-logger/core</code></td><td>Core library</td></tr>
+        <tr><td><code>@better-logger/express</code></td><td><code>npm i @better-logger/express</code></td><td>Express.js</td></tr>
+        <tr><td><code>@better-logger/fastify</code></td><td><code>npm i @better-logger/fastify</code></td><td>Fastify</td></tr>
+        <tr><td><code>@better-logger/nextjs</code></td><td><code>npm i @better-logger/nextjs</code></td><td>Next.js</td></tr>
+        <tr><td><code>@better-logger/react</code></td><td><code>npm i @better-logger/react</code></td><td>React</td></tr>
+        <tr><td><code>@better-logger/cli</code></td><td><code>npm i @better-logger/cli</code></td><td>CLI tools</td></tr>
+        <tr><td><code>eslint-plugin-better-logger</code></td><td><code>npm i -D eslint-plugin-better-logger</code></td><td>ESLint</td></tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <p>Built by <a href="https://github.com/0xmilord">@0xmilord</a> · MIT License · <a href="index.html">Home</a></p>
+    </footer>
+  </div>
+</body>
+</html>

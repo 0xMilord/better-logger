@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transports — better-logger</title>
+  <meta name="description" content="Write logs to files, streams, and HTTP endpoints. Zero external dependencies.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://0xmilord.github.io/better-logger/transports.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <style>
+    :root { --primary: #0366d6; --primary-light: #58a6ff; --dark: #0d1117; --darker: #010409; --card: #161b22; --code-bg: #1e1e1e; --text: #c9d1d9; --text-muted: #8b949e; --border: #30363d; --green: #3fb950; --red: #f85149; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: var(--text); background: var(--dark); }
+    a { color: var(--primary-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+    nav { position: sticky; top: 0; background: rgba(13,17,23,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0.75rem 0; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { font-weight: 700; font-size: 1.2rem; color: white; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--text-muted); font-size: 0.9rem; }
+    .nav-links a:hover { color: white; text-decoration: none; }
+    @media (max-width: 700px) { .nav-links { display: none; } }
+    h1 { font-size: 2.5rem; color: white; margin-bottom: 1rem; }
+    h2 { font-size: 1.8rem; color: white; margin: 2.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    h3 { color: var(--primary-light); margin: 1.5rem 0 0.75rem; }
+    p { color: var(--text-muted); margin-bottom: 1rem; }
+    pre { background: var(--code-bg); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.9rem; margin: 1rem 0; }
+    code { font-family: 'Fira Code', monospace; }
+    .code-header { background: #2d2d2d; padding: 0.5rem 1rem; border-radius: 6px 6px 0 0; font-size: 0.8rem; color: var(--text-muted); border: 1px solid var(--border); border-bottom: none; }
+    .code-header + pre { border-radius: 0 0 6px 6px; margin-top: 0; }
+    .tip { background: #1a2332; border-left: 4px solid var(--primary); padding: 1rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0; }
+    .tip p { color: var(--text); margin: 0; }
+    .warn { background: #2a1f0d; border-left: 4px solid var(--red); padding: 1rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0; }
+    .warn p { color: var(--text); margin: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--primary-light); }
+    td { color: var(--text-muted); }
+    footer { text-align: center; padding: 3rem 0; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 4rem; }
+    .btn { display: inline-block; background: var(--primary); color: white; padding: 0.6rem 1.5rem; border-radius: 6px; font-weight: 600; }
+    .btn:hover { background: #0256c7; text-decoration: none; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--border); }
+    .nav-back { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; display: inline-block; }
+    .nav-back:hover { color: white; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">🚀 better-logger</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="api.html">API Reference</a>
+        <a href="frameworks.html">Frameworks</a>
+        <a href="transports.html" style="color:white">Transports</a>
+        <a href="migrate-console.html">Migration</a>
+        <a href="https://github.com/0xmilord/better-logger">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <a href="index.html" class="nav-back">← Back to Home</a>
+
+    <h1>Transports</h1>
+    <p>Write logs anywhere — files, streams, HTTP endpoints. Zero external dependencies.</p>
+
+    <h2>File Transport</h2>
+    <p>Write logs to a local file. Uses Node.js <code>fs</code> directly — no external packages.</p>
+    <pre><code>// Append mode (default)
+better.log.toFile('app.log')
+
+// Overwrite mode
+better.log.toFile('app.log', { append: false })
+
+// Multiple files
+better.log.toFile('app.log')
+better.log.toFile('error.log')</code></pre>
+    <div class="warn">
+      <p><strong>⚠️ Browser Note:</strong> File transport is silently ignored in browsers (fs unavailable).</p>
+    </div>
+
+    <h2>Stream Transport</h2>
+    <p>Write logs to any writable stream. Useful for custom destinations.</p>
+    <pre><code>// stdout/stderr
+better.log.toStream(process.stdout)
+
+// File stream
+const fs = require('fs')
+const stream = fs.createWriteStream('logs.json')
+better.log.toStream(stream)
+
+// Custom writable
+const { Writable } = require('stream')
+const myStream = new Writable({
+  write(chunk, encoding, callback) {
+    const log = JSON.parse(chunk)
+    // Custom processing
+    callback()
+  }
+})
+better.log.toStream(myStream)</code></pre>
+
+    <h2>HTTP Transport</h2>
+    <p>POST logs to a remote HTTP endpoint. Useful for log aggregation services.</p>
+    <pre><code>// Basic usage
+better.log.toHttp('https://api.example.com/logs')
+
+// With custom headers
+better.log.toHttp('https://api.example.com/logs', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer your-token',
+    'Content-Type': 'application/json'
+  }
+})
+
+// Multiple endpoints
+better.log.toHttp('https://logs1.example.com')
+better.log.toHttp('https://logs2.example.com')</code></pre>
+
+    <h2>Multiple Transports</h2>
+    <p>Combine multiple transports. Each log goes to all destinations.</p>
+    <pre><code>// All logs go to file AND HTTP
+better.log.toFile('app.log')
+better.log.toHttp('https://api.example.com/logs')
+
+// All logs go to stdout AND file
+better.log.toStream(process.stdout)
+better.log.toFile('app.log')</code></pre>
+
+    <h2>Production Features</h2>
+
+    <h3>PII Redaction</h3>
+    <p>Automatically strip sensitive fields from all log output.</p>
+    <pre><code>// Redact fields
+better.log.redact(['password', 'ssn', 'creditCard', 'authorization'])
+
+// Logs with redaction
+better.log('User login', { username: 'alice', password: 'secret123' })
+// Output: { username: "alice", password: "[REDACTED]" }
+
+// Clear redaction
+better.log.redact([])</code></pre>
+
+    <h3>Async Logging</h3>
+    <p>Non-blocking buffered mode for high-throughput scenarios.</p>
+    <pre><code>// Enable async mode
+better.log.async(true)
+
+// All logs are buffered
+better.log('msg1')
+better.log('msg2')
+better.log('msg3')
+
+// Force flush
+better.log.flush()
+
+// Disable (auto-flushes remaining)
+better.log.async(false)</code></pre>
+
+    <h2>Comparison with Pino/Winston</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>better-logger</th><th>Pino</th><th>Winston</th></tr></thead>
+      <tbody>
+        <tr><td>File transport</td><td>✅ (zero-dep)</td><td>✅ (pino/file)</td><td>✅</td></tr>
+        <tr><td>Stream transport</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>HTTP transport</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>PII redaction</td><td>✅</td><td>✅ (redact)</td><td>✅ (format)</td></tr>
+        <tr><td>Async mode</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Dependencies</td><td><strong>0</strong></td><td>8+</td><td>20+</td></tr>
+        <tr><td>Bundle size</td><td><strong>3.8KB</strong></td><td>30KB</td><td>100KB</td></tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <p>Built by <a href="https://github.com/0xmilord">@0xmilord</a> · MIT License · <a href="index.html">Home</a></p>
+    </footer>
+  </div>
+</body>
+</html>

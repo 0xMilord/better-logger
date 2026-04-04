@@ -236,6 +236,7 @@ See [Migration Guides](docs/MIGRATE-FROM-PINO.md), [docs/MIGRATE-FROM-WINSTON.md
 | `packages/fastify/` | Fastify plugin |
 | `packages/nextjs/` | Next.js plugin |
 | `packages/react/` | React hooks |
+| `packages/angular/` | Angular service, interceptor, error handler |
 | `packages/cli/` | CLI helpers |
 | `packages/eslint-plugin/` | ESLint rules |
 | `packages/vscode/` | VS Code snippets |

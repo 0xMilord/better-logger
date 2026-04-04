@@ -15,11 +15,14 @@
 | File/Stream/HTTP transports | V4 | ✅ Shipped |
 | PII redaction | V4 | ✅ Shipped |
 | Async logging | V4 | ✅ Shipped |
-| Express/Fastify/Next.js/React/CLI | V4 | ✅ Shipped |
+| Express/Fastify/Next.js/React/Angular/CLI | V4 | ✅ Shipped |
 | ESLint plugin | V4 | ✅ Shipped |
 | VS Code extension | V4 | ✅ Shipped |
 | Browser testing | V4 | ✅ Shipped |
 | 280 tests, 96% coverage | V4 | ✅ Shipped |
+| GitHub Pages docs site | V4 | ✅ Shipped |
+| Multi-page documentation | V4 | ✅ Shipped |
+| Migration guides (console.log, Pino, Winston) | V4 | ✅ Shipped |
 
 ---
 
@@ -347,6 +350,51 @@ app.use(betterErrorHandler)
 - `subscribe()` → use `better.subscribe()`
 - `toJSON()` → use `better.toJSON()`
 - `setEnabled()` → use `better.setEnabled()`
+
+---
+
+### F-048: Angular Integration
+
+| Attribute | Value |
+|-----------|-------|
+| Priority | P1 |
+| Status | Shipped |
+| Version | V4 |
+
+**Description**: Angular integration with service, HTTP interceptor, and error handler.
+
+**Package**: `packages/angular/index.js`
+
+**Features**:
+- `BetterLoggerService` — Injectable service with component-named logging
+- `BetterLoggerInterceptor` — HTTP interceptor for auto-logging requests
+- `BetterLoggerErrorHandler` — Global error handler integration
+- `BetterLoggerModule.forRoot()` — Module configuration factory
+- `provideBetterLogger(componentName)` — Factory for component-scoped logger
+
+**Usage**:
+```typescript
+// app.module.ts
+import { BetterLoggerModule } from '@better-logger/angular'
+
+@NgModule({
+  imports: [BetterLoggerModule.forRoot({ redactFields: ['password'] })],
+  providers: [{
+    provide: HTTP_INTERCEPTORS,
+    useClass: BetterLoggerInterceptor,
+    multi: true
+  }, {
+    provide: ErrorHandler,
+    useClass: BetterLoggerErrorHandler
+  }]
+})
+export class AppModule {}
+
+// component.ts
+constructor(private logger: BetterLoggerService) {}
+this.logger.log('Component initialized')
+await this.logger.async('fetch-data', () => api.getData())
+```
 
 ---
 

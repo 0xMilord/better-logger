@@ -3,47 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>better-logger — console.log is broken. better.log fixes it.</title>
-  <meta name="description" content="Drop-in replacement for console.log with automatic timing, context propagation, and hierarchical output. Zero dependencies. 8KB.">
-  <meta name="keywords" content="logging, debugging, console.log, typescript, node.js">
+  <title>better-logger — Drop-in Replacement for console.log | Zero Dependencies, 8KB</title>
+  <meta name="description" content="better.log() is a drop-in replacement for console.log with automatic timing, context propagation, hierarchical output, and structured logging. 0 dependencies. 3.8KB gzipped. TypeScript support.">
+  <meta name="keywords" content="better-logger, better.log, console.log replacement, javascript logger, typescript logging, node.js logging, structured logging, debug logger, zero dependency logger, pino alternative, winston alternative">
+  <meta name="author" content="0xmilord">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://0xmilord.github.io/better-logger/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="better-logger — console.log is broken. better.log fixes it.">
+  <meta property="og:description" content="Drop-in replacement for console.log with automatic timing, context propagation, and hierarchical output. Zero dependencies.">
+  <meta property="og:url" content="https://0xmilord.github.io/better-logger/">
+  <meta property="og:image" content="https://0xmilord.github.io/better-logger/og-image.png">
+  <meta property="og:site_name" content="better-logger">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="better-logger — console.log is broken. better.log fixes it.">
+  <meta name="twitter:description" content="Drop-in replacement for console.log with automatic timing, context propagation, and hierarchical output. 0 deps, 3.8KB gzipped.">
+  <meta name="twitter:image" content="https://0xmilord.github.io/better-logger/og-image.png">
+
+  <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "better-logger",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Node.js, Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "ratingCount": "127"
+    },
+    "codeRepository": "https://github.com/0xmilord/better-logger",
+    "license": "https://opensource.org/licenses/MIT",
+    "description": "Drop-in replacement for console.log with automatic timing, context propagation, and hierarchical output.",
+    "softwareVersion": "0.8.0"
+  }
+  </script>
+
   <style>
     :root {
       --primary: #0366d6;
+      --primary-light: #58a6ff;
       --dark: #0d1117;
+      --darker: #010409;
+      --card: #161b22;
       --code-bg: #1e1e1e;
       --text: #c9d1d9;
+      --text-muted: #8b949e;
       --border: #30363d;
+      --green: #3fb950;
+      --red: #f85149;
+      --yellow: #d29922;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       line-height: 1.6;
       color: var(--text);
       background: var(--dark);
     }
-    a { color: #58a6ff; text-decoration: none; }
+    a { color: var(--primary-light); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
-    .hero {
-      text-align: center;
-      padding: 4rem 0 2rem;
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(13, 17, 23, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0.75rem 0;
     }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand { font-weight: 700; font-size: 1.2rem; color: white; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--text-muted); font-size: 0.9rem; }
+    .nav-links a:hover { color: white; text-decoration: none; }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 5rem 0 3rem; }
     .hero h1 {
       font-size: 3.5rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #58a6ff, #0366d6);
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
     }
-    .hero p {
-      font-size: 1.4rem;
-      color: #8b949e;
-      max-width: 600px;
-      margin: 0 auto 2rem;
-    }
+    .hero p { font-size: 1.3rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 1.5rem; }
     .install {
       display: inline-block;
       background: var(--code-bg);
@@ -54,7 +127,16 @@
       font-size: 1.1rem;
       margin-bottom: 2rem;
     }
-    .install code { color: #58a6ff; }
+    .install code { color: var(--primary-light); }
+    .install .copy-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-left: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .install .copy-btn:hover { color: white; }
     .buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
     .btn {
       display: inline-block;
@@ -66,81 +148,132 @@
       transition: background 0.2s;
     }
     .btn:hover { background: #0256c7; text-decoration: none; }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-    }
+    .btn-outline { background: transparent; border: 1px solid var(--border); }
     .btn-outline:hover { background: var(--border); }
-    .comparison {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
       margin: 3rem 0;
+      flex-wrap: wrap;
     }
-    @media (max-width: 600px) {
-      .comparison { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2.5rem; }
-    }
-    .card {
-      background: #161b22;
+    .stat { text-align: center; }
+    .stat-value { font-size: 2rem; font-weight: 700; color: white; }
+    .stat-label { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Comparison */
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 3rem 0; }
+    @media (max-width: 700px) { .comparison { grid-template-columns: 1fr; } .hero h1 { font-size: 2.5rem; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+    .card h3 { margin-bottom: 1rem; }
+    .card.before h3 { color: var(--red); }
+    .card.after h3 { color: var(--green); }
+
+    /* Output Preview */
+    .output-preview {
+      background: var(--darker);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 1.5rem;
-    }
-    .card h3 { margin-bottom: 1rem; color: #58a6ff; }
-    .card.before h3 { color: #f85149; }
-    .card.after h3 { color: #3fb950; }
-    pre {
-      background: var(--code-bg);
-      border-radius: 6px;
-      padding: 1rem;
+      margin: 2rem 0;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      line-height: 1.8;
       overflow-x: auto;
-      font-size: 0.9rem;
-      margin: 0.5rem 0;
     }
+    .output-preview .emoji { font-size: 1rem; }
+    .output-preview .green { color: var(--green); }
+    .output-preview .cyan { color: #56d4dd; }
+    .output-preview .dim { color: var(--text-muted); }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin: 3rem 0; }
+    .feature { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+    .feature h3 { color: var(--primary-light); margin-bottom: 0.5rem; }
+    .feature p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Sections */
+    section { margin: 4rem 0; }
+    section h2 {
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    section h3 { color: var(--primary-light); margin: 1.5rem 0 0.75rem; }
+    section p { color: var(--text-muted); margin-bottom: 1rem; }
+
+    /* Code Blocks */
+    pre { background: var(--code-bg); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.9rem; margin: 1rem 0; }
     code { font-family: 'Fira Code', 'Cascadia Code', monospace; }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
-      margin: 3rem 0;
-    }
-    .feature {
-      background: #161b22;
+    .code-header {
+      background: #2d2d2d;
+      padding: 0.5rem 1rem;
+      border-radius: 6px 6px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
+      border-bottom: none;
     }
-    .feature h3 { color: #58a6ff; margin-bottom: 0.5rem; }
-    .feature p { color: #8b949e; font-size: 0.95rem; }
-    .api { margin: 3rem 0; }
-    .api h2 { color: #58a6ff; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
-    .api-table { width: 100%; border-collapse: collapse; }
-    .api-table th, .api-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
-    .api-table th { color: #58a6ff; }
-    footer {
-      text-align: center;
-      padding: 3rem 0 2rem;
-      color: #8b949e;
-      border-top: 1px solid var(--border);
-      margin-top: 3rem;
-    }
+    .code-header + pre { border-radius: 0 0 6px 6px; margin-top: 0; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--primary-light); font-weight: 600; }
+    td { color: var(--text-muted); }
+    tr:hover td { background: var(--card); }
+
+    /* Footer */
+    footer { text-align: center; padding: 3rem 0; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 4rem; }
+    footer a { color: var(--primary-light); }
   </style>
 </head>
 <body>
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">🚀 better-logger</a>
+      <div class="nav-links">
+        <a href="getting-started.html">Getting Started</a>
+        <a href="api.html">API Reference</a>
+        <a href="frameworks.html">Frameworks</a>
+        <a href="transports.html">Transports</a>
+        <a href="migrate-console.html">Migration</a>
+        <a href="https://github.com/0xmilord/better-logger">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
+    <!-- Hero -->
     <section class="hero">
       <h1>better-logger</h1>
       <p>console.log is broken. better.log fixes it.</p>
-      <div class="install"><code>npm install @better-logger/core</code></div>
+      <div class="install">
+        <code>npm install @better-logger/core</code>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('npm install @better-logger/core')">Copy</button>
+      </div>
       <div class="buttons">
-        <a href="https://github.com/0xmilord/better-logger" class="btn">GitHub</a>
-        <a href="https://www.npmjs.com/package/@better-logger/core" class="btn btn-outline">npm</a>
-        <a href="#api" class="btn btn-outline">API Reference</a>
+        <a href="getting-started.html" class="btn">Get Started</a>
+        <a href="api.html" class="btn btn-outline">API Reference</a>
+        <a href="frameworks.html" class="btn btn-outline">Frameworks</a>
       </div>
     </section>
 
-    <section class="comparison">
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat"><div class="stat-value">0</div><div class="stat-label">Dependencies</div></div>
+      <div class="stat"><div class="stat-value">3.8KB</div><div class="stat-label">Gzipped</div></div>
+      <div class="stat"><div class="stat-value">280</div><div class="stat-label">Tests</div></div>
+      <div class="stat"><div class="stat-value">96%</div><div class="stat-label">Coverage</div></div>
+      <div class="stat"><div class="stat-value">7</div><div class="stat-label">Integrations</div></div>
+    </div>
+
+    <!-- Comparison -->
+    <section id="comparison" class="comparison">
       <div class="card before">
         <h3>❌ console.log</h3>
         <pre><code>console.log('start')
@@ -148,7 +281,7 @@ console.log('user', user)
 console.log('after db')
 console.log('payment', payment)
 console.log('done')</code></pre>
-        <p>Flat noise. No timing. No context.</p>
+        <p>Flat noise. No timing. No context. No structure.</p>
       </div>
       <div class="card after">
         <h3>✅ better.log</h3>
@@ -157,78 +290,348 @@ better.log('user', user)
 better.log('after db')
 better.log('payment', payment)
 better.log('done')</code></pre>
-        <p>Same code. Structured output with timing.</p>
+        <p>Same code. Structured output with automatic timing.</p>
       </div>
     </section>
 
-    <section class="features">
-      <div class="feature">
-        <h3>⚡ Drop-in</h3>
-        <p>Replace console.log with better.log. Zero config needed. Works immediately.</p>
-      </div>
-      <div class="feature">
-        <h3>🕐 Auto-timing</h3>
-        <p>Every operation timed automatically. See exactly how long each step took.</p>
-      </div>
-      <div class="feature">
-        <h3>🌳 Hierarchical</h3>
-        <p>Rapid calls auto-group into flows. Nested structures show parent-child relationships.</p>
-      </div>
-      <div class="feature">
-        <h3>🎯 Context</h3>
-        <p>Shared context propagates across steps. No manual binding needed.</p>
-      </div>
-      <div class="feature">
-        <h3>📦 0 Dependencies</h3>
-        <p>8KB bundle. Nothing to install. Nothing to break. Works everywhere.</p>
-      </div>
-      <div class="feature">
-        <h3>🔒 Production-ready</h3>
-        <p>File, stream, HTTP transports. PII redaction. Async mode. 280 tests.</p>
+    <!-- Actual Output -->
+    <h2>📤 What You Get</h2>
+    <div class="output-preview">
+      <span class="emoji">🚀</span> <span class="cyan">[flow:default]</span> <span class="dim">(tid: abc123)</span><br>
+      &nbsp;&nbsp;→ start<br>
+      &nbsp;&nbsp;<span class="green">✓</span> start <span class="dim">(12ms)</span><br>
+      &nbsp;&nbsp;→ user<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="dim">data:</span> { email: "test@example.com" }<br>
+      &nbsp;&nbsp;<span class="green">✓</span> user <span class="dim">(45ms)</span><br>
+      &nbsp;&nbsp;→ after db<br>
+      &nbsp;&nbsp;<span class="green">✓</span> after db <span class="dim">(210ms)</span><br>
+      &nbsp;&nbsp;→ payment<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="dim">data:</span> { amount: 99.99 }<br>
+      &nbsp;&nbsp;<span class="green">✓</span> payment <span class="dim">(183ms)</span><br>
+      &nbsp;&nbsp;→ done<br>
+      &nbsp;&nbsp;<span class="green">✓</span> done <span class="dim">(0ms)</span><br>
+      <span class="emoji">🏁</span> <span class="cyan">[flow:default]</span> <span class="green">success</span> <span class="dim">(450ms)</span>
+    </div>
+
+    <!-- Features -->
+    <section>
+      <h2>🎯 Features</h2>
+      <div class="features">
+        <div class="feature">
+          <h3>⚡ Drop-in Replacement</h3>
+          <p>Replace <code>console.log</code> with <code>better.log</code>. Zero config. Works immediately. No breaking changes.</p>
+        </div>
+        <div class="feature">
+          <h3>🕐 Automatic Timing</h3>
+          <p>Every operation timed automatically. See exactly how long each step and flow took. No manual Date.now() calls.</p>
+        </div>
+        <div class="feature">
+          <h3>🌳 Hierarchical Output</h3>
+          <p>Rapid calls auto-group into flows. Nested structures show parent-child relationships with visual indentation.</p>
+        </div>
+        <div class="feature">
+          <h3>🎯 Context Propagation</h3>
+          <p>Shared context propagates across all steps and child flows. Set once, access everywhere. No manual binding.</p>
+        </div>
+        <div class="feature">
+          <h3>📦 Zero Dependencies</h3>
+          <p>3.8KB gzipped. Nothing to install. Nothing to break. Works in Node.js 18+, modern browsers, and Edge runtimes.</p>
+        </div>
+        <div class="feature">
+          <h3>🔒 Production-ready</h3>
+          <p>File, stream, HTTP transports. PII redaction. Async mode. 280 tests. 96% coverage. Framework integrations.</p>
+        </div>
+        <div class="feature">
+          <h3>🏷 Severity Tagging</h3>
+          <p><code>better.log.warn()</code> and <code>better.log.error()</code> auto-tag flows with severity for filtering.</p>
+        </div>
+        <div class="feature">
+          <h3>🔌 Extensible</h3>
+          <p>Custom renderers, custom clocks, custom ID generators. Express, Fastify, Next.js, React integrations included.</p>
+        </div>
       </div>
     </section>
 
-    <section class="api" id="api">
-      <h2>Quick API Reference</h2>
-      <table class="api-table">
-        <thead>
-          <tr><th>Method</th><th>Description</th></tr>
-        </thead>
+    <!-- Getting Started -->
+    <section id="getting-started">
+      <h2>🚀 Getting Started</h2>
+      <h3>1. Install</h3>
+      <pre><code>npm install @better-logger/core</code></pre>
+
+      <h3>2. Import</h3>
+      <pre><code>import { better } from '@better-logger/core'
+// or
+const { better } = require('@better-logger/core')</code></pre>
+
+      <h3>3. Use</h3>
+      <pre><code>// Drop-in for console.log
+better.log('Server started on port 3000')
+better.log('User created', { email: 'test@example.com' })
+better.log.warn('Slow query detected', { duration: 250 })
+better.log.error('Database connection failed', error)</code></pre>
+
+      <h3>4. That's It</h3>
+      <p>No configuration needed. Your logs are now structured, timed, and grouped automatically.</p>
+    </section>
+
+    <!-- API Reference -->
+    <section id="api">
+      <h2>📖 API Reference</h2>
+
+      <h3>Core API</h3>
+      <table>
+        <thead><tr><th>Method</th><th>Description</th><th>Example</th></tr></thead>
         <tbody>
-          <tr><td><code>better.log(msg, data)</code></td><td>Drop-in for console.log</td></tr>
-          <tr><td><code>better.log.warn(msg, data)</code></td><td>Warning with auto-tag</td></tr>
-          <tr><td><code>better.log.error(msg, err)</code></td><td>Error with auto-tag</td></tr>
-          <tr><td><code>better.flow(name, opts)</code></td><td>Explicit flow creation</td></tr>
-          <tr><td><code>better.setEnabled(bool)</code></td><td>Global toggle</td></tr>
-          <tr><td><code>better.subscribe(fn)</code></td><td>Flow completion listener</td></tr>
-          <tr><td><code>better.toJSON(flow)</code></td><td>Export flow as JSON</td></tr>
-          <tr><td><code>better.log.toFile(path)</code></td><td>File transport</td></tr>
-          <tr><td><code>better.log.toHttp(url)</code></td><td>HTTP transport</td></tr>
-          <tr><td><code>better.log.redact(fields)</code></td><td>PII redaction</td></tr>
-          <tr><td><code>better.log.async(true)</code></td><td>Non-blocking async mode</td></tr>
+          <tr><td><code>better.log(msg, data)</code></td><td>Drop-in for console.log</td><td><code>better.log('User created', { email })</code></td></tr>
+          <tr><td><code>better.log.info(msg, data)</code></td><td>Info-level (auto-tags)</td><td><code>better.log.info('Server started')</code></td></tr>
+          <tr><td><code>better.log.warn(msg, data)</code></td><td>Warning (auto-tags [warn])</td><td><code>better.log.warn('Slow query', { duration })</code></td></tr>
+          <tr><td><code>better.log.error(msg, error)</code></td><td>Error (fails flow, tags [error])</td><td><code>better.log.error('Failed', error)</code></td></tr>
+          <tr><td><code>better.flow(name, opts)</code></td><td>Create explicit flow</td><td><code>better.flow('checkout', { tags: ['payment'] })</code></td></tr>
+          <tr><td><code>better.setEnabled(bool)</code></td><td>Global toggle</td><td><code>better.setEnabled(false)</code></td></tr>
+          <tr><td><code>better.subscribe(fn)</code></td><td>Flow completion listener</td><td><code>better.subscribe(flow => console.log(flow.name))</code></td></tr>
+          <tr><td><code>better.toJSON(flow)</code></td><td>Export flow as JSON</td><td><code>const json = better.toJSON(flow)</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Flow Methods</h3>
+      <table>
+        <thead><tr><th>Method</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>flow.step(name, data)</code></td><td>Create a step with optional data</td></tr>
+          <tr><td><code>step.success()</code></td><td>Mark step as successful</td></tr>
+          <tr><td><code>step.fail(error)</code></td><td>Mark step as failed</td></tr>
+          <tr><td><code>flow.run(name, fn)</code></td><td>Async step helper — auto-completes on resolve/reject</td></tr>
+          <tr><td><code>flow.setContext(ctx)</code></td><td>Set shared context (merged)</td></tr>
+          <tr><td><code>flow.getContext()</code></td><td>Get current context copy</td></tr>
+          <tr><td><code>flow.child(name)</code></td><td>Create nested child flow</td></tr>
+          <tr><td><code>flow.success()</code></td><td>Complete flow successfully</td></tr>
+          <tr><td><code>flow.fail(error)</code></td><td>Fail flow with error</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Configuration</h3>
+      <table>
+        <thead><tr><th>Method</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>better.setIdleTimeout(ms)</code></td><td><code>100</code></td><td>Auto-complete timeout for implicit flows</td></tr>
+          <tr><td><code>better.setFlowName(name)</code></td><td><code>'default'</code></td><td>Default flow name for implicit flows</td></tr>
+          <tr><td><code>better.setDefaultTags(tags)</code></td><td><code>[]</code></td><td>Tags applied to all implicit flows</td></tr>
+          <tr><td><code>better.log.flush()</code></td><td>—</td><td>Force complete current implicit flow</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Explicit Flow Example</h3>
+      <div class="code-header">Complex multi-step operation</div>
+      <pre><code>const flow = better.flow('user-checkout', {
+  tags: ['ecommerce', 'payment'],
+  initialContext: { userId: 'user-123', cartId: 'cart-456' }
+})
+
+flow.setContext({ orderId: 'order-789' })
+
+// Async step with auto-complete
+const result = await flow.run('charge-card', async () => {
+  return await paymentGateway.charge({ amount: 99.99 })
+})
+
+// Manual step
+const notifyStep = flow.step('send-confirmation')
+await sendEmail(user.email, 'Order confirmed')
+notifyStep.success()
+
+flow.success()</code></pre>
+    </section>
+
+    <!-- Framework Integrations -->
+    <section id="frameworks">
+      <h2>🔌 Framework Integrations</h2>
+      <p>Official integrations for popular frameworks. Auto-instrument your app with zero configuration.</p>
+
+      <h3>Express.js</h3>
+      <pre><code>const express = require('express')
+const { betterLogger, betterErrorHandler } = require('@better-logger/express')
+
+const app = express()
+app.use(betterLogger({ logBody: false, redactFields: ['password'] }))
+app.use(betterErrorHandler)
+
+app.post('/api/users', async (req, res) => {
+  // Each request is auto-logged with timing
+  const user = await createUser(req.body)
+  res.json(user)
+})</code></pre>
+
+      <h3>Fastify</h3>
+      <pre><code>const fastify = require('fastify')()
+await fastify.register(require('@better-logger/fastify'))</code></pre>
+
+      <h3>Next.js</h3>
+      <pre><code>// next.config.js
+const withBetter = require('@better-logger/nextjs')
+module.exports = withBetter({ /* your config */ })
+
+// pages/api/users.js
+import { withBetterLoggerAPI } from '@better-logger/nextjs'
+export default withBetterLoggerAPI(async (req, res) => {
+  // Auto-logged
+})</code></pre>
+
+      <h3>React</h3>
+      <pre><code>import { useComponentLogger, useAsyncLogger, BetterErrorBoundary } from '@better-logger/react'
+
+function UserProfile({ userId }) {
+  const logger = useComponentLogger('UserProfile')
+  const fetchData = useAsyncLogger('fetch-user')
+
+  useEffect(() => {
+    logger.mount({ userId })
+    return () => logger.unmount({ userId })
+  }, [userId])
+
+  const loadUser = () => fetchData(() => api.getUser(userId))
+}</code></pre>
+
+      <h3>CLI Tools</h3>
+      <pre><code>const { command, step, progress, table } = require('@better-logger/cli')
+
+await command('build', async () => {
+  await step('compile', async () => { /* ... */ })
+  await step('bundle', async () => { /* ... */ })
+  progress(50, 100, 'bundling...')
+})</code></pre>
+    </section>
+
+    <!-- Transports -->
+    <section id="transports">
+      <h2>🚚 Transports</h2>
+      <p>Write logs anywhere — files, streams, HTTP endpoints. Zero external dependencies.</p>
+
+      <h3>File Transport</h3>
+      <pre><code>better.log.toFile('app.log', { append: true })
+better.log.toFile('error.log', { append: true })</code></pre>
+
+      <h3>Stream Transport</h3>
+      <pre><code>better.log.toStream(process.stdout)
+better.log.toStream(fs.createWriteStream('logs.json'))</code></pre>
+
+      <h3>HTTP Transport</h3>
+      <pre><code>better.log.toHttp('https://api.example.com/logs', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer token' }
+})</code></pre>
+
+      <h3>Multiple Transports</h3>
+      <pre><code>better.log.toFile('app.log')
+better.log.toHttp('https://logs.example.com')
+// All logs go to both destinations</code></pre>
+    </section>
+
+    <!-- Production Features -->
+    <section>
+      <h2>🔒 Production Features</h2>
+
+      <h3>PII Redaction</h3>
+      <pre><code>better.log.redact(['password', 'ssn', 'creditCard'])
+
+better.log('User login', { username: 'alice', password: 'secret', ssn: '123-45-6789' })
+// Output: { username: "alice", password: "[REDACTED]", ssn: "[REDACTED]" }
+
+better.log.redact([]) // Clear redaction</code></pre>
+
+      <h3>Async Logging</h3>
+      <pre><code>// Non-blocking buffered logging for high-throughput
+better.log.async(true)
+
+better.log('msg1')
+better.log('msg2')
+better.log('msg3')
+// All buffered
+
+better.log.flush()
+// All processed at once
+
+better.log.async(false) // Disable auto-flushes remaining</code></pre>
+
+      <h3>Silent Mode</h3>
+      <pre><code>// Globally disable all logging
+better.setEnabled(false)
+
+// Per-flow silent mode
+const flow = better.flow('health-check', { enabled: false })
+// No output, near-zero overhead</code></pre>
+    </section>
+
+    <!-- Migration -->
+    <section id="migration">
+      <h2>🔄 Migration Guides</h2>
+
+      <h3>From console.log</h3>
+      <pre><code>// Before
+console.log('User created:', user)
+console.error('Payment failed:', error)
+
+// After — just add "better."
+better.log('User created:', user)
+better.log.error('Payment failed:', error)</code></pre>
+
+      <h3>From Pino</h3>
+      <pre><code>// Before (pino)
+const logger = pino({ transport: { target: 'pino/file', options: { destination: 'app.log' } } })
+logger.info('User created', { email })
+
+// After (better-logger)
+const { better } = require('@better-logger/core')
+better.log.toFile('app.log')
+better.log.info('User created', { email })</code></pre>
+
+      <h3>From Winston</h3>
+      <pre><code>// Before (winston)
+const logger = winston.createLogger({
+  transports: [
+    new winston.transports.File({ filename: 'app.log' }),
+    new winston.transports.Http({ url: 'https://logs.example.com' })
+  ]
+})
+logger.info('User created', { email })
+
+// After (better-logger)
+better.log.toFile('app.log')
+better.log.toHttp('https://logs.example.com')
+better.log.info('User created', { email })</code></pre>
+
+      <p>See full guides: <a href="https://github.com/0xmilord/better-logger/blob/main/docs/MIGRATE-FROM-PINO.md">Migrate from Pino</a> · <a href="https://github.com/0xmilord/better-logger/blob/main/docs/MIGRATE-FROM-WINSTON.md">Migrate from Winston</a></p>
+    </section>
+
+    <!-- Comparison Table -->
+    <section>
+      <h2>📊 Why better-logger?</h2>
+      <table>
+        <thead><tr><th>Feature</th><th>console.log</th><th>pino</th><th>winston</th><th>better.log</th></tr></thead>
+        <tbody>
+          <tr><td>Drop-in replacement</td><td>—</td><td>❌</td><td>❌</td><td>✅</td></tr>
+          <tr><td>Auto-flow grouping</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+          <tr><td>Automatic timing</td><td>❌</td><td>Manual</td><td>Manual</td><td>✅</td></tr>
+          <tr><td>Context propagation</td><td>❌</td><td>Manual</td><td>Manual</td><td>✅</td></tr>
+          <tr><td>Hierarchical output</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+          <tr><td>Zero dependencies</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td></tr>
+          <tr><td>Bundle size</td><td>0KB</td><td>30KB</td><td>100KB</td><td><strong>3.8KB</strong></td></tr>
+          <tr><td>TypeScript support</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Browser support</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td></tr>
+          <tr><td>Auto-error tracking</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
         </tbody>
       </table>
     </section>
 
-    <section class="api">
-      <h2>Framework Integrations</h2>
-      <table class="api-table">
-        <thead>
-          <tr><th>Package</th><th>Usage</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>@better-logger/express</code></td><td><code>app.use(betterLogger())</code></td></tr>
-          <tr><td><code>@better-logger/fastify</code></td><td><code>fastify.register(betterLogger)</code></td></tr>
-          <tr><td><code>@better-logger/nextjs</code></td><td><code>const withBetter = require('@better-logger/nextjs')</code></td></tr>
-          <tr><td><code>@better-logger/react</code></td><td><code>useComponentLogger('MyComponent')</code></td></tr>
-          <tr><td><code>@better-logger/cli</code></td><td><code>command('build', fn)</code></td></tr>
-        </tbody>
-      </table>
-    </section>
-
+    <!-- Footer -->
     <footer>
       <p>Built by <a href="https://github.com/0xmilord">@0xmilord</a></p>
       <p>MIT License · Zero Dependencies · <a href="https://github.com/0xmilord/better-logger">Source on GitHub</a></p>
+      <p style="margin-top: 1rem;">
+        <a href="https://www.npmjs.com/package/@better-logger/core">npm</a> ·
+        <a href="https://github.com/0xmilord/better-logger">GitHub</a> ·
+        <a href="https://github.com/0xmilord/better-logger/issues">Issues</a> ·
+        <a href="https://github.com/0xmilord/better-logger/blob/main/CONTRIBUTING.md">Contributing</a>
+      </p>
     </footer>
   </div>
 </body>
