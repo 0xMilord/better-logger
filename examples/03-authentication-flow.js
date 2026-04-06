@@ -12,9 +12,16 @@
  */
 
 const { better } = require('@better-logger/core');
+const crypto = require('crypto');
 
 // Configure for auth module
 better.log.setDefaultTags(['auth', 'security']);
+
+function generateSecureId(prefix) {
+  // 16 bytes ~= 128 bits of entropy
+  const random = crypto.randomBytes(16).toString('base64url');
+  return prefix ? `${prefix}${random}` : random;
+}
 
 class AuthService {
   constructor(db, tokenManager) {
@@ -227,15 +234,15 @@ async function main() {
 
   const mockTokenManager = {
     generateTokens: async (user) => ({
-      accessToken: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...' + Math.random().toString(36),
-      refreshToken: 'rt_' + Math.random().toString(36),
-      sessionId: 'sess_' + Math.random().toString(36),
+      accessToken: generateSecureId('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'),
+      refreshToken: generateSecureId('rt_'),
+      sessionId: generateSecureId('sess_'),
       expiresIn: 3600
     }),
     verifyRefreshToken: async (token) => 
       token.startsWith('rt_') ? { userId: 'user-1' } : null,
     generateResetToken: async (user) => ({
-      id: 'reset_' + Math.random().toString(36),
+      id: generateSecureId('reset_'),
       userId: user.id,
       expiresAt: new Date(Date.now() + 3600000)
     }),
